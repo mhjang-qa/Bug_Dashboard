@@ -720,18 +720,23 @@ header > div { min-width: 0; }
     <div class="sync-dialog" role="dialog" aria-modal="true" aria-labelledby="syncDialogTitle">
       <div>
         <h2 id="syncDialogTitle">통합 실행기 동기화</h2>
-        <p>GitHub Actions에서 로그인 후 Run workflow를 선택하면 실제 수집이 시작됩니다. 이 정적 화면에서는 직접 실행할 수 없습니다.</p>
+        <p>GitHub 토큰으로 QA 대시보드와 HQI 갱신을 함께 요청합니다. 토큰은 이 요청에만 사용됩니다.</p>
       </div>
       <p>대상 저장소: <a class="sync-link" href="https://github.com/mhjang-qa/run_all_notion" target="_blank" rel="noreferrer">mhjang-qa/run_all_notion</a></p>
-      <div class="sync-feedback" id="syncDialogStatus"></div>
+      <div class="sync-field">
+        <label for="syncTokenInput">GitHub Personal Access Token</label>
+        <input id="syncTokenInput" type="password" autocomplete="off" spellcheck="false" aria-describedby="syncTokenHelp">
+        <p id="syncTokenHelp">run_all_notion 저장소의 Actions 읽기 및 쓰기 권한이 필요합니다.</p>
+      </div>
+      <div class="sync-feedback" id="syncDialogStatus" role="status" aria-live="polite"></div>
       <div class="sync-actions">
         <button class="sync-action-btn" id="syncCancelButton" type="button">취소</button>
-        <button class="sync-action-btn primary" id="syncSubmitButton" type="button">GitHub에서 동기화 실행</button>
+        <button class="sync-action-btn primary" id="syncSubmitButton" type="button">대시보드 및 HQI 동기화</button>
       </div>
     </div>
   </div>
   <script id="dashboard-data" type="application/json">{
-  "generatedAt": "2026-12-01T12:03:26+00:00",
+  "generatedAt": "2026-12-02T08:50:03+00:00",
   "days": 30,
   "domainOrder": [
     "한패스",
@@ -740,21 +745,21 @@ header > div { min-width: 0; }
   "domains": {
     "ALL": {
       "summary": {
-        "total": 2286,
-        "new": 230,
+        "total": 2290,
+        "new": 234,
         "inProgress": 20,
         "fixed": 0,
         "closed": 1625,
-        "todayNew": 6,
-        "newDelta": 6,
+        "todayNew": 4,
+        "newDelta": -2,
         "critical": 127,
-        "todayClosed": 30
+        "todayClosed": 0
       },
       "funnel": [
         {
           "stage": "등록",
-          "count": 230,
-          "rate": 10.1,
+          "count": 234,
+          "rate": 10.2,
           "width": 14
         },
         {
@@ -784,24 +789,17 @@ header > div { min-width: 0; }
         {
           "stage": "QA확인",
           "count": 411,
-          "rate": 18.0,
+          "rate": 17.9,
           "width": 25
         },
         {
           "stage": "종료",
           "count": 1625,
-          "rate": 71.1,
+          "rate": 71.0,
           "width": 100
         }
       ],
       "daily": [
-        {
-          "date": "2026-11-02",
-          "new": 0,
-          "fixed": 0,
-          "closed": 0,
-          "deltaNew": 0
-        },
         {
           "date": "2026-11-03",
           "new": 3,
@@ -1004,6 +1002,13 @@ header > div { min-width: 0; }
           "fixed": 32,
           "closed": 30,
           "deltaNew": 6
+        },
+        {
+          "date": "2026-12-02",
+          "new": 4,
+          "fixed": 0,
+          "closed": 0,
+          "deltaNew": -2
         }
       ],
       "versions": [
@@ -2445,13 +2450,13 @@ header > div { min-width: 0; }
         },
         {
           "version": "[Hanpass][카드개편][FO]",
-          "total": 83,
-          "criticalMajor": 59,
-          "doneRate": 77.1,
+          "total": 84,
+          "criticalMajor": 60,
+          "doneRate": 76.2,
           "status": [
             {
               "label": "등록",
-              "count": 11
+              "count": 12
             },
             {
               "label": "진행중",
@@ -2477,7 +2482,7 @@ header > div { min-width: 0; }
             },
             {
               "label": "Major",
-              "count": 39
+              "count": 40
             },
             {
               "label": "Minor",
@@ -2487,19 +2492,19 @@ header > div { min-width: 0; }
           "priority": [
             {
               "label": "Medium",
-              "count": 83
+              "count": 84
             }
           ]
         },
         {
           "version": "[Hanpass]대출비교",
-          "total": 5,
-          "criticalMajor": 2,
-          "doneRate": 60.0,
+          "total": 8,
+          "criticalMajor": 3,
+          "doneRate": 37.5,
           "status": [
             {
               "label": "등록",
-              "count": 2
+              "count": 5
             },
             {
               "label": "QA확인",
@@ -2517,17 +2522,17 @@ header > div { min-width: 0; }
             },
             {
               "label": "Major",
-              "count": 1
+              "count": 2
             },
             {
               "label": "Minor",
-              "count": 3
+              "count": 5
             }
           ],
           "priority": [
             {
               "label": "Medium",
-              "count": 5
+              "count": 8
             }
           ]
         },
@@ -2923,7 +2928,7 @@ header > div { min-width: 0; }
               "done": 12,
               "total": 12,
               "rate": 100.0,
-              "previousRate": 0.0
+              "previousRate": 100.0
             },
             {
               "severity": "Minor",
@@ -2934,7 +2939,7 @@ header > div { min-width: 0; }
               "done": 8,
               "total": 9,
               "rate": 100.0,
-              "previousRate": 0.0
+              "previousRate": 100.0
             },
             {
               "severity": "합계",
@@ -2945,7 +2950,7 @@ header > div { min-width: 0; }
               "done": 20,
               "total": 21,
               "rate": 100.0,
-              "previousRate": 0.0
+              "previousRate": 100.0
             }
           ],
           "typeRows": [
@@ -3032,6 +3037,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 21,
+              "fixed": 21
+            },
+            {
+              "date": "2026-12-02",
               "registered": 21,
               "fixed": 21
             }
@@ -3199,6 +3209,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 4,
+              "fixed": 4
+            },
+            {
+              "date": "2026-12-02",
               "registered": 4,
               "fixed": 4
             }
@@ -3682,6 +3697,11 @@ header > div { min-width: 0; }
               "date": "2026-12-01",
               "registered": 7,
               "fixed": 6
+            },
+            {
+              "date": "2026-12-02",
+              "registered": 7,
+              "fixed": 6
             }
           ]
         },
@@ -4029,6 +4049,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 26,
+              "fixed": 24
+            },
+            {
+              "date": "2026-12-02",
               "registered": 26,
               "fixed": 24
             }
@@ -4668,6 +4693,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 29,
+              "fixed": 1
+            },
+            {
+              "date": "2026-12-02",
               "registered": 29,
               "fixed": 1
             }
@@ -5409,6 +5439,11 @@ header > div { min-width: 0; }
               "date": "2026-12-01",
               "registered": 11,
               "fixed": 1
+            },
+            {
+              "date": "2026-12-02",
+              "registered": 11,
+              "fixed": 1
             }
           ]
         },
@@ -5994,6 +6029,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 7,
+              "fixed": 2
+            },
+            {
+              "date": "2026-12-02",
               "registered": 7,
               "fixed": 2
             }
@@ -6795,6 +6835,11 @@ header > div { min-width: 0; }
               "date": "2026-12-01",
               "registered": 20,
               "fixed": 20
+            },
+            {
+              "date": "2026-12-02",
+              "registered": 20,
+              "fixed": 20
             }
           ]
         },
@@ -7540,6 +7585,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 3,
+              "fixed": 3
+            },
+            {
+              "date": "2026-12-02",
               "registered": 3,
               "fixed": 3
             }
@@ -8487,6 +8537,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 26,
+              "fixed": 26
+            },
+            {
+              "date": "2026-12-02",
               "registered": 26,
               "fixed": 26
             }
@@ -9540,6 +9595,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 34,
+              "fixed": 34
+            },
+            {
+              "date": "2026-12-02",
               "registered": 34,
               "fixed": 34
             }
@@ -10696,6 +10756,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 9,
+              "fixed": 9
+            },
+            {
+              "date": "2026-12-02",
               "registered": 9,
               "fixed": 9
             }
@@ -11965,6 +12030,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 117,
+              "fixed": 117
+            },
+            {
+              "date": "2026-12-02",
               "registered": 117,
               "fixed": 117
             }
@@ -13304,6 +13374,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 82,
+              "fixed": 82
+            },
+            {
+              "date": "2026-12-02",
               "registered": 82,
               "fixed": 82
             }
@@ -14940,6 +15015,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 24,
+              "fixed": 24
+            },
+            {
+              "date": "2026-12-02",
               "registered": 24,
               "fixed": 24
             }
@@ -16744,6 +16824,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 103,
+              "fixed": 99
+            },
+            {
+              "date": "2026-12-02",
               "registered": 103,
               "fixed": 99
             }
@@ -18649,6 +18734,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 68,
+              "fixed": 67
+            },
+            {
+              "date": "2026-12-02",
               "registered": 68,
               "fixed": 67
             }
@@ -20570,6 +20660,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 4,
+              "fixed": 3
+            },
+            {
+              "date": "2026-12-02",
               "registered": 4,
               "fixed": 3
             }
@@ -22682,6 +22777,11 @@ header > div { min-width: 0; }
               "date": "2026-12-01",
               "registered": 35,
               "fixed": 34
+            },
+            {
+              "date": "2026-12-02",
+              "registered": 35,
+              "fixed": 34
             }
           ]
         },
@@ -24752,6 +24852,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 4,
+              "fixed": 4
+            },
+            {
+              "date": "2026-12-02",
               "registered": 4,
               "fixed": 4
             }
@@ -27104,6 +27209,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 3,
+              "fixed": 3
+            },
+            {
+              "date": "2026-12-02",
               "registered": 3,
               "fixed": 3
             }
@@ -29596,6 +29706,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 27,
+              "fixed": 23
+            },
+            {
+              "date": "2026-12-02",
               "registered": 27,
               "fixed": 23
             }
@@ -32265,6 +32380,11 @@ header > div { min-width: 0; }
               "date": "2026-12-01",
               "registered": 33,
               "fixed": 32
+            },
+            {
+              "date": "2026-12-02",
+              "registered": 33,
+              "fixed": 32
             }
           ]
         },
@@ -33421,6 +33541,11 @@ header > div { min-width: 0; }
               "date": "2026-12-01",
               "registered": 20,
               "fixed": 1
+            },
+            {
+              "date": "2026-12-02",
+              "registered": 20,
+              "fixed": 1
             }
           ]
         },
@@ -34335,6 +34460,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 15,
+              "fixed": 15
+            },
+            {
+              "date": "2026-12-02",
               "registered": 15,
               "fixed": 15
             }
@@ -35514,6 +35644,11 @@ header > div { min-width: 0; }
               "date": "2026-12-01",
               "registered": 55,
               "fixed": 54
+            },
+            {
+              "date": "2026-12-02",
+              "registered": 55,
+              "fixed": 54
             }
           ]
         },
@@ -36314,6 +36449,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 5,
+              "fixed": 5
+            },
+            {
+              "date": "2026-12-02",
               "registered": 5,
               "fixed": 5
             }
@@ -37502,6 +37642,11 @@ header > div { min-width: 0; }
               "date": "2026-12-01",
               "registered": 101,
               "fixed": 101
+            },
+            {
+              "date": "2026-12-02",
+              "registered": 101,
+              "fixed": 101
             }
           ]
         },
@@ -37927,6 +38072,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 37,
+              "fixed": 30
+            },
+            {
+              "date": "2026-12-02",
               "registered": 37,
               "fixed": 30
             }
@@ -38488,6 +38638,11 @@ header > div { min-width: 0; }
               "date": "2026-12-01",
               "registered": 172,
               "fixed": 166
+            },
+            {
+              "date": "2026-12-02",
+              "registered": 172,
+              "fixed": 166
             }
           ]
         },
@@ -38956,6 +39111,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 34,
+              "fixed": 34
+            },
+            {
+              "date": "2026-12-02",
               "registered": 34,
               "fixed": 34
             }
@@ -40084,6 +40244,11 @@ header > div { min-width: 0; }
               "date": "2026-12-01",
               "registered": 7,
               "fixed": 7
+            },
+            {
+              "date": "2026-12-02",
+              "registered": 7,
+              "fixed": 7
             }
           ]
         },
@@ -40459,6 +40624,11 @@ header > div { min-width: 0; }
               "date": "2026-12-01",
               "registered": 20,
               "fixed": 19
+            },
+            {
+              "date": "2026-12-02",
+              "registered": 20,
+              "fixed": 19
             }
           ]
         },
@@ -40619,6 +40789,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 5,
+              "fixed": 5
+            },
+            {
+              "date": "2026-12-02",
               "registered": 5,
               "fixed": 5
             }
@@ -41267,6 +41442,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 26,
+              "fixed": 7
+            },
+            {
+              "date": "2026-12-02",
               "registered": 26,
               "fixed": 7
             }
@@ -41931,6 +42111,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 48,
+              "fixed": 48
+            },
+            {
+              "date": "2026-12-02",
               "registered": 48,
               "fixed": 48
             }
@@ -42643,6 +42828,11 @@ header > div { min-width: 0; }
               "date": "2026-12-01",
               "registered": 313,
               "fixed": 313
+            },
+            {
+              "date": "2026-12-02",
+              "registered": 313,
+              "fixed": 313
             }
           ]
         },
@@ -43322,6 +43512,11 @@ header > div { min-width: 0; }
               "date": "2026-12-01",
               "registered": 165,
               "fixed": 164
+            },
+            {
+              "date": "2026-12-02",
+              "registered": 165,
+              "fixed": 164
             }
           ]
         },
@@ -43642,6 +43837,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 15,
+              "fixed": 0
+            },
+            {
+              "date": "2026-12-02",
               "registered": 15,
               "fixed": 0
             }
@@ -44063,6 +44263,11 @@ header > div { min-width: 0; }
               "date": "2026-12-01",
               "registered": 36,
               "fixed": 34
+            },
+            {
+              "date": "2026-12-02",
+              "registered": 36,
+              "fixed": 34
             }
           ]
         },
@@ -44359,20 +44564,25 @@ header > div { min-width: 0; }
               "date": "2026-12-01",
               "registered": 124,
               "fixed": 117
+            },
+            {
+              "date": "2026-12-02",
+              "registered": 124,
+              "fixed": 117
             }
           ]
         },
         {
           "version": "[Hanpass][카드개편][FO]",
-          "total": 83,
-          "open": 19,
+          "total": 84,
+          "open": 20,
           "devDone": 46,
           "qaRegression": 15,
           "backlogTransfer": 0,
           "done": 3,
-          "scopeTotal": 83,
-          "doneRate": 77.1,
-          "latestSnapshot": "2026-12-01",
+          "scopeTotal": 84,
+          "doneRate": 76.2,
+          "latestSnapshot": "2026-12-02",
           "severityRows": [
             {
               "severity": "Critical",
@@ -44383,18 +44593,18 @@ header > div { min-width: 0; }
               "done": 0,
               "total": 17,
               "rate": 76.5,
-              "previousRate": 70.6
+              "previousRate": 76.5
             },
             {
               "severity": "Major",
-              "open": 11,
+              "open": 12,
               "devDone": 20,
               "qaRegression": 5,
               "backlogTransfer": 0,
               "done": 3,
-              "total": 39,
-              "rate": 71.8,
-              "previousRate": 61.5
+              "total": 40,
+              "rate": 70.0,
+              "previousRate": 71.8
             },
             {
               "severity": "Minor",
@@ -44405,24 +44615,24 @@ header > div { min-width: 0; }
               "done": 0,
               "total": 24,
               "rate": 83.3,
-              "previousRate": 69.6
+              "previousRate": 83.3
             },
             {
               "severity": "합계",
-              "open": 19,
+              "open": 20,
               "devDone": 46,
               "qaRegression": 15,
               "backlogTransfer": 0,
               "done": 3,
-              "total": 83,
-              "rate": 77.1,
-              "previousRate": 67.1
+              "total": 84,
+              "rate": 76.2,
+              "previousRate": 77.1
             }
           ],
           "typeRows": [
             {
               "type": "기능",
-              "total": 42,
+              "total": 43,
               "severity": [
                 {
                   "label": "Blocker",
@@ -44434,7 +44644,7 @@ header > div { min-width: 0; }
                 },
                 {
                   "label": "Major",
-                  "count": 20
+                  "count": 21
                 },
                 {
                   "label": "Minor",
@@ -44609,20 +44819,25 @@ header > div { min-width: 0; }
               "date": "2026-12-01",
               "registered": 83,
               "fixed": 64
+            },
+            {
+              "date": "2026-12-02",
+              "registered": 84,
+              "fixed": 64
             }
           ]
         },
         {
           "version": "[Hanpass]대출비교",
-          "total": 5,
-          "open": 2,
+          "total": 8,
+          "open": 5,
           "devDone": 0,
           "qaRegression": 2,
           "backlogTransfer": 0,
           "done": 1,
-          "scopeTotal": 5,
-          "doneRate": 60.0,
-          "latestSnapshot": "2026-12-01",
+          "scopeTotal": 8,
+          "doneRate": 37.5,
+          "latestSnapshot": "2026-12-02",
           "severityRows": [
             {
               "severity": "Critical",
@@ -44633,43 +44848,67 @@ header > div { min-width: 0; }
               "done": 0,
               "total": 1,
               "rate": 0.0,
-              "previousRate": 0
+              "previousRate": 0.0
             },
             {
               "severity": "Major",
-              "open": 0,
+              "open": 1,
               "devDone": 0,
               "qaRegression": 0,
               "backlogTransfer": 0,
               "done": 1,
-              "total": 1,
-              "rate": 100.0,
-              "previousRate": 0
+              "total": 2,
+              "rate": 50.0,
+              "previousRate": 100.0
             },
             {
               "severity": "Minor",
-              "open": 1,
+              "open": 3,
               "devDone": 0,
               "qaRegression": 2,
               "backlogTransfer": 0,
               "done": 0,
-              "total": 3,
-              "rate": 66.7,
-              "previousRate": 0
+              "total": 5,
+              "rate": 40.0,
+              "previousRate": 66.7
             },
             {
               "severity": "합계",
-              "open": 2,
+              "open": 5,
               "devDone": 0,
               "qaRegression": 2,
               "backlogTransfer": 0,
               "done": 1,
-              "total": 5,
-              "rate": 60.0,
-              "previousRate": 0
+              "total": 8,
+              "rate": 37.5,
+              "previousRate": 60.0
             }
           ],
           "typeRows": [
+            {
+              "type": "UX/UI",
+              "total": 3,
+              "severity": [
+                {
+                  "label": "Minor",
+                  "count": 3
+                }
+              ]
+            },
+            {
+              "type": "다국어",
+              "total": 3,
+              "severity": [
+                {
+                  "label": "Major",
+                  "count": 1
+                },
+                {
+                  "label": "Minor",
+                  "count": 2
+                }
+              ]
+            },
             {
               "type": "기능",
               "total": 2,
@@ -44683,32 +44922,17 @@ header > div { min-width: 0; }
                   "count": 1
                 }
               ]
-            },
-            {
-              "type": "다국어",
-              "total": 2,
-              "severity": [
-                {
-                  "label": "Minor",
-                  "count": 2
-                }
-              ]
-            },
-            {
-              "type": "UX/UI",
-              "total": 1,
-              "severity": [
-                {
-                  "label": "Minor",
-                  "count": 1
-                }
-              ]
             }
           ],
           "daily": [
             {
               "date": "2026-12-01",
               "registered": 5,
+              "fixed": 3
+            },
+            {
+              "date": "2026-12-02",
+              "registered": 8,
               "fixed": 3
             }
           ]
@@ -44859,6 +45083,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 8,
+              "fixed": 3
+            },
+            {
+              "date": "2026-12-02",
               "registered": 8,
               "fixed": 3
             }
@@ -45510,6 +45739,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 11,
+              "fixed": 11
+            },
+            {
+              "date": "2026-12-02",
               "registered": 11,
               "fixed": 11
             }
@@ -46343,6 +46577,11 @@ header > div { min-width: 0; }
               "date": "2026-12-01",
               "registered": 7,
               "fixed": 5
+            },
+            {
+              "date": "2026-12-02",
+              "registered": 7,
+              "fixed": 5
             }
           ]
         },
@@ -47095,6 +47334,11 @@ header > div { min-width: 0; }
               "date": "2026-12-01",
               "registered": 121,
               "fixed": 120
+            },
+            {
+              "date": "2026-12-02",
+              "registered": 121,
+              "fixed": 120
             }
           ]
         },
@@ -47712,6 +47956,11 @@ header > div { min-width: 0; }
               "date": "2026-12-01",
               "registered": 131,
               "fixed": 130
+            },
+            {
+              "date": "2026-12-02",
+              "registered": 131,
+              "fixed": 130
             }
           ]
         },
@@ -48242,6 +48491,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 1,
+              "fixed": 1
+            },
+            {
+              "date": "2026-12-02",
               "registered": 1,
               "fixed": 1
             }
@@ -50294,6 +50548,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 3,
+              "fixed": 3
+            },
+            {
+              "date": "2026-12-02",
               "registered": 3,
               "fixed": 3
             }
@@ -52963,6 +53222,11 @@ header > div { min-width: 0; }
               "date": "2026-12-01",
               "registered": 8,
               "fixed": 8
+            },
+            {
+              "date": "2026-12-02",
+              "registered": 8,
+              "fixed": 8
             }
           ]
         },
@@ -54035,18 +54299,23 @@ header > div { min-width: 0; }
               "date": "2026-12-01",
               "registered": 13,
               "fixed": 10
+            },
+            {
+              "date": "2026-12-02",
+              "registered": 13,
+              "fixed": 10
             }
           ]
         }
       ],
-      "defaultProjectVersion": "[Hanpass][카드개편][FO]",
+      "defaultProjectVersion": "[Hanpass]대출비교",
       "selectedVersion": "ALL",
       "distributions": {
         "ALL": {
           "status": [
             {
               "label": "등록",
-              "count": 230
+              "count": 234
             },
             {
               "label": "진행중",
@@ -54072,11 +54341,11 @@ header > div { min-width: 0; }
             },
             {
               "label": "Major",
-              "count": 896
+              "count": 898
             },
             {
               "label": "Minor",
-              "count": 1148
+              "count": 1150
             },
             {
               "label": "미지정",
@@ -54094,7 +54363,7 @@ header > div { min-width: 0; }
             },
             {
               "label": "Medium",
-              "count": 2239
+              "count": 2243
             },
             {
               "label": "Low",
@@ -54112,13 +54381,6 @@ header > div { min-width: 0; }
         }
       },
       "heatmap": [
-        {
-          "date": "2026-11-02",
-          "new": 0,
-          "fixed": 0,
-          "closed": 0,
-          "deltaNew": 0
-        },
         {
           "date": "2026-11-03",
           "new": 3,
@@ -54321,6 +54583,13 @@ header > div { min-width: 0; }
           "fixed": 32,
           "closed": 30,
           "deltaNew": 6
+        },
+        {
+          "date": "2026-12-02",
+          "new": 4,
+          "fixed": 0,
+          "closed": 0,
+          "deltaNew": -2
         }
       ],
       "reportBoard": {
@@ -54349,6 +54618,94 @@ header > div { min-width: 0; }
         "recent": []
       },
       "recent": [
+        {
+          "id": "42a73fbd-1951-81d8-9da5-c5215e6f8ff3",
+          "title": "[대출비교][공통] 다국어 설정 시 대출 신청 내역의 ‘부결’ 상태 문구가 미노출되는 현상",
+          "status": "등록 (Registered)",
+          "stage": "등록",
+          "severity": "Major",
+          "defectType": "다국어",
+          "priority": "Medium",
+          "assignee": "미지정",
+          "version": "[Hanpass]대출비교",
+          "versionRaw": "[Hanpass]대출비교",
+          "domain": "한패스",
+          "os": "미지정",
+          "createdAt": "2026-12-02T06:08:00.000Z",
+          "createdDate": "2026-12-02",
+          "fixedAt": "",
+          "fixedDate": "",
+          "closedAt": "",
+          "closedDate": "",
+          "url": "https://app.notion.com/p/42a73fbd195181d89da5c5215e6f8ff3",
+          "lastEditedAt": "2026-12-02T06:10:00.000Z"
+        },
+        {
+          "id": "42a73fbd-1951-81b6-b03b-f6e5a554e0d4",
+          "title": "[한패스 KB카드][공통] 카드 신청 취소 완료 시 신청 취소 안내 토스트 팝업이 미노출되는 현상",
+          "status": "등록 (Registered)",
+          "stage": "등록",
+          "severity": "Major",
+          "defectType": "기능",
+          "priority": "Medium",
+          "assignee": "미지정",
+          "version": "[Hanpass][카드개편][FO]",
+          "versionRaw": "[Hanpass][카드개편][FO]",
+          "domain": "한패스",
+          "os": "미지정",
+          "createdAt": "2026-12-02T01:34:00.000Z",
+          "createdDate": "2026-12-02",
+          "fixedAt": "",
+          "fixedDate": "",
+          "closedAt": "",
+          "closedDate": "",
+          "url": "https://app.notion.com/p/KB-42a73fbd195181b6b03bf6e5a554e0d4",
+          "lastEditedAt": "2026-12-02T01:36:00.000Z"
+        },
+        {
+          "id": "42a73fbd-1951-8107-8d2e-e7172d32ba90",
+          "title": "[대출비교][공통] 대출 상품 리스트에서 한패스파이낸셜 금융기관명이 'HPF'로 노출되는 현상",
+          "status": "등록 (Registered)",
+          "stage": "등록",
+          "severity": "Minor",
+          "defectType": "UX/UI",
+          "priority": "Medium",
+          "assignee": "미지정",
+          "version": "[Hanpass]대출비교",
+          "versionRaw": "[Hanpass]대출비교",
+          "domain": "한패스",
+          "os": "미지정",
+          "createdAt": "2026-12-02T01:23:00.000Z",
+          "createdDate": "2026-12-02",
+          "fixedAt": "",
+          "fixedDate": "",
+          "closedAt": "",
+          "closedDate": "",
+          "url": "https://app.notion.com/p/HPF-42a73fbd195181078d2ee7172d32ba90",
+          "lastEditedAt": "2026-12-02T01:54:00.000Z"
+        },
+        {
+          "id": "42a73fbd-1951-8146-8c48-d183078d598c",
+          "title": "[대출비교][공통] 한패스파이낸셜 대출 상품 상세 화면에서 금융기관명이 미노출되는 현상",
+          "status": "등록 (Registered)",
+          "stage": "등록",
+          "severity": "Minor",
+          "defectType": "UX/UI",
+          "priority": "Medium",
+          "assignee": "미지정",
+          "version": "[Hanpass]대출비교",
+          "versionRaw": "[Hanpass]대출비교",
+          "domain": "한패스",
+          "os": "미지정",
+          "createdAt": "2026-12-02T01:21:00.000Z",
+          "createdDate": "2026-12-02",
+          "fixedAt": "",
+          "fixedDate": "",
+          "closedAt": "",
+          "closedDate": "",
+          "url": "https://app.notion.com/p/42a73fbd195181468c48d183078d598c",
+          "lastEditedAt": "2026-12-02T01:54:00.000Z"
+        },
         {
           "id": "42973fbd-1951-8020-974d-ceebc6ced662",
           "title": "[한패스 KB카드][공통]카드 상품명 영역 초과 시 단어 단위로 줄바꿈 처리 안되는 현상",
@@ -54480,101 +54837,13 @@ header > div { min-width: 0; }
           "closedDate": "",
           "url": "https://app.notion.com/p/42973fbd1951811f9c61d33bb8ef3bd8",
           "lastEditedAt": "2026-12-01T05:27:00.000Z"
-        },
-        {
-          "id": "42573fbd-1951-816e-998d-fec70e4aebd3",
-          "title": "[계좌관리][공통] PIN 비밀번호 설정 화면에서 생체인증 등록 영역의 노출 조건을 충족한 사용자에게 해당 영역이 미노출되는 현상",
-          "status": "완료 (Done)",
-          "stage": "종료",
-          "severity": "Major",
-          "defectType": "기능",
-          "priority": "Medium",
-          "assignee": "미지정",
-          "version": "6.0.7 (완료)",
-          "versionRaw": "[Hanpass]v6.0.7-(완료)",
-          "domain": "한패스",
-          "os": "미지정",
-          "createdAt": "2026-11-27T06:47:00.000Z",
-          "createdDate": "2026-11-27",
-          "fixedAt": "2026-11-30T23:59:00.000Z",
-          "fixedDate": "2026-12-01",
-          "closedAt": "2026-11-30T23:59:00.000Z",
-          "closedDate": "2026-12-01",
-          "url": "https://app.notion.com/p/PIN-42573fbd1951816e998dfec70e4aebd3",
-          "lastEditedAt": "2026-11-30T23:59:00.000Z"
-        },
-        {
-          "id": "42573fbd-1951-81e0-8cfd-ec2bada6304e",
-          "title": "[계좌관리][공통] PIN 비밀번호 초기 설정 후 재입력 시 비밀번호 불일치 오류 문구가 미노출되는 현상",
-          "status": "완료 (Done)",
-          "stage": "종료",
-          "severity": "Minor",
-          "defectType": "기획서 수정 요청",
-          "priority": "Medium",
-          "assignee": "미지정",
-          "version": "6.0.7 (완료)",
-          "versionRaw": "[Hanpass]v6.0.7-(완료)",
-          "domain": "한패스",
-          "os": "미지정",
-          "createdAt": "2026-11-27T06:45:00.000Z",
-          "createdDate": "2026-11-27",
-          "fixedAt": "2026-11-30T23:59:00.000Z",
-          "fixedDate": "2026-12-01",
-          "closedAt": "2026-11-30T23:59:00.000Z",
-          "closedDate": "2026-12-01",
-          "url": "https://app.notion.com/p/PIN-42573fbd195181e08cfdec2bada6304e",
-          "lastEditedAt": "2026-11-30T23:59:00.000Z"
-        },
-        {
-          "id": "42573fbd-1951-810d-a718-ed3808dad15a",
-          "title": "[계좌관리][공통] 1원 인증 완료 후 PIN 비밀번호 입력 화면의 타이틀 문구가 기획서와 상이하게 노출되는 현상",
-          "status": "완료 (Done)",
-          "stage": "종료",
-          "severity": "Minor",
-          "defectType": "기획서 수정 요청",
-          "priority": "Medium",
-          "assignee": "미지정",
-          "version": "6.0.7 (완료)",
-          "versionRaw": "[Hanpass]v6.0.7-(완료)",
-          "domain": "한패스",
-          "os": "미지정",
-          "createdAt": "2026-11-27T04:45:00.000Z",
-          "createdDate": "2026-11-27",
-          "fixedAt": "2026-12-01T05:47:00.000Z",
-          "fixedDate": "2026-12-01",
-          "closedAt": "2026-12-01T05:47:00.000Z",
-          "closedDate": "2026-12-01",
-          "url": "https://app.notion.com/p/1-PIN-42573fbd1951810da718ed3808dad15a",
-          "lastEditedAt": "2026-12-01T05:47:00.000Z"
-        },
-        {
-          "id": "42573fbd-1951-81bc-9517-cc54b017c38a",
-          "title": "[계좌관리][공통] PIN 비밀번호 변경 완료 후 변경 직전 화면이 아닌 계좌관리 화면으로 이동하는 현상",
-          "status": "완료 (Done)",
-          "stage": "종료",
-          "severity": "Major",
-          "defectType": "기능",
-          "priority": "Medium",
-          "assignee": "미지정",
-          "version": "6.0.7 (완료)",
-          "versionRaw": "[Hanpass]v6.0.7-(완료)",
-          "domain": "한패스",
-          "os": "미지정",
-          "createdAt": "2026-11-27T04:25:00.000Z",
-          "createdDate": "2026-11-27",
-          "fixedAt": "2026-12-01T00:54:00.000Z",
-          "fixedDate": "2026-12-01",
-          "closedAt": "2026-12-01T00:54:00.000Z",
-          "closedDate": "2026-12-01",
-          "url": "https://app.notion.com/p/PIN-42573fbd195181bc9517cc54b017c38a",
-          "lastEditedAt": "2026-12-01T00:54:00.000Z"
         }
       ],
       "quality": {
         "unresolvedCritical": 38,
-        "unresolvedMajor": 294,
+        "unresolvedMajor": 296,
         "awaitingVerification": 66,
-        "highCount": 332,
+        "highCount": 334,
         "high": [
           {
             "title": "[SDK변경][Go.Hanpass][iOS] PIN입력 화면 전환 때 상태바 제어 시 앱 크래시 현상 ",
@@ -54583,7 +54852,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[교통카드]SDK변경 (완료)",
             "domain": "한패스",
-            "ageDays": 76
+            "ageDays": 77
           },
           {
             "title": "[통합길찾기][경로목록][Mobile Web] ‘택시 호출 안내’ Bottom Sheet 닫기 시 백화되어 서비스 이용이 불가한 ",
@@ -54592,7 +54861,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 69
+            "ageDays": 70
           },
           {
             "title": "[마이페이지][공통] 무기명 계정에서 추가 인증 후 ‘여권 등록’ 화면으로 이동되지 않아 기명 전환이 불가한 현상",
@@ -54601,7 +54870,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 69
+            "ageDays": 70
           },
           {
             "title": "[K-Trip][공통] ‘상품 정보 및 금액 확인 팝업’ 취소 후 앱 재진입 시 팝업 미노출 및 정의되지 않은 화면 노출",
@@ -54610,7 +54879,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 62
+            "ageDays": 63
           },
           {
             "title": "[공항철도][공통] 교차 로그인 후 결제 및 화면 이탈 시 세션 만료가 즉시 처리되지 않는 현상",
@@ -54619,7 +54888,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 60
+            "ageDays": 61
           },
           {
             "title": "[로그인][공통] 제휴사 가입 계정으로 로그인 및 비인가 서비스 접근이 가능한 현상",
@@ -54628,7 +54897,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 60
+            "ageDays": 61
           },
           {
             "title": "[홈][Web] 저속 네트워크 환경에서 필수 JS Chunk 로딩 Timeout으로 서비스 진입이 불가능한 현상",
@@ -54637,7 +54906,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 56
+            "ageDays": 57
           },
           {
             "title": "[로그인][공통] 비밀번호 재설정 완료 후 변경된 비밀번호로 로그인 시 로그인이 해제되는 현상",
@@ -54646,7 +54915,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 54
+            "ageDays": 55
           },
           {
             "title": "[월렛][자동충전카드][공통] 자동 충전 설정 불가한 현상 ",
@@ -54655,7 +54924,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 54
+            "ageDays": 55
           },
           {
             "title": "[젠데스크][AOS] 폴더블 단말에서 화면 해상도에 따라 젠데스크 닫기가 불가능한 현상",
@@ -54664,7 +54933,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 50
+            "ageDays": 51
           },
           {
             "title": "[QR결제] QR 미노출 상태에서 ‘QR보기’ 시 QR 미노출 및 정의되지 않은 팝업 노출되는 현상 ",
@@ -54673,7 +54942,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][EMVQR] (완료)",
             "domain": "한패스",
-            "ageDays": 48
+            "ageDays": 49
           },
           {
             "title": "[QR결제] QR 미노출 및 생성 실패 팝업 노출되는 현상  ",
@@ -54682,7 +54951,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][EMVQR] (완료)",
             "domain": "한패스",
-            "ageDays": 48
+            "ageDays": 49
           },
           {
             "title": "[회원정보관리][BO] 기본정보 수정 화면에서 주소 검색 버튼 선택 시 500 서버 오류 페이지가 노출되는 현상",
@@ -54691,7 +54960,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][BO]",
             "domain": "한패스",
-            "ageDays": 25
+            "ageDays": 26
           },
           {
             "title": "[회원정보관리][BO] 보유카드의 ‘연회비 환불예상’ 선택 시 예상 환불금액 팝업이 미노출되고 500 오류 페이지로 이동하는 현상",
@@ -54700,7 +54969,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][BO]",
             "domain": "한패스",
-            "ageDays": 25
+            "ageDays": 26
           },
           {
             "title": "[결함] 타이틀을 입력해주세요. ",
@@ -54709,7 +54978,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][앱개편][충전+ATM출금] (완료)",
             "domain": "한패스",
-            "ageDays": 22
+            "ageDays": 23
           },
           {
             "title": "[카드신청][공통] 카드 발급 완료 후 신청 완료 화면으로 이동하지 않는 현상",
@@ -54718,7 +54987,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][FO]",
             "domain": "한패스",
-            "ageDays": 21
+            "ageDays": 22
           },
           {
             "title": "[카드신청][공통] 블루(비RF)2 카드 신청 시 월렛 잔액이 충분함에도 교통카드 보증금 납부가 진행되지 않는 현상",
@@ -54727,7 +54996,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][FO]",
             "domain": "한패스",
-            "ageDays": 21
+            "ageDays": 22
           },
           {
             "title": "[카드신청][BO] APP에서 KB카드 신청 완료 후 발급접수내역에 신규 신청 건이 노출되지 않는 현상",
@@ -54736,7 +55005,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][BO]",
             "domain": "한패스",
-            "ageDays": 21
+            "ageDays": 22
           },
           {
             "title": "[카드신청][공통] 카드 신청 페이지 진입 시 간헐적으로 OTT 인증 연결 실패(OTT_NETWORK_OR_CORS) 오류가 발생하여 진입 불가능한 현상",
@@ -54745,7 +55014,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][FO]",
             "domain": "한패스",
-            "ageDays": 21
+            "ageDays": 22
           },
           {
             "title": "[카드관리][공통] 당월 카드 결제 실적이 없는 계정에서 카드 실적 및 카드 혜택 영역 전체가 미노출되는 현상",
@@ -54754,7 +55023,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][FO]",
             "domain": "한패스",
-            "ageDays": 20
+            "ageDays": 21
           },
           {
             "title": "[카드관리][공통] 카드 결제 실적이 존재함에도 카드 실적 및 카드 혜택 영역이 미노출되는 현상",
@@ -54763,7 +55032,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][FO]",
             "domain": "한패스",
-            "ageDays": 20
+            "ageDays": 21
           },
           {
             "title": "[한패스 KB카드][공통] 카드 메뉴 진입 시 로그인 연결 확인 오류로 서비스 진입이 불가능한 현상",
@@ -54772,7 +55041,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][FO]",
             "domain": "한패스",
-            "ageDays": 18
+            "ageDays": 19
           },
           {
             "title": "[영업일 관리][BO] 엑셀 다운로드 양식에 데이터 입력 후 업로드 시 오류 알럿이 발생하며 영업일 정보 등록이 불가능한 현상",
@@ -54781,7 +55050,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][BO]",
             "domain": "한패스",
-            "ageDays": 14
+            "ageDays": 15
           },
           {
             "title": "[영업점 관리][BO] 영업점 등록 시 저장이 정상적으로 완료되지 않는 현상",
@@ -54790,7 +55059,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][BO]",
             "domain": "한패스",
-            "ageDays": 14
+            "ageDays": 15
           },
           {
             "title": "[한패스 KB카드][iOS] 카드 신청 과정에서 PIN 번호 입력이 불가능하여 신청 절차를 진행할 수 없는 현상",
@@ -54799,7 +55068,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][FO]",
             "domain": "한패스",
-            "ageDays": 11
+            "ageDays": 12
           },
           {
             "title": "[한패스 KB카드][공통] 정상 발급된 KB카드 번호 입력 시 카드 정보 확인 오류로 카드 등록이 불가능한 현상",
@@ -54808,7 +55077,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][FO]",
             "domain": "한패스",
-            "ageDays": 11
+            "ageDays": 12
           },
           {
             "title": "[한패스 KB카드][AOS] 폴더블 단말에서 카드 목록 화면 진입 후 기기 펼침 시 로그인 연결 오류 화면이 노출되는 현상",
@@ -54817,7 +55086,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][FO]",
             "domain": "한패스",
-            "ageDays": 8
+            "ageDays": 9
           },
           {
             "title": "[한패스 KB카드][공통] 추천인 코드가 등록된 계정으로 카드 신청 시 불필요한 검증으로 인해 신청이 차단되는 현상",
@@ -54826,7 +55095,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][FO]",
             "domain": "한패스",
-            "ageDays": 8
+            "ageDays": 9
           },
           {
             "title": "[한패스 KB카드][카드 등록][공통] 카드 비밀번호 설정 완료 후 카드 등록 완료 화면으로 이동하지 않고 미정의 안내 문구가 노출되는 현상",
@@ -54835,7 +55104,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][FO]",
             "domain": "한패스",
-            "ageDays": 8
+            "ageDays": 9
           },
           {
             "title": "[한패스 KB카드][공통] 교통카드 충전 오류 발생 이후 뒤로가기 선택 시 Bottom Sheet가 노출되며 화면 이탈이 불가한 현상",
@@ -54844,7 +55113,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][FO]",
             "domain": "한패스",
-            "ageDays": 7
+            "ageDays": 8
           },
           {
             "title": "[한패스 KB카드][공통] 교통카드 충전 시 PIN 입력 이후 '신청 정보를 확인해 주세요.' 팝업이 노출되며 충전 진행이 불가한 현상",
@@ -54853,7 +55122,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][FO]",
             "domain": "한패스",
-            "ageDays": 7
+            "ageDays": 8
           },
           {
             "title": "[한패스 KB카드][BO] 최초 충전금이 설정된 카드 상품의 발급 신청 시 기획서에 정의되지 않은 오류 팝업 노출 및 발급 신청 불가 현상",
@@ -54862,7 +55131,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][BO]",
             "domain": "한패스",
-            "ageDays": 6
+            "ageDays": 7
           },
           {
             "title": "[한패스 KB카드][공통] 카드 분실신고 해제 시 기획서에 정의되지 않은 오류 문구 노출 및 분실신고 해제 불가 현상",
@@ -54871,7 +55140,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][FO]",
             "domain": "한패스",
-            "ageDays": 6
+            "ageDays": 7
           },
           {
             "title": "[한패스 KB카드][공통] 카드 분실신고 해제 과정에서 가상 키패드 Enter 키 선택 시 화면 백화 및 이탈 불가 현상",
@@ -54880,7 +55149,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][FO]",
             "domain": "한패스",
-            "ageDays": 6
+            "ageDays": 7
           },
           {
             "title": "[한패스 KB카드][공통] 카드 비밀번호 변경 시 연속된 숫자 입력 후 확인 버튼 선택 시 화면 백화 및 이탈 불가 현상",
@@ -54889,7 +55158,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][FO]",
             "domain": "한패스",
-            "ageDays": 6
+            "ageDays": 7
           },
           {
             "title": "[한패스 KB카드][공통] 카드 비밀번호 변경 시 CVC 가상 키패드 Enter 키 선택 후 화면 백화 및 이탈 불가 현상",
@@ -54898,7 +55167,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][FO]",
             "domain": "한패스",
-            "ageDays": 6
+            "ageDays": 7
           },
           {
             "title": "[한패스 KB카드][BO] 외국인 계정의 블루 카드 발급 승인 시 기획서에 정의되지 않은 실명번호 오류 팝업이 노출되는 현상",
@@ -54907,7 +55176,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][BO]",
             "domain": "한패스",
-            "ageDays": 4
+            "ageDays": 5
           },
           {
             "title": "[대출비교][공통] 본인인증 수단으로 1원 인증 선택 후 화면 진입 시 오류 팝업이 노출되며 인증 진행이 불가능한 현상",
@@ -54916,7 +55185,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass]대출비교",
             "domain": "한패스",
-            "ageDays": 0
+            "ageDays": 1
           },
           {
             "title": "[공통][구인구직][증명서 발급](외국인) 일부 증명서 발급 항목에서 발급 불가 오류 ",
@@ -54925,7 +55194,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.16.0 (완료)",
             "domain": "한패스",
-            "ageDays": 370
+            "ageDays": 371
           },
           {
             "title": "[대출비교] 국적 선택 팝업에서 대출 가능 국가가 아닌 전세계 국가 전체 노출됨",
@@ -54934,7 +55203,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 300
+            "ageDays": 301
           },
           {
             "title": "[대출비교] 여권 인증 경로로 대출 비교 진입 시 여권번호 영역에 외국인등록번호 자동 세팅됨",
@@ -54943,7 +55212,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 300
+            "ageDays": 301
           },
           {
             "title": "[대출비교] 카자흐스탄 대출비교 이용 불가 현상",
@@ -54952,7 +55221,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 300
+            "ageDays": 301
           },
           {
             "title": "[대출비교][공통] 1원인증 오입력 시 15분 역카운트 리셋 동작 OS별 상이(iOS 리셋 / AOS 미리셋) – 정책 확인 필요",
@@ -54961,7 +55230,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 299
+            "ageDays": 300
           },
           {
             "title": "[대출비교]전화번호 벨리데이션 오류 상태에서 다음 버튼 활성화 표출",
@@ -54970,7 +55239,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 299
+            "ageDays": 300
           },
           {
             "title": "[대출비교] 승인 완료 / 승인 거절 시 앱푸시 미발송 현상",
@@ -54979,7 +55248,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 299
+            "ageDays": 300
           },
           {
             "title": "[대출비교]1원 인증번호 입력 시간 초과 후 계좌 재선택 화면에서 뒤로가기(\u003c) 시 만료된 1원인증 입력 화면이 재표출됨",
@@ -54988,7 +55257,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 299
+            "ageDays": 300
           },
           {
             "title": "[대출비교][iOS]셀피 인증 진입 시 카메라 접근 권한 미허용 상태에서도 권한 허용 팝업 미표출",
@@ -54997,7 +55266,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 299
+            "ageDays": 300
           },
           {
             "title": "[대출비교] 정보입력 화면의 이름, 국적이 출력되지 않는 현상",
@@ -55006,7 +55275,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 295
+            "ageDays": 296
           },
           {
             "title": "[대출비교] 1원 인증 인증번호 오입력  - 단말기 시스템 뒤로가기 및 좌측상단  \u003c 뒤로가기 선택 시 이전화면으로 돌아가지 않고 머물러 있는 현상",
@@ -55015,7 +55284,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 284
+            "ageDays": 285
           },
           {
             "title": "[K-Style_PICK][결제탭]  상단 '\u003c' 뒤로가기 → OS 뒤로가기 시 비정상 페이지 누적 현상",
@@ -55024,7 +55293,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H]v1.0.2-26.08 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 203
+            "ageDays": 204
           }
         ],
         "agingCount": 430,
@@ -55036,7 +55305,7 @@ header > div { min-width: 0; }
             "severity": "미지정",
             "version": "5.12.0 (완료)",
             "domain": "한패스",
-            "ageDays": 483
+            "ageDays": 484
           },
           {
             "title": "[AOS]통합QR결제 팝업 버튼 문구 변경 건.",
@@ -55045,7 +55314,7 @@ header > div { min-width: 0; }
             "severity": "미지정",
             "version": "5.13.0 (완료)",
             "domain": "한패스",
-            "ageDays": 462
+            "ageDays": 463
           },
           {
             "title": "[AOS][알림함] 앱푸시 알림 제목이 1줄만 노출됨",
@@ -55054,7 +55323,7 @@ header > div { min-width: 0; }
             "severity": "미지정",
             "version": "5.13.0 (완료)",
             "domain": "한패스",
-            "ageDays": 461
+            "ageDays": 462
           },
           {
             "title": "[iOS][교통충전] 추가된 안내문구 글머리기호&여백 수정 필요 (1)",
@@ -55063,7 +55332,7 @@ header > div { min-width: 0; }
             "severity": "미지정",
             "version": "5.13.0 (완료)",
             "domain": "한패스",
-            "ageDays": 460
+            "ageDays": 461
           },
           {
             "title": "[AOS][교통충전] 추가된 안내문구 글머리기호&여백 수정 필요",
@@ -55072,7 +55341,7 @@ header > div { min-width: 0; }
             "severity": "미지정",
             "version": "5.13.0 (완료)",
             "domain": "한패스",
-            "ageDays": 460
+            "ageDays": 461
           },
           {
             "title": "[공통][구인구직][증명서 발급](외국인) 일부 증명서 발급 항목에서 발급 불가 오류 ",
@@ -55081,7 +55350,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.16.0 (완료)",
             "domain": "한패스",
-            "ageDays": 370
+            "ageDays": 371
           },
           {
             "title": "[AOS][iOS] 해외배송&픽업 서비스 이용동의 - 제3자 개인정보제공동의 상세페이지 체크박스 미체크 되는 현상",
@@ -55090,7 +55359,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.16.1 (완료)",
             "domain": "한패스",
-            "ageDays": 357
+            "ageDays": 358
           },
           {
             "title": "[구인구직] (네트워크 오류 시) 지원취소 버튼 탭 시 오류팝업 가이드문구가 없는 현상 ",
@@ -55099,7 +55368,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.17.0 (완료)",
             "domain": "한패스",
-            "ageDays": 340
+            "ageDays": 341
           },
           {
             "title": "[대출비교]연간소득정보 입력 시 잘못된 금액 포맷(0,000,000) 입력 가능 및 0원 입력 시 벨리데이션 미동작",
@@ -55108,7 +55377,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 300
+            "ageDays": 301
           },
           {
             "title": "[대출비교] 정보입력화면 - 휴대폰번호 입력 필드 기획서와 상이함",
@@ -55117,7 +55386,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 300
+            "ageDays": 301
           },
           {
             "title": "[대출비교] 정보입력화면 - 여권 번호 입력 - 15자리 이상 입력되는 현상",
@@ -55126,7 +55395,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 300
+            "ageDays": 301
           },
           {
             "title": "[대출비교] 비자 타입 선택 시, 바텀시트 노출 상태에서 인터랙션 영역(Interaction Area) 상태 유지로 인한 영역 노출",
@@ -55135,7 +55404,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 300
+            "ageDays": 301
           },
           {
             "title": "[대출비교] 비자 타입 선택 바텀시트에서 기획서 기준 노출 순서 미적용",
@@ -55144,7 +55413,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 300
+            "ageDays": 301
           },
           {
             "title": "[대출비교] 비자 타입 선택 바텀시트 타이틀 문구가 기획서와 상이함",
@@ -55153,7 +55422,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 300
+            "ageDays": 301
           },
           {
             "title": "[대출비교] 국적 선택 팝업에서 대출 가능 국가가 아닌 전세계 국가 전체 노출됨",
@@ -55162,7 +55431,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 300
+            "ageDays": 301
           },
           {
             "title": "[대출비교] 외국인등록번호 13자리 입력 시 ‘-’(대시) 미표출",
@@ -55171,7 +55440,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 300
+            "ageDays": 301
           },
           {
             "title": "[대출비교] 여권 인증 경로로 대출 비교 진입 시 여권번호 영역에 외국인등록번호 자동 세팅됨",
@@ -55180,7 +55449,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 300
+            "ageDays": 301
           },
           {
             "title": "[대출비교] 정보 입력 화면 - 이름 Place holder → “이름” 으로 노출되는 현상",
@@ -55189,7 +55458,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 300
+            "ageDays": 301
           },
           {
             "title": "[대출비교] 카자흐스탄 대출비교 이용 불가 현상",
@@ -55198,7 +55467,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 300
+            "ageDays": 301
           },
           {
             "title": "[대출비교]약관 동의 후 ‘다음’ 선택 시 회색 로딩 화면 노출 현상",
@@ -55207,7 +55476,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 300
+            "ageDays": 301
           },
           {
             "title": "[대출비교]이용약관 스크롤 영역이 줄어드는 현상",
@@ -55216,7 +55485,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 300
+            "ageDays": 301
           },
           {
             "title": "[대출비교][약관안내_동의] 대출신청 내역 링크 버튼 롱 프레스/드래그 시 메뉴명 미노출 현상",
@@ -55225,7 +55494,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 300
+            "ageDays": 301
           },
           {
             "title": "[대출비교][안내 약관_동의] 화면 문구 띄어쓰기 오류",
@@ -55234,7 +55503,7 @@ header > div { min-width: 0; }
             "severity": "개선 의견",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 300
+            "ageDays": 301
           },
           {
             "title": "[대출비교][공통] 회원상태 일시정지 상태 - 대출 비교 선택 시 이용불가 팝업 내 거절사유 null 로 노출됨",
@@ -55243,7 +55512,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 300
+            "ageDays": 301
           },
           {
             "title": "[대출비교] 인증번호 불일치 팝업 [확인] 선택 - 시스템 뒤로가기 “1원입금 완료“팝업 내 확인 버튼이 영어로 노출",
@@ -55252,7 +55521,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 299
+            "ageDays": 300
           },
           {
             "title": "[대출비교] 1원인증 시간 만료 후 계좌선택 화면에서 뒤로가기(\u003c) 선택 시 404 에러 표출",
@@ -55261,7 +55530,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 299
+            "ageDays": 300
           },
           {
             "title": "[대출비교] 인증번호 입력필드 선택(인증번호 미입력) - 키패드 [이동] 선택 시 로딩되는 현상",
@@ -55270,7 +55539,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 299
+            "ageDays": 300
           },
           {
             "title": "[대출비교][공통] 1원인증 오입력 시 15분 역카운트 리셋 동작 OS별 상이(iOS 리셋 / AOS 미리셋) – 정책 확인 필요",
@@ -55279,7 +55548,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 299
+            "ageDays": 300
           },
           {
             "title": "[대출비교] 베트남 언어 설정 시 1원 인증 화면에서 입력시간 초과 안내 한글 표출",
@@ -55288,7 +55557,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 299
+            "ageDays": 300
           },
           {
             "title": "[대출비교]전화번호 벨리데이션 오류 상태에서 다음 버튼 활성화 표출",
@@ -55297,7 +55566,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 299
+            "ageDays": 300
           },
           {
             "title": "[대출비교] 승인 완료 / 승인 거절 시 앱푸시 미발송 현상",
@@ -55306,7 +55575,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 299
+            "ageDays": 300
           },
           {
             "title": "[대출비교] 정보입력화면(외국인등록번호 필드, 휴대전화번호 필드, 연간소득) 삭제 및 수정 시 커서가 뒤로 가는 현상\n\n",
@@ -55315,7 +55584,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 299
+            "ageDays": 300
           },
           {
             "title": "[대출비교]1원 인증번호 입력 시간 초과 후 계좌 재선택 화면에서 뒤로가기(\u003c) 시 만료된 1원인증 입력 화면이 재표출됨",
@@ -55324,7 +55593,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 299
+            "ageDays": 300
           },
           {
             "title": "[대출비교] 소득정보 입력 화면에서 ‘입사일자’ 항목이 ‘입사일시’로 잘못 노출됨",
@@ -55333,7 +55602,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 299
+            "ageDays": 300
           },
           {
             "title": "[대출비교][공통] 중국어(간체) 비자 타입 선택 목록에서 E-10 표기 시 하이픈(-) 누락",
@@ -55342,7 +55611,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 299
+            "ageDays": 300
           },
           {
             "title": "[대출비교] 모든 가심사 부결 화면에서 ‘메인으로 이동’ 버튼 선택 시 앱 메인이 아닌 대출비교 첫 화면으로 이동됨",
@@ -55351,7 +55620,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 299
+            "ageDays": 300
           },
           {
             "title": "[대출비교][iOS]셀피 인증 진입 시 카메라 접근 권한 미허용 상태에서도 권한 허용 팝업 미표출",
@@ -55360,7 +55629,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 299
+            "ageDays": 300
           },
           {
             "title": "[대출비교] 대출비교 안내화면 - AOS 시스템 뒤로가기 \u003c 2번 선택해야 한패스 홈으로 이동하는 현상",
@@ -55369,7 +55638,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 298
+            "ageDays": 299
           },
           {
             "title": "[대출비교] 비자 타입 목록 일부만 싱할라어로 표출되는 현상",
@@ -55378,7 +55647,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 298
+            "ageDays": 299
           },
           {
             "title": "[대출비교] 대출신청 내역 없음 화면 안내 문구 미표출",
@@ -55387,7 +55656,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 298
+            "ageDays": 299
           },
           {
             "title": "[대출비교] 상환방법 안내 문구 띄어쓰기 오류",
@@ -55396,7 +55665,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 298
+            "ageDays": 299
           },
           {
             "title": "[대출비교] 1원인증-인증번호 숫자3자리 입력 시 키패드 내려가지 않는 현상",
@@ -55405,7 +55674,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 298
+            "ageDays": 299
           },
           {
             "title": "[대출비교] 정보입력 화면의 이름, 국적이 출력되지 않는 현상",
@@ -55414,7 +55683,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 295
+            "ageDays": 296
           },
           {
             "title": "[대출비교] 1원 인증 인증번호 오입력  - 단말기 시스템 뒤로가기 및 좌측상단  \u003c 뒤로가기 선택 시 이전화면으로 돌아가지 않고 머물러 있는 현상",
@@ -55423,7 +55692,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 284
+            "ageDays": 285
           },
           {
             "title": "[전체메뉴] 좌/우 슬라이드 시 메뉴 패널 한 번 더 노출 되는 현상",
@@ -55432,7 +55701,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "[G.H]v1.0.2-26.08 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 203
+            "ageDays": 204
           },
           {
             "title": "[K-Style_PICK][결제탭]  상단 '\u003c' 뒤로가기 → OS 뒤로가기 시 비정상 페이지 누적 현상",
@@ -55441,7 +55710,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H]v1.0.2-26.08 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 203
+            "ageDays": 204
           },
           {
             "title": "[전체메뉴] 비로그인 상태로 K-Style PICK 진입 불가능 현상 ",
@@ -55450,7 +55719,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H]v1.0.2-26.08 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 203
+            "ageDays": 204
           },
           {
             "title": "[권한][AOS] 위치 권한 팝업 미허용 시 위치 권한 팝업 한 번 더 노출되는 현상 (iOS 미발생)",
@@ -55459,7 +55728,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "[G.H]v1.0.2-26.08 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 202
+            "ageDays": 203
           },
           {
             "title": "[관광객카드] 카드 등록 후 비밀번호 설정 시 ‘시스템 장애’ 팝업 노출 (카드 등록 불가)",
@@ -55468,7 +55737,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H]v1.0.2-26.06 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 200
+            "ageDays": 201
           },
           {
             "title": "[타발_9PAY][iOS] 이용 약관 [필수] → ‘[Required]’ 로 노출",
@@ -55477,7 +55746,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.22.1 (완료)",
             "domain": "한패스",
-            "ageDays": 182
+            "ageDays": 183
           }
         ],
         "agingDays": 30,
@@ -55489,21 +55758,21 @@ header > div { min-width: 0; }
     },
     "한패스": {
       "summary": {
-        "total": 1840,
-        "new": 163,
+        "total": 1844,
+        "new": 167,
         "inProgress": 20,
         "fixed": 0,
         "closed": 1357,
-        "todayNew": 6,
-        "newDelta": 6,
+        "todayNew": 4,
+        "newDelta": -2,
         "critical": 114,
-        "todayClosed": 30
+        "todayClosed": 0
       },
       "funnel": [
         {
           "stage": "등록",
-          "count": 163,
-          "rate": 8.9,
+          "count": 167,
+          "rate": 9.1,
           "width": 12
         },
         {
@@ -55539,18 +55808,11 @@ header > div { min-width: 0; }
         {
           "stage": "종료",
           "count": 1357,
-          "rate": 73.8,
+          "rate": 73.6,
           "width": 100
         }
       ],
       "daily": [
-        {
-          "date": "2026-11-02",
-          "new": 0,
-          "fixed": 0,
-          "closed": 0,
-          "deltaNew": 0
-        },
         {
           "date": "2026-11-03",
           "new": 3,
@@ -55753,6 +56015,13 @@ header > div { min-width: 0; }
           "fixed": 32,
           "closed": 30,
           "deltaNew": 6
+        },
+        {
+          "date": "2026-12-02",
+          "new": 4,
+          "fixed": 0,
+          "closed": 0,
+          "deltaNew": -2
         }
       ],
       "versions": [
@@ -56902,13 +57171,13 @@ header > div { min-width: 0; }
         },
         {
           "version": "[Hanpass][카드개편][FO]",
-          "total": 83,
-          "criticalMajor": 59,
-          "doneRate": 77.1,
+          "total": 84,
+          "criticalMajor": 60,
+          "doneRate": 76.2,
           "status": [
             {
               "label": "등록",
-              "count": 11
+              "count": 12
             },
             {
               "label": "진행중",
@@ -56934,7 +57203,7 @@ header > div { min-width: 0; }
             },
             {
               "label": "Major",
-              "count": 39
+              "count": 40
             },
             {
               "label": "Minor",
@@ -56944,19 +57213,19 @@ header > div { min-width: 0; }
           "priority": [
             {
               "label": "Medium",
-              "count": 83
+              "count": 84
             }
           ]
         },
         {
           "version": "[Hanpass]대출비교",
-          "total": 5,
-          "criticalMajor": 2,
-          "doneRate": 60.0,
+          "total": 8,
+          "criticalMajor": 3,
+          "doneRate": 37.5,
           "status": [
             {
               "label": "등록",
-              "count": 2
+              "count": 5
             },
             {
               "label": "QA확인",
@@ -56974,17 +57243,17 @@ header > div { min-width: 0; }
             },
             {
               "label": "Major",
-              "count": 1
+              "count": 2
             },
             {
               "label": "Minor",
-              "count": 3
+              "count": 5
             }
           ],
           "priority": [
             {
               "label": "Medium",
-              "count": 5
+              "count": 8
             }
           ]
         },
@@ -57371,7 +57640,7 @@ header > div { min-width: 0; }
               "done": 12,
               "total": 12,
               "rate": 100.0,
-              "previousRate": 0.0
+              "previousRate": 100.0
             },
             {
               "severity": "Minor",
@@ -57382,7 +57651,7 @@ header > div { min-width: 0; }
               "done": 8,
               "total": 9,
               "rate": 100.0,
-              "previousRate": 0.0
+              "previousRate": 100.0
             },
             {
               "severity": "합계",
@@ -57393,7 +57662,7 @@ header > div { min-width: 0; }
               "done": 20,
               "total": 21,
               "rate": 100.0,
-              "previousRate": 0.0
+              "previousRate": 100.0
             }
           ],
           "typeRows": [
@@ -57480,6 +57749,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 21,
+              "fixed": 21
+            },
+            {
+              "date": "2026-12-02",
               "registered": 21,
               "fixed": 21
             }
@@ -57647,6 +57921,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 4,
+              "fixed": 4
+            },
+            {
+              "date": "2026-12-02",
               "registered": 4,
               "fixed": 4
             }
@@ -58130,6 +58409,11 @@ header > div { min-width: 0; }
               "date": "2026-12-01",
               "registered": 7,
               "fixed": 6
+            },
+            {
+              "date": "2026-12-02",
+              "registered": 7,
+              "fixed": 6
             }
           ]
         },
@@ -58477,6 +58761,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 26,
+              "fixed": 24
+            },
+            {
+              "date": "2026-12-02",
               "registered": 26,
               "fixed": 24
             }
@@ -59116,6 +59405,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 29,
+              "fixed": 1
+            },
+            {
+              "date": "2026-12-02",
               "registered": 29,
               "fixed": 1
             }
@@ -59857,6 +60151,11 @@ header > div { min-width: 0; }
               "date": "2026-12-01",
               "registered": 11,
               "fixed": 1
+            },
+            {
+              "date": "2026-12-02",
+              "registered": 11,
+              "fixed": 1
             }
           ]
         },
@@ -60442,6 +60741,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 7,
+              "fixed": 2
+            },
+            {
+              "date": "2026-12-02",
               "registered": 7,
               "fixed": 2
             }
@@ -61243,6 +61547,11 @@ header > div { min-width: 0; }
               "date": "2026-12-01",
               "registered": 20,
               "fixed": 20
+            },
+            {
+              "date": "2026-12-02",
+              "registered": 20,
+              "fixed": 20
             }
           ]
         },
@@ -61988,6 +62297,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 3,
+              "fixed": 3
+            },
+            {
+              "date": "2026-12-02",
               "registered": 3,
               "fixed": 3
             }
@@ -62935,6 +63249,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 26,
+              "fixed": 26
+            },
+            {
+              "date": "2026-12-02",
               "registered": 26,
               "fixed": 26
             }
@@ -63988,6 +64307,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 34,
+              "fixed": 34
+            },
+            {
+              "date": "2026-12-02",
               "registered": 34,
               "fixed": 34
             }
@@ -65144,6 +65468,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 9,
+              "fixed": 9
+            },
+            {
+              "date": "2026-12-02",
               "registered": 9,
               "fixed": 9
             }
@@ -66413,6 +66742,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 117,
+              "fixed": 117
+            },
+            {
+              "date": "2026-12-02",
               "registered": 117,
               "fixed": 117
             }
@@ -67752,6 +68086,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 82,
+              "fixed": 82
+            },
+            {
+              "date": "2026-12-02",
               "registered": 82,
               "fixed": 82
             }
@@ -69388,6 +69727,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 24,
+              "fixed": 24
+            },
+            {
+              "date": "2026-12-02",
               "registered": 24,
               "fixed": 24
             }
@@ -71192,6 +71536,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 103,
+              "fixed": 99
+            },
+            {
+              "date": "2026-12-02",
               "registered": 103,
               "fixed": 99
             }
@@ -73097,6 +73446,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 68,
+              "fixed": 67
+            },
+            {
+              "date": "2026-12-02",
               "registered": 68,
               "fixed": 67
             }
@@ -75018,6 +75372,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 4,
+              "fixed": 3
+            },
+            {
+              "date": "2026-12-02",
               "registered": 4,
               "fixed": 3
             }
@@ -77130,6 +77489,11 @@ header > div { min-width: 0; }
               "date": "2026-12-01",
               "registered": 35,
               "fixed": 34
+            },
+            {
+              "date": "2026-12-02",
+              "registered": 35,
+              "fixed": 34
             }
           ]
         },
@@ -79200,6 +79564,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 4,
+              "fixed": 4
+            },
+            {
+              "date": "2026-12-02",
               "registered": 4,
               "fixed": 4
             }
@@ -81552,6 +81921,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 3,
+              "fixed": 3
+            },
+            {
+              "date": "2026-12-02",
               "registered": 3,
               "fixed": 3
             }
@@ -84044,6 +84418,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 27,
+              "fixed": 23
+            },
+            {
+              "date": "2026-12-02",
               "registered": 27,
               "fixed": 23
             }
@@ -86713,6 +87092,11 @@ header > div { min-width: 0; }
               "date": "2026-12-01",
               "registered": 33,
               "fixed": 32
+            },
+            {
+              "date": "2026-12-02",
+              "registered": 33,
+              "fixed": 32
             }
           ]
         },
@@ -87088,6 +87472,11 @@ header > div { min-width: 0; }
               "date": "2026-12-01",
               "registered": 20,
               "fixed": 19
+            },
+            {
+              "date": "2026-12-02",
+              "registered": 20,
+              "fixed": 19
             }
           ]
         },
@@ -87248,6 +87637,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 5,
+              "fixed": 5
+            },
+            {
+              "date": "2026-12-02",
               "registered": 5,
               "fixed": 5
             }
@@ -87896,6 +88290,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 26,
+              "fixed": 7
+            },
+            {
+              "date": "2026-12-02",
               "registered": 26,
               "fixed": 7
             }
@@ -88560,6 +88959,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 48,
+              "fixed": 48
+            },
+            {
+              "date": "2026-12-02",
               "registered": 48,
               "fixed": 48
             }
@@ -89272,6 +89676,11 @@ header > div { min-width: 0; }
               "date": "2026-12-01",
               "registered": 313,
               "fixed": 313
+            },
+            {
+              "date": "2026-12-02",
+              "registered": 313,
+              "fixed": 313
             }
           ]
         },
@@ -89951,6 +90360,11 @@ header > div { min-width: 0; }
               "date": "2026-12-01",
               "registered": 165,
               "fixed": 164
+            },
+            {
+              "date": "2026-12-02",
+              "registered": 165,
+              "fixed": 164
             }
           ]
         },
@@ -90271,6 +90685,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 15,
+              "fixed": 0
+            },
+            {
+              "date": "2026-12-02",
               "registered": 15,
               "fixed": 0
             }
@@ -90692,6 +91111,11 @@ header > div { min-width: 0; }
               "date": "2026-12-01",
               "registered": 36,
               "fixed": 34
+            },
+            {
+              "date": "2026-12-02",
+              "registered": 36,
+              "fixed": 34
             }
           ]
         },
@@ -90988,20 +91412,25 @@ header > div { min-width: 0; }
               "date": "2026-12-01",
               "registered": 124,
               "fixed": 117
+            },
+            {
+              "date": "2026-12-02",
+              "registered": 124,
+              "fixed": 117
             }
           ]
         },
         {
           "version": "[Hanpass][카드개편][FO]",
-          "total": 83,
-          "open": 19,
+          "total": 84,
+          "open": 20,
           "devDone": 46,
           "qaRegression": 15,
           "backlogTransfer": 0,
           "done": 3,
-          "scopeTotal": 83,
-          "doneRate": 77.1,
-          "latestSnapshot": "2026-12-01",
+          "scopeTotal": 84,
+          "doneRate": 76.2,
+          "latestSnapshot": "2026-12-02",
           "severityRows": [
             {
               "severity": "Critical",
@@ -91012,18 +91441,18 @@ header > div { min-width: 0; }
               "done": 0,
               "total": 17,
               "rate": 76.5,
-              "previousRate": 70.6
+              "previousRate": 76.5
             },
             {
               "severity": "Major",
-              "open": 11,
+              "open": 12,
               "devDone": 20,
               "qaRegression": 5,
               "backlogTransfer": 0,
               "done": 3,
-              "total": 39,
-              "rate": 71.8,
-              "previousRate": 61.5
+              "total": 40,
+              "rate": 70.0,
+              "previousRate": 71.8
             },
             {
               "severity": "Minor",
@@ -91034,24 +91463,24 @@ header > div { min-width: 0; }
               "done": 0,
               "total": 24,
               "rate": 83.3,
-              "previousRate": 69.6
+              "previousRate": 83.3
             },
             {
               "severity": "합계",
-              "open": 19,
+              "open": 20,
               "devDone": 46,
               "qaRegression": 15,
               "backlogTransfer": 0,
               "done": 3,
-              "total": 83,
-              "rate": 77.1,
-              "previousRate": 67.1
+              "total": 84,
+              "rate": 76.2,
+              "previousRate": 77.1
             }
           ],
           "typeRows": [
             {
               "type": "기능",
-              "total": 42,
+              "total": 43,
               "severity": [
                 {
                   "label": "Blocker",
@@ -91063,7 +91492,7 @@ header > div { min-width: 0; }
                 },
                 {
                   "label": "Major",
-                  "count": 20
+                  "count": 21
                 },
                 {
                   "label": "Minor",
@@ -91238,20 +91667,25 @@ header > div { min-width: 0; }
               "date": "2026-12-01",
               "registered": 83,
               "fixed": 64
+            },
+            {
+              "date": "2026-12-02",
+              "registered": 84,
+              "fixed": 64
             }
           ]
         },
         {
           "version": "[Hanpass]대출비교",
-          "total": 5,
-          "open": 2,
+          "total": 8,
+          "open": 5,
           "devDone": 0,
           "qaRegression": 2,
           "backlogTransfer": 0,
           "done": 1,
-          "scopeTotal": 5,
-          "doneRate": 60.0,
-          "latestSnapshot": "2026-12-01",
+          "scopeTotal": 8,
+          "doneRate": 37.5,
+          "latestSnapshot": "2026-12-02",
           "severityRows": [
             {
               "severity": "Critical",
@@ -91262,43 +91696,67 @@ header > div { min-width: 0; }
               "done": 0,
               "total": 1,
               "rate": 0.0,
-              "previousRate": 0
+              "previousRate": 0.0
             },
             {
               "severity": "Major",
-              "open": 0,
+              "open": 1,
               "devDone": 0,
               "qaRegression": 0,
               "backlogTransfer": 0,
               "done": 1,
-              "total": 1,
-              "rate": 100.0,
-              "previousRate": 0
+              "total": 2,
+              "rate": 50.0,
+              "previousRate": 100.0
             },
             {
               "severity": "Minor",
-              "open": 1,
+              "open": 3,
               "devDone": 0,
               "qaRegression": 2,
               "backlogTransfer": 0,
               "done": 0,
-              "total": 3,
-              "rate": 66.7,
-              "previousRate": 0
+              "total": 5,
+              "rate": 40.0,
+              "previousRate": 66.7
             },
             {
               "severity": "합계",
-              "open": 2,
+              "open": 5,
               "devDone": 0,
               "qaRegression": 2,
               "backlogTransfer": 0,
               "done": 1,
-              "total": 5,
-              "rate": 60.0,
-              "previousRate": 0
+              "total": 8,
+              "rate": 37.5,
+              "previousRate": 60.0
             }
           ],
           "typeRows": [
+            {
+              "type": "UX/UI",
+              "total": 3,
+              "severity": [
+                {
+                  "label": "Minor",
+                  "count": 3
+                }
+              ]
+            },
+            {
+              "type": "다국어",
+              "total": 3,
+              "severity": [
+                {
+                  "label": "Major",
+                  "count": 1
+                },
+                {
+                  "label": "Minor",
+                  "count": 2
+                }
+              ]
+            },
             {
               "type": "기능",
               "total": 2,
@@ -91312,32 +91770,17 @@ header > div { min-width: 0; }
                   "count": 1
                 }
               ]
-            },
-            {
-              "type": "다국어",
-              "total": 2,
-              "severity": [
-                {
-                  "label": "Minor",
-                  "count": 2
-                }
-              ]
-            },
-            {
-              "type": "UX/UI",
-              "total": 1,
-              "severity": [
-                {
-                  "label": "Minor",
-                  "count": 1
-                }
-              ]
             }
           ],
           "daily": [
             {
               "date": "2026-12-01",
               "registered": 5,
+              "fixed": 3
+            },
+            {
+              "date": "2026-12-02",
+              "registered": 8,
               "fixed": 3
             }
           ]
@@ -91488,6 +91931,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 8,
+              "fixed": 3
+            },
+            {
+              "date": "2026-12-02",
               "registered": 8,
               "fixed": 3
             }
@@ -92139,6 +92587,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 11,
+              "fixed": 11
+            },
+            {
+              "date": "2026-12-02",
               "registered": 11,
               "fixed": 11
             }
@@ -92972,6 +93425,11 @@ header > div { min-width: 0; }
               "date": "2026-12-01",
               "registered": 7,
               "fixed": 5
+            },
+            {
+              "date": "2026-12-02",
+              "registered": 7,
+              "fixed": 5
             }
           ]
         },
@@ -93724,6 +94182,11 @@ header > div { min-width: 0; }
               "date": "2026-12-01",
               "registered": 121,
               "fixed": 120
+            },
+            {
+              "date": "2026-12-02",
+              "registered": 121,
+              "fixed": 120
             }
           ]
         },
@@ -94341,6 +94804,11 @@ header > div { min-width: 0; }
               "date": "2026-12-01",
               "registered": 131,
               "fixed": 130
+            },
+            {
+              "date": "2026-12-02",
+              "registered": 131,
+              "fixed": 130
             }
           ]
         },
@@ -94871,6 +95339,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 1,
+              "fixed": 1
+            },
+            {
+              "date": "2026-12-02",
               "registered": 1,
               "fixed": 1
             }
@@ -96923,6 +97396,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 3,
+              "fixed": 3
+            },
+            {
+              "date": "2026-12-02",
               "registered": 3,
               "fixed": 3
             }
@@ -99592,6 +100070,11 @@ header > div { min-width: 0; }
               "date": "2026-12-01",
               "registered": 8,
               "fixed": 8
+            },
+            {
+              "date": "2026-12-02",
+              "registered": 8,
+              "fixed": 8
             }
           ]
         },
@@ -100664,18 +101147,23 @@ header > div { min-width: 0; }
               "date": "2026-12-01",
               "registered": 13,
               "fixed": 10
+            },
+            {
+              "date": "2026-12-02",
+              "registered": 13,
+              "fixed": 10
             }
           ]
         }
       ],
-      "defaultProjectVersion": "[Hanpass][카드개편][FO]",
+      "defaultProjectVersion": "[Hanpass]대출비교",
       "selectedVersion": "ALL",
       "distributions": {
         "ALL": {
           "status": [
             {
               "label": "등록",
-              "count": 163
+              "count": 167
             },
             {
               "label": "진행중",
@@ -100701,11 +101189,11 @@ header > div { min-width: 0; }
             },
             {
               "label": "Major",
-              "count": 643
+              "count": 645
             },
             {
               "label": "Minor",
-              "count": 968
+              "count": 970
             },
             {
               "label": "미지정",
@@ -100723,7 +101211,7 @@ header > div { min-width: 0; }
             },
             {
               "label": "Medium",
-              "count": 1794
+              "count": 1798
             },
             {
               "label": "Low",
@@ -100741,13 +101229,6 @@ header > div { min-width: 0; }
         }
       },
       "heatmap": [
-        {
-          "date": "2026-11-02",
-          "new": 0,
-          "fixed": 0,
-          "closed": 0,
-          "deltaNew": 0
-        },
         {
           "date": "2026-11-03",
           "new": 3,
@@ -100950,6 +101431,13 @@ header > div { min-width: 0; }
           "fixed": 32,
           "closed": 30,
           "deltaNew": 6
+        },
+        {
+          "date": "2026-12-02",
+          "new": 4,
+          "fixed": 0,
+          "closed": 0,
+          "deltaNew": -2
         }
       ],
       "reportBoard": {
@@ -100978,6 +101466,94 @@ header > div { min-width: 0; }
         "recent": []
       },
       "recent": [
+        {
+          "id": "42a73fbd-1951-81d8-9da5-c5215e6f8ff3",
+          "title": "[대출비교][공통] 다국어 설정 시 대출 신청 내역의 ‘부결’ 상태 문구가 미노출되는 현상",
+          "status": "등록 (Registered)",
+          "stage": "등록",
+          "severity": "Major",
+          "defectType": "다국어",
+          "priority": "Medium",
+          "assignee": "미지정",
+          "version": "[Hanpass]대출비교",
+          "versionRaw": "[Hanpass]대출비교",
+          "domain": "한패스",
+          "os": "미지정",
+          "createdAt": "2026-12-02T06:08:00.000Z",
+          "createdDate": "2026-12-02",
+          "fixedAt": "",
+          "fixedDate": "",
+          "closedAt": "",
+          "closedDate": "",
+          "url": "https://app.notion.com/p/42a73fbd195181d89da5c5215e6f8ff3",
+          "lastEditedAt": "2026-12-02T06:10:00.000Z"
+        },
+        {
+          "id": "42a73fbd-1951-81b6-b03b-f6e5a554e0d4",
+          "title": "[한패스 KB카드][공통] 카드 신청 취소 완료 시 신청 취소 안내 토스트 팝업이 미노출되는 현상",
+          "status": "등록 (Registered)",
+          "stage": "등록",
+          "severity": "Major",
+          "defectType": "기능",
+          "priority": "Medium",
+          "assignee": "미지정",
+          "version": "[Hanpass][카드개편][FO]",
+          "versionRaw": "[Hanpass][카드개편][FO]",
+          "domain": "한패스",
+          "os": "미지정",
+          "createdAt": "2026-12-02T01:34:00.000Z",
+          "createdDate": "2026-12-02",
+          "fixedAt": "",
+          "fixedDate": "",
+          "closedAt": "",
+          "closedDate": "",
+          "url": "https://app.notion.com/p/KB-42a73fbd195181b6b03bf6e5a554e0d4",
+          "lastEditedAt": "2026-12-02T01:36:00.000Z"
+        },
+        {
+          "id": "42a73fbd-1951-8107-8d2e-e7172d32ba90",
+          "title": "[대출비교][공통] 대출 상품 리스트에서 한패스파이낸셜 금융기관명이 'HPF'로 노출되는 현상",
+          "status": "등록 (Registered)",
+          "stage": "등록",
+          "severity": "Minor",
+          "defectType": "UX/UI",
+          "priority": "Medium",
+          "assignee": "미지정",
+          "version": "[Hanpass]대출비교",
+          "versionRaw": "[Hanpass]대출비교",
+          "domain": "한패스",
+          "os": "미지정",
+          "createdAt": "2026-12-02T01:23:00.000Z",
+          "createdDate": "2026-12-02",
+          "fixedAt": "",
+          "fixedDate": "",
+          "closedAt": "",
+          "closedDate": "",
+          "url": "https://app.notion.com/p/HPF-42a73fbd195181078d2ee7172d32ba90",
+          "lastEditedAt": "2026-12-02T01:54:00.000Z"
+        },
+        {
+          "id": "42a73fbd-1951-8146-8c48-d183078d598c",
+          "title": "[대출비교][공통] 한패스파이낸셜 대출 상품 상세 화면에서 금융기관명이 미노출되는 현상",
+          "status": "등록 (Registered)",
+          "stage": "등록",
+          "severity": "Minor",
+          "defectType": "UX/UI",
+          "priority": "Medium",
+          "assignee": "미지정",
+          "version": "[Hanpass]대출비교",
+          "versionRaw": "[Hanpass]대출비교",
+          "domain": "한패스",
+          "os": "미지정",
+          "createdAt": "2026-12-02T01:21:00.000Z",
+          "createdDate": "2026-12-02",
+          "fixedAt": "",
+          "fixedDate": "",
+          "closedAt": "",
+          "closedDate": "",
+          "url": "https://app.notion.com/p/42a73fbd195181468c48d183078d598c",
+          "lastEditedAt": "2026-12-02T01:54:00.000Z"
+        },
         {
           "id": "42973fbd-1951-8020-974d-ceebc6ced662",
           "title": "[한패스 KB카드][공통]카드 상품명 영역 초과 시 단어 단위로 줄바꿈 처리 안되는 현상",
@@ -101109,101 +101685,13 @@ header > div { min-width: 0; }
           "closedDate": "",
           "url": "https://app.notion.com/p/42973fbd1951811f9c61d33bb8ef3bd8",
           "lastEditedAt": "2026-12-01T05:27:00.000Z"
-        },
-        {
-          "id": "42573fbd-1951-816e-998d-fec70e4aebd3",
-          "title": "[계좌관리][공통] PIN 비밀번호 설정 화면에서 생체인증 등록 영역의 노출 조건을 충족한 사용자에게 해당 영역이 미노출되는 현상",
-          "status": "완료 (Done)",
-          "stage": "종료",
-          "severity": "Major",
-          "defectType": "기능",
-          "priority": "Medium",
-          "assignee": "미지정",
-          "version": "6.0.7 (완료)",
-          "versionRaw": "[Hanpass]v6.0.7-(완료)",
-          "domain": "한패스",
-          "os": "미지정",
-          "createdAt": "2026-11-27T06:47:00.000Z",
-          "createdDate": "2026-11-27",
-          "fixedAt": "2026-11-30T23:59:00.000Z",
-          "fixedDate": "2026-12-01",
-          "closedAt": "2026-11-30T23:59:00.000Z",
-          "closedDate": "2026-12-01",
-          "url": "https://app.notion.com/p/PIN-42573fbd1951816e998dfec70e4aebd3",
-          "lastEditedAt": "2026-11-30T23:59:00.000Z"
-        },
-        {
-          "id": "42573fbd-1951-81e0-8cfd-ec2bada6304e",
-          "title": "[계좌관리][공통] PIN 비밀번호 초기 설정 후 재입력 시 비밀번호 불일치 오류 문구가 미노출되는 현상",
-          "status": "완료 (Done)",
-          "stage": "종료",
-          "severity": "Minor",
-          "defectType": "기획서 수정 요청",
-          "priority": "Medium",
-          "assignee": "미지정",
-          "version": "6.0.7 (완료)",
-          "versionRaw": "[Hanpass]v6.0.7-(완료)",
-          "domain": "한패스",
-          "os": "미지정",
-          "createdAt": "2026-11-27T06:45:00.000Z",
-          "createdDate": "2026-11-27",
-          "fixedAt": "2026-11-30T23:59:00.000Z",
-          "fixedDate": "2026-12-01",
-          "closedAt": "2026-11-30T23:59:00.000Z",
-          "closedDate": "2026-12-01",
-          "url": "https://app.notion.com/p/PIN-42573fbd195181e08cfdec2bada6304e",
-          "lastEditedAt": "2026-11-30T23:59:00.000Z"
-        },
-        {
-          "id": "42573fbd-1951-810d-a718-ed3808dad15a",
-          "title": "[계좌관리][공통] 1원 인증 완료 후 PIN 비밀번호 입력 화면의 타이틀 문구가 기획서와 상이하게 노출되는 현상",
-          "status": "완료 (Done)",
-          "stage": "종료",
-          "severity": "Minor",
-          "defectType": "기획서 수정 요청",
-          "priority": "Medium",
-          "assignee": "미지정",
-          "version": "6.0.7 (완료)",
-          "versionRaw": "[Hanpass]v6.0.7-(완료)",
-          "domain": "한패스",
-          "os": "미지정",
-          "createdAt": "2026-11-27T04:45:00.000Z",
-          "createdDate": "2026-11-27",
-          "fixedAt": "2026-12-01T05:47:00.000Z",
-          "fixedDate": "2026-12-01",
-          "closedAt": "2026-12-01T05:47:00.000Z",
-          "closedDate": "2026-12-01",
-          "url": "https://app.notion.com/p/1-PIN-42573fbd1951810da718ed3808dad15a",
-          "lastEditedAt": "2026-12-01T05:47:00.000Z"
-        },
-        {
-          "id": "42573fbd-1951-81bc-9517-cc54b017c38a",
-          "title": "[계좌관리][공통] PIN 비밀번호 변경 완료 후 변경 직전 화면이 아닌 계좌관리 화면으로 이동하는 현상",
-          "status": "완료 (Done)",
-          "stage": "종료",
-          "severity": "Major",
-          "defectType": "기능",
-          "priority": "Medium",
-          "assignee": "미지정",
-          "version": "6.0.7 (완료)",
-          "versionRaw": "[Hanpass]v6.0.7-(완료)",
-          "domain": "한패스",
-          "os": "미지정",
-          "createdAt": "2026-11-27T04:25:00.000Z",
-          "createdDate": "2026-11-27",
-          "fixedAt": "2026-12-01T00:54:00.000Z",
-          "fixedDate": "2026-12-01",
-          "closedAt": "2026-12-01T00:54:00.000Z",
-          "closedDate": "2026-12-01",
-          "url": "https://app.notion.com/p/PIN-42573fbd195181bc9517cc54b017c38a",
-          "lastEditedAt": "2026-12-01T00:54:00.000Z"
         }
       ],
       "quality": {
         "unresolvedCritical": 29,
-        "unresolvedMajor": 197,
+        "unresolvedMajor": 199,
         "awaitingVerification": 62,
-        "highCount": 226,
+        "highCount": 228,
         "high": [
           {
             "title": "[SDK변경][Go.Hanpass][iOS] PIN입력 화면 전환 때 상태바 제어 시 앱 크래시 현상 ",
@@ -101212,7 +101700,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[교통카드]SDK변경 (완료)",
             "domain": "한패스",
-            "ageDays": 76
+            "ageDays": 77
           },
           {
             "title": "[QR결제] QR 미노출 상태에서 ‘QR보기’ 시 QR 미노출 및 정의되지 않은 팝업 노출되는 현상 ",
@@ -101221,7 +101709,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][EMVQR] (완료)",
             "domain": "한패스",
-            "ageDays": 48
+            "ageDays": 49
           },
           {
             "title": "[QR결제] QR 미노출 및 생성 실패 팝업 노출되는 현상  ",
@@ -101230,7 +101718,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][EMVQR] (완료)",
             "domain": "한패스",
-            "ageDays": 48
+            "ageDays": 49
           },
           {
             "title": "[회원정보관리][BO] 기본정보 수정 화면에서 주소 검색 버튼 선택 시 500 서버 오류 페이지가 노출되는 현상",
@@ -101239,7 +101727,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][BO]",
             "domain": "한패스",
-            "ageDays": 25
+            "ageDays": 26
           },
           {
             "title": "[회원정보관리][BO] 보유카드의 ‘연회비 환불예상’ 선택 시 예상 환불금액 팝업이 미노출되고 500 오류 페이지로 이동하는 현상",
@@ -101248,7 +101736,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][BO]",
             "domain": "한패스",
-            "ageDays": 25
+            "ageDays": 26
           },
           {
             "title": "[결함] 타이틀을 입력해주세요. ",
@@ -101257,7 +101745,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][앱개편][충전+ATM출금] (완료)",
             "domain": "한패스",
-            "ageDays": 22
+            "ageDays": 23
           },
           {
             "title": "[카드신청][공통] 카드 발급 완료 후 신청 완료 화면으로 이동하지 않는 현상",
@@ -101266,7 +101754,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][FO]",
             "domain": "한패스",
-            "ageDays": 21
+            "ageDays": 22
           },
           {
             "title": "[카드신청][공통] 블루(비RF)2 카드 신청 시 월렛 잔액이 충분함에도 교통카드 보증금 납부가 진행되지 않는 현상",
@@ -101275,7 +101763,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][FO]",
             "domain": "한패스",
-            "ageDays": 21
+            "ageDays": 22
           },
           {
             "title": "[카드신청][BO] APP에서 KB카드 신청 완료 후 발급접수내역에 신규 신청 건이 노출되지 않는 현상",
@@ -101284,7 +101772,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][BO]",
             "domain": "한패스",
-            "ageDays": 21
+            "ageDays": 22
           },
           {
             "title": "[카드신청][공통] 카드 신청 페이지 진입 시 간헐적으로 OTT 인증 연결 실패(OTT_NETWORK_OR_CORS) 오류가 발생하여 진입 불가능한 현상",
@@ -101293,7 +101781,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][FO]",
             "domain": "한패스",
-            "ageDays": 21
+            "ageDays": 22
           },
           {
             "title": "[카드관리][공통] 당월 카드 결제 실적이 없는 계정에서 카드 실적 및 카드 혜택 영역 전체가 미노출되는 현상",
@@ -101302,7 +101790,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][FO]",
             "domain": "한패스",
-            "ageDays": 20
+            "ageDays": 21
           },
           {
             "title": "[카드관리][공통] 카드 결제 실적이 존재함에도 카드 실적 및 카드 혜택 영역이 미노출되는 현상",
@@ -101311,7 +101799,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][FO]",
             "domain": "한패스",
-            "ageDays": 20
+            "ageDays": 21
           },
           {
             "title": "[한패스 KB카드][공통] 카드 메뉴 진입 시 로그인 연결 확인 오류로 서비스 진입이 불가능한 현상",
@@ -101320,7 +101808,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][FO]",
             "domain": "한패스",
-            "ageDays": 18
+            "ageDays": 19
           },
           {
             "title": "[영업일 관리][BO] 엑셀 다운로드 양식에 데이터 입력 후 업로드 시 오류 알럿이 발생하며 영업일 정보 등록이 불가능한 현상",
@@ -101329,7 +101817,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][BO]",
             "domain": "한패스",
-            "ageDays": 14
+            "ageDays": 15
           },
           {
             "title": "[영업점 관리][BO] 영업점 등록 시 저장이 정상적으로 완료되지 않는 현상",
@@ -101338,7 +101826,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][BO]",
             "domain": "한패스",
-            "ageDays": 14
+            "ageDays": 15
           },
           {
             "title": "[한패스 KB카드][iOS] 카드 신청 과정에서 PIN 번호 입력이 불가능하여 신청 절차를 진행할 수 없는 현상",
@@ -101347,7 +101835,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][FO]",
             "domain": "한패스",
-            "ageDays": 11
+            "ageDays": 12
           },
           {
             "title": "[한패스 KB카드][공통] 정상 발급된 KB카드 번호 입력 시 카드 정보 확인 오류로 카드 등록이 불가능한 현상",
@@ -101356,7 +101844,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][FO]",
             "domain": "한패스",
-            "ageDays": 11
+            "ageDays": 12
           },
           {
             "title": "[한패스 KB카드][AOS] 폴더블 단말에서 카드 목록 화면 진입 후 기기 펼침 시 로그인 연결 오류 화면이 노출되는 현상",
@@ -101365,7 +101853,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][FO]",
             "domain": "한패스",
-            "ageDays": 8
+            "ageDays": 9
           },
           {
             "title": "[한패스 KB카드][공통] 추천인 코드가 등록된 계정으로 카드 신청 시 불필요한 검증으로 인해 신청이 차단되는 현상",
@@ -101374,7 +101862,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][FO]",
             "domain": "한패스",
-            "ageDays": 8
+            "ageDays": 9
           },
           {
             "title": "[한패스 KB카드][카드 등록][공통] 카드 비밀번호 설정 완료 후 카드 등록 완료 화면으로 이동하지 않고 미정의 안내 문구가 노출되는 현상",
@@ -101383,7 +101871,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][FO]",
             "domain": "한패스",
-            "ageDays": 8
+            "ageDays": 9
           },
           {
             "title": "[한패스 KB카드][공통] 교통카드 충전 오류 발생 이후 뒤로가기 선택 시 Bottom Sheet가 노출되며 화면 이탈이 불가한 현상",
@@ -101392,7 +101880,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][FO]",
             "domain": "한패스",
-            "ageDays": 7
+            "ageDays": 8
           },
           {
             "title": "[한패스 KB카드][공통] 교통카드 충전 시 PIN 입력 이후 '신청 정보를 확인해 주세요.' 팝업이 노출되며 충전 진행이 불가한 현상",
@@ -101401,7 +101889,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][FO]",
             "domain": "한패스",
-            "ageDays": 7
+            "ageDays": 8
           },
           {
             "title": "[한패스 KB카드][BO] 최초 충전금이 설정된 카드 상품의 발급 신청 시 기획서에 정의되지 않은 오류 팝업 노출 및 발급 신청 불가 현상",
@@ -101410,7 +101898,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][BO]",
             "domain": "한패스",
-            "ageDays": 6
+            "ageDays": 7
           },
           {
             "title": "[한패스 KB카드][공통] 카드 분실신고 해제 시 기획서에 정의되지 않은 오류 문구 노출 및 분실신고 해제 불가 현상",
@@ -101419,7 +101907,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][FO]",
             "domain": "한패스",
-            "ageDays": 6
+            "ageDays": 7
           },
           {
             "title": "[한패스 KB카드][공통] 카드 분실신고 해제 과정에서 가상 키패드 Enter 키 선택 시 화면 백화 및 이탈 불가 현상",
@@ -101428,7 +101916,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][FO]",
             "domain": "한패스",
-            "ageDays": 6
+            "ageDays": 7
           },
           {
             "title": "[한패스 KB카드][공통] 카드 비밀번호 변경 시 연속된 숫자 입력 후 확인 버튼 선택 시 화면 백화 및 이탈 불가 현상",
@@ -101437,7 +101925,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][FO]",
             "domain": "한패스",
-            "ageDays": 6
+            "ageDays": 7
           },
           {
             "title": "[한패스 KB카드][공통] 카드 비밀번호 변경 시 CVC 가상 키패드 Enter 키 선택 후 화면 백화 및 이탈 불가 현상",
@@ -101446,7 +101934,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][FO]",
             "domain": "한패스",
-            "ageDays": 6
+            "ageDays": 7
           },
           {
             "title": "[한패스 KB카드][BO] 외국인 계정의 블루 카드 발급 승인 시 기획서에 정의되지 않은 실명번호 오류 팝업이 노출되는 현상",
@@ -101455,7 +101943,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass][카드개편][BO]",
             "domain": "한패스",
-            "ageDays": 4
+            "ageDays": 5
           },
           {
             "title": "[대출비교][공통] 본인인증 수단으로 1원 인증 선택 후 화면 진입 시 오류 팝업이 노출되며 인증 진행이 불가능한 현상",
@@ -101464,7 +101952,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[Hanpass]대출비교",
             "domain": "한패스",
-            "ageDays": 0
+            "ageDays": 1
           },
           {
             "title": "[공통][구인구직][증명서 발급](외국인) 일부 증명서 발급 항목에서 발급 불가 오류 ",
@@ -101473,7 +101961,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.16.0 (완료)",
             "domain": "한패스",
-            "ageDays": 370
+            "ageDays": 371
           },
           {
             "title": "[대출비교] 국적 선택 팝업에서 대출 가능 국가가 아닌 전세계 국가 전체 노출됨",
@@ -101482,7 +101970,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 300
+            "ageDays": 301
           },
           {
             "title": "[대출비교] 여권 인증 경로로 대출 비교 진입 시 여권번호 영역에 외국인등록번호 자동 세팅됨",
@@ -101491,7 +101979,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 300
+            "ageDays": 301
           },
           {
             "title": "[대출비교] 카자흐스탄 대출비교 이용 불가 현상",
@@ -101500,7 +101988,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 300
+            "ageDays": 301
           },
           {
             "title": "[대출비교][공통] 1원인증 오입력 시 15분 역카운트 리셋 동작 OS별 상이(iOS 리셋 / AOS 미리셋) – 정책 확인 필요",
@@ -101509,7 +101997,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 299
+            "ageDays": 300
           },
           {
             "title": "[대출비교]전화번호 벨리데이션 오류 상태에서 다음 버튼 활성화 표출",
@@ -101518,7 +102006,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 299
+            "ageDays": 300
           },
           {
             "title": "[대출비교] 승인 완료 / 승인 거절 시 앱푸시 미발송 현상",
@@ -101527,7 +102015,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 299
+            "ageDays": 300
           },
           {
             "title": "[대출비교]1원 인증번호 입력 시간 초과 후 계좌 재선택 화면에서 뒤로가기(\u003c) 시 만료된 1원인증 입력 화면이 재표출됨",
@@ -101536,7 +102024,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 299
+            "ageDays": 300
           },
           {
             "title": "[대출비교][iOS]셀피 인증 진입 시 카메라 접근 권한 미허용 상태에서도 권한 허용 팝업 미표출",
@@ -101545,7 +102033,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 299
+            "ageDays": 300
           },
           {
             "title": "[대출비교] 정보입력 화면의 이름, 국적이 출력되지 않는 현상",
@@ -101554,7 +102042,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 295
+            "ageDays": 296
           },
           {
             "title": "[대출비교] 1원 인증 인증번호 오입력  - 단말기 시스템 뒤로가기 및 좌측상단  \u003c 뒤로가기 선택 시 이전화면으로 돌아가지 않고 머물러 있는 현상",
@@ -101563,7 +102051,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 284
+            "ageDays": 285
           },
           {
             "title": "[타발_9PAY]추가 서류 제출 선택 - 송금인 촬영 준비 화면 내 인증서류 미노출",
@@ -101572,7 +102060,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.22.1 (완료)",
             "domain": "한패스",
-            "ageDays": 180
+            "ageDays": 181
           },
           {
             "title": "[타발_9PAY]‘신청 내용 확인’페이지 진입 시 오류 팝업 노출 되는 현상",
@@ -101581,7 +102069,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.22.1 (완료)",
             "domain": "한패스",
-            "ageDays": 179
+            "ageDays": 180
           },
           {
             "title": "[타발_9PAY]유효하지 않은 생년월일 입력 시 에러 팝업 노출 ",
@@ -101590,7 +102078,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.22.1 (완료)",
             "domain": "한패스",
-            "ageDays": 179
+            "ageDays": 180
           },
           {
             "title": "[타발_9PAY]본인 외, 베트남 신분증 선택 시 신분증 앞면, 증명서 필드 미노출 ",
@@ -101599,7 +102087,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.22.1 (완료)",
             "domain": "한패스",
-            "ageDays": 179
+            "ageDays": 180
           },
           {
             "title": "[타발_9PAY][iOS]신청 완료(QR 생성)페이지 내 우측 상단 ‘X’버튼 미노출",
@@ -101608,7 +102096,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.22.1 (완료)",
             "domain": "한패스",
-            "ageDays": 179
+            "ageDays": 180
           },
           {
             "title": "[타발_9PAY] 내역 관리 - 입금 만료일 초과 시에도 ‘입금 대기’ 상태로 노출되는 현상 ",
@@ -101617,7 +102105,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.22.1 (완료)",
             "domain": "한패스",
-            "ageDays": 176
+            "ageDays": 177
           },
           {
             "title": "[외화충전] 충전 시도 시 ‘월렛 보유 한도 팝업’ 노출 되며 충전 불가능 한 현상 ",
@@ -101626,7 +102114,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "Hanpass - Backlog",
             "domain": "한패스",
-            "ageDays": 158
+            "ageDays": 159
           },
           {
             "title": "[HC][공통] ‘결제 확인’ 팝업 노출 후 뒤로가기 두 번 선택 시 이전 화면으로 이동하는 현상 ",
@@ -101635,7 +102123,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.25.0 (완료)",
             "domain": "한패스",
-            "ageDays": 123
+            "ageDays": 124
           },
           {
             "title": "[HC][공통] ‘가입 내역 없음’ 팝업 노출 상태에서 OS물리백/스와이프 시 팝업 미닫힘 및 이전 화면 이동 현상 ",
@@ -101644,7 +102132,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.25.0 (완료)",
             "domain": "한패스",
-            "ageDays": 123
+            "ageDays": 124
           },
           {
             "title": "[VENTAJA][AOS] 6자리 PIN 입력 페이지에서 다크모드 설정 시 키패드 오류 노출되는 현상 ",
@@ -101653,7 +102141,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.25.0 (완료)",
             "domain": "한패스",
-            "ageDays": 123
+            "ageDays": 124
           }
         ],
         "agingCount": 282,
@@ -101665,7 +102153,7 @@ header > div { min-width: 0; }
             "severity": "미지정",
             "version": "5.12.0 (완료)",
             "domain": "한패스",
-            "ageDays": 483
+            "ageDays": 484
           },
           {
             "title": "[AOS]통합QR결제 팝업 버튼 문구 변경 건.",
@@ -101674,7 +102162,7 @@ header > div { min-width: 0; }
             "severity": "미지정",
             "version": "5.13.0 (완료)",
             "domain": "한패스",
-            "ageDays": 462
+            "ageDays": 463
           },
           {
             "title": "[AOS][알림함] 앱푸시 알림 제목이 1줄만 노출됨",
@@ -101683,7 +102171,7 @@ header > div { min-width: 0; }
             "severity": "미지정",
             "version": "5.13.0 (완료)",
             "domain": "한패스",
-            "ageDays": 461
+            "ageDays": 462
           },
           {
             "title": "[iOS][교통충전] 추가된 안내문구 글머리기호&여백 수정 필요 (1)",
@@ -101692,7 +102180,7 @@ header > div { min-width: 0; }
             "severity": "미지정",
             "version": "5.13.0 (완료)",
             "domain": "한패스",
-            "ageDays": 460
+            "ageDays": 461
           },
           {
             "title": "[AOS][교통충전] 추가된 안내문구 글머리기호&여백 수정 필요",
@@ -101701,7 +102189,7 @@ header > div { min-width: 0; }
             "severity": "미지정",
             "version": "5.13.0 (완료)",
             "domain": "한패스",
-            "ageDays": 460
+            "ageDays": 461
           },
           {
             "title": "[공통][구인구직][증명서 발급](외국인) 일부 증명서 발급 항목에서 발급 불가 오류 ",
@@ -101710,7 +102198,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.16.0 (완료)",
             "domain": "한패스",
-            "ageDays": 370
+            "ageDays": 371
           },
           {
             "title": "[AOS][iOS] 해외배송&픽업 서비스 이용동의 - 제3자 개인정보제공동의 상세페이지 체크박스 미체크 되는 현상",
@@ -101719,7 +102207,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.16.1 (완료)",
             "domain": "한패스",
-            "ageDays": 357
+            "ageDays": 358
           },
           {
             "title": "[구인구직] (네트워크 오류 시) 지원취소 버튼 탭 시 오류팝업 가이드문구가 없는 현상 ",
@@ -101728,7 +102216,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.17.0 (완료)",
             "domain": "한패스",
-            "ageDays": 340
+            "ageDays": 341
           },
           {
             "title": "[대출비교]연간소득정보 입력 시 잘못된 금액 포맷(0,000,000) 입력 가능 및 0원 입력 시 벨리데이션 미동작",
@@ -101737,7 +102225,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 300
+            "ageDays": 301
           },
           {
             "title": "[대출비교] 정보입력화면 - 휴대폰번호 입력 필드 기획서와 상이함",
@@ -101746,7 +102234,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 300
+            "ageDays": 301
           },
           {
             "title": "[대출비교] 정보입력화면 - 여권 번호 입력 - 15자리 이상 입력되는 현상",
@@ -101755,7 +102243,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 300
+            "ageDays": 301
           },
           {
             "title": "[대출비교] 비자 타입 선택 시, 바텀시트 노출 상태에서 인터랙션 영역(Interaction Area) 상태 유지로 인한 영역 노출",
@@ -101764,7 +102252,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 300
+            "ageDays": 301
           },
           {
             "title": "[대출비교] 비자 타입 선택 바텀시트에서 기획서 기준 노출 순서 미적용",
@@ -101773,7 +102261,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 300
+            "ageDays": 301
           },
           {
             "title": "[대출비교] 비자 타입 선택 바텀시트 타이틀 문구가 기획서와 상이함",
@@ -101782,7 +102270,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 300
+            "ageDays": 301
           },
           {
             "title": "[대출비교] 국적 선택 팝업에서 대출 가능 국가가 아닌 전세계 국가 전체 노출됨",
@@ -101791,7 +102279,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 300
+            "ageDays": 301
           },
           {
             "title": "[대출비교] 외국인등록번호 13자리 입력 시 ‘-’(대시) 미표출",
@@ -101800,7 +102288,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 300
+            "ageDays": 301
           },
           {
             "title": "[대출비교] 여권 인증 경로로 대출 비교 진입 시 여권번호 영역에 외국인등록번호 자동 세팅됨",
@@ -101809,7 +102297,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 300
+            "ageDays": 301
           },
           {
             "title": "[대출비교] 정보 입력 화면 - 이름 Place holder → “이름” 으로 노출되는 현상",
@@ -101818,7 +102306,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 300
+            "ageDays": 301
           },
           {
             "title": "[대출비교] 카자흐스탄 대출비교 이용 불가 현상",
@@ -101827,7 +102315,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 300
+            "ageDays": 301
           },
           {
             "title": "[대출비교]약관 동의 후 ‘다음’ 선택 시 회색 로딩 화면 노출 현상",
@@ -101836,7 +102324,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 300
+            "ageDays": 301
           },
           {
             "title": "[대출비교]이용약관 스크롤 영역이 줄어드는 현상",
@@ -101845,7 +102333,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 300
+            "ageDays": 301
           },
           {
             "title": "[대출비교][약관안내_동의] 대출신청 내역 링크 버튼 롱 프레스/드래그 시 메뉴명 미노출 현상",
@@ -101854,7 +102342,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 300
+            "ageDays": 301
           },
           {
             "title": "[대출비교][안내 약관_동의] 화면 문구 띄어쓰기 오류",
@@ -101863,7 +102351,7 @@ header > div { min-width: 0; }
             "severity": "개선 의견",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 300
+            "ageDays": 301
           },
           {
             "title": "[대출비교][공통] 회원상태 일시정지 상태 - 대출 비교 선택 시 이용불가 팝업 내 거절사유 null 로 노출됨",
@@ -101872,7 +102360,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 300
+            "ageDays": 301
           },
           {
             "title": "[대출비교] 인증번호 불일치 팝업 [확인] 선택 - 시스템 뒤로가기 “1원입금 완료“팝업 내 확인 버튼이 영어로 노출",
@@ -101881,7 +102369,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 299
+            "ageDays": 300
           },
           {
             "title": "[대출비교] 1원인증 시간 만료 후 계좌선택 화면에서 뒤로가기(\u003c) 선택 시 404 에러 표출",
@@ -101890,7 +102378,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 299
+            "ageDays": 300
           },
           {
             "title": "[대출비교] 인증번호 입력필드 선택(인증번호 미입력) - 키패드 [이동] 선택 시 로딩되는 현상",
@@ -101899,7 +102387,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 299
+            "ageDays": 300
           },
           {
             "title": "[대출비교][공통] 1원인증 오입력 시 15분 역카운트 리셋 동작 OS별 상이(iOS 리셋 / AOS 미리셋) – 정책 확인 필요",
@@ -101908,7 +102396,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 299
+            "ageDays": 300
           },
           {
             "title": "[대출비교] 베트남 언어 설정 시 1원 인증 화면에서 입력시간 초과 안내 한글 표출",
@@ -101917,7 +102405,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 299
+            "ageDays": 300
           },
           {
             "title": "[대출비교]전화번호 벨리데이션 오류 상태에서 다음 버튼 활성화 표출",
@@ -101926,7 +102414,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 299
+            "ageDays": 300
           },
           {
             "title": "[대출비교] 승인 완료 / 승인 거절 시 앱푸시 미발송 현상",
@@ -101935,7 +102423,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 299
+            "ageDays": 300
           },
           {
             "title": "[대출비교] 정보입력화면(외국인등록번호 필드, 휴대전화번호 필드, 연간소득) 삭제 및 수정 시 커서가 뒤로 가는 현상\n\n",
@@ -101944,7 +102432,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 299
+            "ageDays": 300
           },
           {
             "title": "[대출비교]1원 인증번호 입력 시간 초과 후 계좌 재선택 화면에서 뒤로가기(\u003c) 시 만료된 1원인증 입력 화면이 재표출됨",
@@ -101953,7 +102441,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 299
+            "ageDays": 300
           },
           {
             "title": "[대출비교] 소득정보 입력 화면에서 ‘입사일자’ 항목이 ‘입사일시’로 잘못 노출됨",
@@ -101962,7 +102450,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 299
+            "ageDays": 300
           },
           {
             "title": "[대출비교][공통] 중국어(간체) 비자 타입 선택 목록에서 E-10 표기 시 하이픈(-) 누락",
@@ -101971,7 +102459,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 299
+            "ageDays": 300
           },
           {
             "title": "[대출비교] 모든 가심사 부결 화면에서 ‘메인으로 이동’ 버튼 선택 시 앱 메인이 아닌 대출비교 첫 화면으로 이동됨",
@@ -101980,7 +102468,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 299
+            "ageDays": 300
           },
           {
             "title": "[대출비교][iOS]셀피 인증 진입 시 카메라 접근 권한 미허용 상태에서도 권한 허용 팝업 미표출",
@@ -101989,7 +102477,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 299
+            "ageDays": 300
           },
           {
             "title": "[대출비교] 대출비교 안내화면 - AOS 시스템 뒤로가기 \u003c 2번 선택해야 한패스 홈으로 이동하는 현상",
@@ -101998,7 +102486,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 298
+            "ageDays": 299
           },
           {
             "title": "[대출비교] 비자 타입 목록 일부만 싱할라어로 표출되는 현상",
@@ -102007,7 +102495,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 298
+            "ageDays": 299
           },
           {
             "title": "[대출비교] 대출신청 내역 없음 화면 안내 문구 미표출",
@@ -102016,7 +102504,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 298
+            "ageDays": 299
           },
           {
             "title": "[대출비교] 상환방법 안내 문구 띄어쓰기 오류",
@@ -102025,7 +102513,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 298
+            "ageDays": 299
           },
           {
             "title": "[대출비교] 1원인증-인증번호 숫자3자리 입력 시 키패드 내려가지 않는 현상",
@@ -102034,7 +102522,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 298
+            "ageDays": 299
           },
           {
             "title": "[대출비교] 정보입력 화면의 이름, 국적이 출력되지 않는 현상",
@@ -102043,7 +102531,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 295
+            "ageDays": 296
           },
           {
             "title": "[대출비교] 1원 인증 인증번호 오입력  - 단말기 시스템 뒤로가기 및 좌측상단  \u003c 뒤로가기 선택 시 이전화면으로 돌아가지 않고 머물러 있는 현상",
@@ -102052,7 +102540,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
-            "ageDays": 284
+            "ageDays": 285
           },
           {
             "title": "[타발_9PAY][iOS] 이용 약관 [필수] → ‘[Required]’ 로 노출",
@@ -102061,7 +102549,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.22.1 (완료)",
             "domain": "한패스",
-            "ageDays": 182
+            "ageDays": 183
           },
           {
             "title": "[타발_9PAY]송금인 촬영 준비 화면 내 타이틀 문구 기획서와 상이",
@@ -102070,7 +102558,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.22.1 (완료)",
             "domain": "한패스",
-            "ageDays": 182
+            "ageDays": 183
           },
           {
             "title": "[타발_9PAY]송금인 정보 입력 화면 내 신분증 정보 영역 상이",
@@ -102079,7 +102567,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.22.1 (완료)",
             "domain": "한패스",
-            "ageDays": 182
+            "ageDays": 183
           },
           {
             "title": "[타발_9PAY]송금인 정보 입력 화면 내 주민등록증 - 인라인 에러 문구 불일치 ",
@@ -102088,7 +102576,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.22.1 (완료)",
             "domain": "한패스",
-            "ageDays": 182
+            "ageDays": 183
           },
           {
             "title": "[타발_9PAY]QR 송금정보 화면 내 문구 기획서와 상이",
@@ -102097,7 +102585,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.22.1 (완료)",
             "domain": "한패스",
-            "ageDays": 180
+            "ageDays": 181
           },
           {
             "title": "[타발_9PAY]송금 진행 상황 BS 화면 내 날짜 영역 ‘KST’ 미노출",
@@ -102106,7 +102594,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "5.22.1 (완료)",
             "domain": "한패스",
-            "ageDays": 180
+            "ageDays": 181
           }
         ],
         "agingDays": 30,
@@ -102173,13 +102661,6 @@ header > div { min-width: 0; }
         }
       ],
       "daily": [
-        {
-          "date": "2026-11-02",
-          "new": 0,
-          "fixed": 0,
-          "closed": 0,
-          "deltaNew": 0
-        },
         {
           "date": "2026-11-03",
           "new": 0,
@@ -102378,6 +102859,13 @@ header > div { min-width: 0; }
         },
         {
           "date": "2026-12-01",
+          "new": 0,
+          "fixed": 0,
+          "closed": 0,
+          "deltaNew": 0
+        },
+        {
+          "date": "2026-12-02",
           "new": 0,
           "fixed": 0,
           "closed": 0,
@@ -103853,6 +104341,11 @@ header > div { min-width: 0; }
               "date": "2026-12-01",
               "registered": 20,
               "fixed": 1
+            },
+            {
+              "date": "2026-12-02",
+              "registered": 20,
+              "fixed": 1
             }
           ]
         },
@@ -104767,6 +105260,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 15,
+              "fixed": 15
+            },
+            {
+              "date": "2026-12-02",
               "registered": 15,
               "fixed": 15
             }
@@ -105946,6 +106444,11 @@ header > div { min-width: 0; }
               "date": "2026-12-01",
               "registered": 55,
               "fixed": 54
+            },
+            {
+              "date": "2026-12-02",
+              "registered": 55,
+              "fixed": 54
             }
           ]
         },
@@ -106746,6 +107249,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 5,
+              "fixed": 5
+            },
+            {
+              "date": "2026-12-02",
               "registered": 5,
               "fixed": 5
             }
@@ -107934,6 +108442,11 @@ header > div { min-width: 0; }
               "date": "2026-12-01",
               "registered": 101,
               "fixed": 101
+            },
+            {
+              "date": "2026-12-02",
+              "registered": 101,
+              "fixed": 101
             }
           ]
         },
@@ -108359,6 +108872,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 37,
+              "fixed": 30
+            },
+            {
+              "date": "2026-12-02",
               "registered": 37,
               "fixed": 30
             }
@@ -108920,6 +109438,11 @@ header > div { min-width: 0; }
               "date": "2026-12-01",
               "registered": 172,
               "fixed": 166
+            },
+            {
+              "date": "2026-12-02",
+              "registered": 172,
+              "fixed": 166
             }
           ]
         },
@@ -109388,6 +109911,11 @@ header > div { min-width: 0; }
             },
             {
               "date": "2026-12-01",
+              "registered": 34,
+              "fixed": 34
+            },
+            {
+              "date": "2026-12-02",
               "registered": 34,
               "fixed": 34
             }
@@ -110516,6 +111044,11 @@ header > div { min-width: 0; }
               "date": "2026-12-01",
               "registered": 7,
               "fixed": 7
+            },
+            {
+              "date": "2026-12-02",
+              "registered": 7,
+              "fixed": 7
             }
           ]
         }
@@ -110565,13 +111098,6 @@ header > div { min-width: 0; }
         }
       },
       "heatmap": [
-        {
-          "date": "2026-11-02",
-          "new": 0,
-          "fixed": 0,
-          "closed": 0,
-          "deltaNew": 0
-        },
         {
           "date": "2026-11-03",
           "new": 0,
@@ -110770,6 +111296,13 @@ header > div { min-width: 0; }
         },
         {
           "date": "2026-12-01",
+          "new": 0,
+          "fixed": 0,
+          "closed": 0,
+          "deltaNew": 0
+        },
+        {
+          "date": "2026-12-02",
           "new": 0,
           "fixed": 0,
           "closed": 0,
@@ -111036,7 +111569,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 69
+            "ageDays": 70
           },
           {
             "title": "[마이페이지][공통] 무기명 계정에서 추가 인증 후 ‘여권 등록’ 화면으로 이동되지 않아 기명 전환이 불가한 현상",
@@ -111045,7 +111578,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 69
+            "ageDays": 70
           },
           {
             "title": "[K-Trip][공통] ‘상품 정보 및 금액 확인 팝업’ 취소 후 앱 재진입 시 팝업 미노출 및 정의되지 않은 화면 노출",
@@ -111054,7 +111587,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 62
+            "ageDays": 63
           },
           {
             "title": "[공항철도][공통] 교차 로그인 후 결제 및 화면 이탈 시 세션 만료가 즉시 처리되지 않는 현상",
@@ -111063,7 +111596,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 60
+            "ageDays": 61
           },
           {
             "title": "[로그인][공통] 제휴사 가입 계정으로 로그인 및 비인가 서비스 접근이 가능한 현상",
@@ -111072,7 +111605,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 60
+            "ageDays": 61
           },
           {
             "title": "[홈][Web] 저속 네트워크 환경에서 필수 JS Chunk 로딩 Timeout으로 서비스 진입이 불가능한 현상",
@@ -111081,7 +111614,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 56
+            "ageDays": 57
           },
           {
             "title": "[로그인][공통] 비밀번호 재설정 완료 후 변경된 비밀번호로 로그인 시 로그인이 해제되는 현상",
@@ -111090,7 +111623,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 54
+            "ageDays": 55
           },
           {
             "title": "[월렛][자동충전카드][공통] 자동 충전 설정 불가한 현상 ",
@@ -111099,7 +111632,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 54
+            "ageDays": 55
           },
           {
             "title": "[젠데스크][AOS] 폴더블 단말에서 화면 해상도에 따라 젠데스크 닫기가 불가능한 현상",
@@ -111108,7 +111641,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 50
+            "ageDays": 51
           },
           {
             "title": "[K-Style_PICK][결제탭]  상단 '\u003c' 뒤로가기 → OS 뒤로가기 시 비정상 페이지 누적 현상",
@@ -111117,7 +111650,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H]v1.0.2-26.08 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 203
+            "ageDays": 204
           },
           {
             "title": "[전체메뉴] 비로그인 상태로 K-Style PICK 진입 불가능 현상 ",
@@ -111126,7 +111659,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H]v1.0.2-26.08 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 203
+            "ageDays": 204
           },
           {
             "title": "[관광객카드] 카드 등록 후 비밀번호 설정 시 ‘시스템 장애’ 팝업 노출 (카드 등록 불가)",
@@ -111135,7 +111668,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H]v1.0.2-26.06 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 200
+            "ageDays": 201
           },
           {
             "title": "[K-Style_PICK] 비로그인 시 ‘뷰티 정보 상세’ 페이지 접근 불가능 ",
@@ -111144,7 +111677,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H]v1.0.2-26.08 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 172
+            "ageDays": 173
           },
           {
             "title": "[내쿠폰] ‘버스 예약’ 페이지 내 ‘뒤로가기’ 선택 시 이전 화면으로 이동 안 하는 현상",
@@ -111153,7 +111686,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H]v1.0.2-26.08 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 165
+            "ageDays": 166
           },
           {
             "title": "[iOS]’사용자 위치 사용 권한’ 허용 후 앱 재진입 시 팝업 재노출 되는 현상",
@@ -111162,7 +111695,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H]v1.0.2-26.08 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 161
+            "ageDays": 162
           },
           {
             "title": "[팝업노출][추가인증][iOS] 언어 변경 시 ‘카드 신청’ 팝업 내 ‘x’ 버튼 무반응 현상  ",
@@ -111171,7 +111704,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H]v1.0.2-26.08 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 130
+            "ageDays": 131
           },
           {
             "title": "[팝업노출][추가인증][iOS] 언어 변경 시 ‘고객확인정보 등록’ 화면 내 ‘\u003c’ 뒤로가기 버튼 무반응 현상  ",
@@ -111180,7 +111713,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H]v1.0.2-26.08 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 127
+            "ageDays": 128
           },
           {
             "title": "[운영관리][온보딩관리] 사용 중인 노출 순서 선택 시 중복 안내 팝업이 미노출되는 현상 ",
@@ -111189,7 +111722,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][BO]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 71
+            "ageDays": 72
           },
           {
             "title": "[운영관리][메인배너수정] 미지원 이미지 형식인 WEBP 파일이 등록되는 현상",
@@ -111198,7 +111731,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][BO]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 71
+            "ageDays": 72
           },
           {
             "title": "[운영관리][메인배너관리] 미지원 이미지 형식인 WEBP 파일이 등록되는 현상 ",
@@ -111207,7 +111740,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][BO]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 71
+            "ageDays": 72
           },
           {
             "title": "[홈 관리][추천여행지관리] WEBP 이미지 등록 시 시스템 오류 코드가 노출되는 현상",
@@ -111216,7 +111749,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][BO]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 71
+            "ageDays": 72
           },
           {
             "title": "[홈][MOVE] 추천 여행지 검색 결과가 2건 이상인 경우 첫 번째 목록이 자동 선택되는 현상 ",
@@ -111225,7 +111758,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 70
+            "ageDays": 71
           },
           {
             "title": "[시스템관리][전체메뉴관리] 노출 순서를 ‘비노출’로 설정 시 메뉴 수정이 불가한 현상 ",
@@ -111234,7 +111767,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][BO]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 70
+            "ageDays": 71
           },
           {
             "title": "[시스템관리][전체메뉴관리] 노출 순서를 ‘비노출’로 설정 시 메뉴 등록이 불가한 현상 ",
@@ -111243,7 +111776,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][BO]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 70
+            "ageDays": 71
           },
           {
             "title": "[통합길찾기] 출발지와 도착지가 동일할 경우 토스트 팝업 미노출 되는 현상 ",
@@ -111252,7 +111785,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 70
+            "ageDays": 71
           },
           {
             "title": "[통합길찾기]경로 상세 화면에서 경로 라인 일부가 상세 팝업에 가려지는 현상",
@@ -111261,7 +111794,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 70
+            "ageDays": 71
           },
           {
             "title": "[통합길찾기][iOS] 기기 위치 서비스 OFF 상태에서 ‘현재 위치’ 버튼이 미노출되는 현상",
@@ -111270,7 +111803,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 70
+            "ageDays": 71
           },
           {
             "title": "[온보딩][풀팝업][AOS] OS 물리백 선택 시 팝업이 닫히지 않고 앱이 종료되는 현상 ",
@@ -111279,7 +111812,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 70
+            "ageDays": 71
           },
           {
             "title": "[홈][EXPLORE][공통]  K-Festival 목록 내 Translate 선택 시 무반응인 현상 ",
@@ -111288,7 +111821,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 69
+            "ageDays": 70
           },
           {
             "title": "[홈][PAY][공통] 월렛 영역 ‘>’ 아이콘 선택 시 ‘월렛 내역 조회’ 화면으로 이동하는 현상",
@@ -111297,7 +111830,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 69
+            "ageDays": 70
           },
           {
             "title": "[통합길찾기][근처장소][공통] 평점이 동일한 경우 리뷰 수 기준으로 정렬되지 않는 현상",
@@ -111306,7 +111839,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 69
+            "ageDays": 70
           },
           {
             "title": "[홈][PAY][공통] 등록된 카드가 존재하는 경우에도 ‘내 카드’ 영역이 미노출되는 현상",
@@ -111315,7 +111848,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 69
+            "ageDays": 70
           },
           {
             "title": "[통합길찾기][경로상세][공통] CTA 화면에서 뒤로가기 후 경로 상세 화면의 종료 버튼이 동작하지 않는 현상",
@@ -111324,7 +111857,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 69
+            "ageDays": 70
           },
           {
             "title": "[해외송금][공통] ‘송금신청정보 입력’ 화면에서 입력 필드가 중복 노출되는 현상",
@@ -111333,7 +111866,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H]추후 수정-백로그",
             "domain": "GoHanpass",
-            "ageDays": 69
+            "ageDays": 70
           },
           {
             "title": "[홈][MOVE][공통] 메인 이벤트 배너가 1건인 경우에도 인디케이터가 노출되는 현상",
@@ -111342,7 +111875,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 69
+            "ageDays": 70
           },
           {
             "title": "[마이페이지][내쿠폰][공통] ‘내 쿠폰’ 화면에서 뒤로가기가 동작하지 않는 현상",
@@ -111351,7 +111884,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 69
+            "ageDays": 70
           },
           {
             "title": "[마이페이지][공통] ‘내 정보 관리’ 화면에서 뒤로가기가 동작하지 않는 현상",
@@ -111360,7 +111893,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 69
+            "ageDays": 70
           },
           {
             "title": "[홈][MOVE][공통] ‘추천 여행지’ 노출 건수가 0건인 경우에도 해당 영역이 노출되는 현상",
@@ -111369,7 +111902,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 69
+            "ageDays": 70
           },
           {
             "title": "[날씨][공통] ‘이번주 날씨’ 영역에 날씨 정보가 미노출되는 현상",
@@ -111378,7 +111911,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 69
+            "ageDays": 70
           },
           {
             "title": "[공항철도][예약자정보][공통] 등록된 영문 중간 이름(Middle Name)이 미노출되는 현상",
@@ -111387,7 +111920,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 64
+            "ageDays": 65
           },
           {
             "title": "[공항철도][정산내역] 주문번호 선택 시 예약 상세 화면으로 이동하지 않는 현상",
@@ -111396,7 +111929,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][BO]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 64
+            "ageDays": 65
           },
           {
             "title": "[공항철도][티켓관리] 매입가 수정 완료 시 완료 토스트가 미노출되는 현상",
@@ -111405,7 +111938,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][BO]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 64
+            "ageDays": 65
           },
           {
             "title": "[마이페이지][공통] 알림 없을 시에도 알림 아이콘 뱃지 노출 되는 현상 ",
@@ -111414,7 +111947,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 64
+            "ageDays": 65
           },
           {
             "title": "[날씨][공통] ‘오늘 날씨’ 영역의 강수확률이 지역과 관계없이 0%로 고정 노출되는 현상",
@@ -111423,7 +111956,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 64
+            "ageDays": 65
           },
           {
             "title": "[프로모션배너][공통] 전체보기 화면에서 프로모션명이 말줄임 처리되어 노출되는 현상",
@@ -111432,7 +111965,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 64
+            "ageDays": 65
           },
           {
             "title": "[통합길찾기][경로상세][공통] 소요시간 영역 내 ‘최적 경로’ 및 ‘최소예상요금’ 라벨이 미노출되는 현상",
@@ -111441,7 +111974,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 64
+            "ageDays": 65
           },
           {
             "title": "[통합길찾기][경로상세][공통] 구간별 소요시간이 미노출되는 현상",
@@ -111450,7 +111983,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 64
+            "ageDays": 65
           },
           {
             "title": "[설정][로그인비밀번호변경][무기명][공통] 부가 정보 입력 화면에서 뒤로가기 시 홈 화면으로 이동하는 현상",
@@ -111459,7 +111992,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 64
+            "ageDays": 65
           },
           {
             "title": "[마이페이지][내정보관리][공통] PIN 변경 선택 시 ‘비밀번호 변경’ Bottom Sheet가 노출되는 현상",
@@ -111468,7 +112001,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 64
+            "ageDays": 65
           },
           {
             "title": "[공항철도][예약자정보][공통] 이메일 형식에 대한 유효성 검증이 동작하지 않는 현상",
@@ -111477,7 +112010,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 63
+            "ageDays": 64
           }
         ],
         "agingCount": 148,
@@ -111489,7 +112022,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "[G.H]v1.0.2-26.08 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 203
+            "ageDays": 204
           },
           {
             "title": "[K-Style_PICK][결제탭]  상단 '\u003c' 뒤로가기 → OS 뒤로가기 시 비정상 페이지 누적 현상",
@@ -111498,7 +112031,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H]v1.0.2-26.08 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 203
+            "ageDays": 204
           },
           {
             "title": "[전체메뉴] 비로그인 상태로 K-Style PICK 진입 불가능 현상 ",
@@ -111507,7 +112040,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H]v1.0.2-26.08 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 203
+            "ageDays": 204
           },
           {
             "title": "[권한][AOS] 위치 권한 팝업 미허용 시 위치 권한 팝업 한 번 더 노출되는 현상 (iOS 미발생)",
@@ -111516,7 +112049,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "[G.H]v1.0.2-26.08 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 202
+            "ageDays": 203
           },
           {
             "title": "[관광객카드] 카드 등록 후 비밀번호 설정 시 ‘시스템 장애’ 팝업 노출 (카드 등록 불가)",
@@ -111525,7 +112058,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H]v1.0.2-26.06 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 200
+            "ageDays": 201
           },
           {
             "title": "[회원가입][인증번호입력]’다시받기’ 선택 후 3분 카운팅 초과 시 ‘인증번호 입력 시간 초과 팝업’ 미노출  ",
@@ -111534,7 +112067,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "[G.H]v1.0.2-26.08 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 173
+            "ageDays": 174
           },
           {
             "title": "[K-Style_PICK] 비로그인 시 ‘뷰티 정보 상세’ 페이지 접근 불가능 ",
@@ -111543,7 +112076,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H]v1.0.2-26.08 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 172
+            "ageDays": 173
           },
           {
             "title": "[BI] 버스, KTX 결제 팝업 내 네이밍 변경 안 되어있는 현상 ",
@@ -111552,7 +112085,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "[G.H]v1.0.2-26.08 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 167
+            "ageDays": 168
           },
           {
             "title": "[BI][관광객카드] ‘카드 디자인 선택’ 화면 내 네이밍 변경 안 되어 있는 현상 ",
@@ -111561,7 +112094,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "[G.H]v1.0.2-26.08 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 167
+            "ageDays": 168
           },
           {
             "title": "[BI][고객센터] 자주 묻는 질문 내 카테고리 명칭 수정 안 되어 있는 현상",
@@ -111570,7 +112103,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "[G.H]v1.0.2-26.08 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 167
+            "ageDays": 168
           },
           {
             "title": " [챗봇] 키패드 열려있는 상태로 화면 스크롤 시 전 화면 노출 및 선택 가능 현상 ",
@@ -111579,7 +112112,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "[G.H]v1.0.2-26.08 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 166
+            "ageDays": 167
           },
           {
             "title": "[iOS]월렛 영역 내 아이콘 비정상 노출 되는 현상",
@@ -111588,7 +112121,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "[G.H]v1.0.2-26.08 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 166
+            "ageDays": 167
           },
           {
             "title": "[K-Style_PICK] ‘길찾기’ 버튼 포커싱 오류",
@@ -111597,7 +112130,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "[G.H]v1.0.2-26.08 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 165
+            "ageDays": 166
           },
           {
             "title": "[내쿠폰] ‘버스 예약’ 페이지 내 ‘뒤로가기’ 선택 시 이전 화면으로 이동 안 하는 현상",
@@ -111606,7 +112139,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H]v1.0.2-26.08 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 165
+            "ageDays": 166
           },
           {
             "title": "[iOS]’사용자 위치 사용 권한’ 허용 후 앱 재진입 시 팝업 재노출 되는 현상",
@@ -111615,7 +112148,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H]v1.0.2-26.08 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 161
+            "ageDays": 162
           },
           {
             "title": "[기명무기명][공통] 일시정지 상태 계정으로 해외송금 진입 시 ‘거절 사유 : 꼭 확인해주세요!’로 노출 되는 현상",
@@ -111624,7 +112157,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "[G.H]v1.0.2-26.08 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 140
+            "ageDays": 141
           },
           {
             "title": "[기명무기명][회원가입][다국어] 우르두어 설정 시 영문 노출 현상",
@@ -111633,7 +112166,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "[G.H]v1.0.2-26.08 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 140
+            "ageDays": 141
           },
           {
             "title": "[팝업노출][추가인증][iOS] 언어 변경 시 ‘카드 신청’ 팝업 내 ‘x’ 버튼 무반응 현상  ",
@@ -111642,7 +112175,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H]v1.0.2-26.08 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 130
+            "ageDays": 131
           },
           {
             "title": "[추가인증][다국어] 중국어 번체 설정 시 ‘주소 사진 업로드 안내 팝업’ 내 ‘취소’ 버튼 영어로 나오는 현상 ",
@@ -111651,7 +112184,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "[G.H]v1.0.2-26.08 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 130
+            "ageDays": 131
           },
           {
             "title": "[팝업노출][추가인증][iOS] 언어 변경 시 ‘고객확인정보 등록’ 화면 내 ‘\u003c’ 뒤로가기 버튼 무반응 현상  ",
@@ -111660,7 +112193,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H]v1.0.2-26.08 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 127
+            "ageDays": 128
           },
           {
             "title": "[K-Trip][전시관리] ‘전시 후보 상품’ 내 ‘상품 구분’ 셀렉트 박스 항목이 기획서와 상이하게 노출되는 현상 ",
@@ -111669,7 +112202,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "[G.H][Go.Hanpass][앱개편][BO]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 71
+            "ageDays": 72
           },
           {
             "title": "[운영관리][온보딩관리] 사용 중인 노출 순서 선택 시 중복 안내 팝업이 미노출되는 현상 ",
@@ -111678,7 +112211,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][BO]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 71
+            "ageDays": 72
           },
           {
             "title": "[운영관리][메인배너수정] 미지원 이미지 형식인 WEBP 파일이 등록되는 현상",
@@ -111687,7 +112220,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][BO]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 71
+            "ageDays": 72
           },
           {
             "title": "[운영관리][메인배너관리] 미지원 이미지 형식인 WEBP 파일이 등록되는 현상 ",
@@ -111696,7 +112229,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][BO]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 71
+            "ageDays": 72
           },
           {
             "title": "[운영관리][메인배너관리] 이미지 등록 제한 안내 문구에 미지원 형식인 ‘WEBP’가 노출되는 현상",
@@ -111705,7 +112238,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "[G.H][Go.Hanpass][앱개편][BO]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 71
+            "ageDays": 72
           },
           {
             "title": "[홈 관리][추천여행지관리] 이미지 등록 제한 안내 문구에 미지원 형식인 ‘WEBP’가 노출되는 현상 ",
@@ -111714,7 +112247,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "[G.H][Go.Hanpass][앱개편][BO]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 71
+            "ageDays": 72
           },
           {
             "title": "[홈 관리][추천여행지관리] WEBP 이미지 등록 시 시스템 오류 코드가 노출되는 현상",
@@ -111723,7 +112256,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][BO]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 71
+            "ageDays": 72
           },
           {
             "title": "[홈][MOVE] 추천 여행지 검색 결과가 2건 이상인 경우 첫 번째 목록이 자동 선택되는 현상 ",
@@ -111732,7 +112265,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 70
+            "ageDays": 71
           },
           {
             "title": "[시스템관리][전체메뉴관리] 노출 순서를 ‘비노출’로 설정 시 메뉴 수정이 불가한 현상 ",
@@ -111741,7 +112274,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][BO]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 70
+            "ageDays": 71
           },
           {
             "title": "[시스템관리][전체메뉴관리] 노출 순서를 ‘비노출’로 설정 시 메뉴 등록이 불가한 현상 ",
@@ -111750,7 +112283,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][BO]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 70
+            "ageDays": 71
           },
           {
             "title": "[통합길찾기] 출발지와 도착지가 동일할 경우 토스트 팝업 미노출 되는 현상 ",
@@ -111759,7 +112292,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 70
+            "ageDays": 71
           },
           {
             "title": "[통합길찾기]경로 상세 화면에서 경로 라인 일부가 상세 팝업에 가려지는 현상",
@@ -111768,7 +112301,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 70
+            "ageDays": 71
           },
           {
             "title": "[통합길찾기][iOS] 기기 위치 서비스 OFF 상태에서 ‘현재 위치’ 버튼이 미노출되는 현상",
@@ -111777,7 +112310,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 70
+            "ageDays": 71
           },
           {
             "title": "[온보딩][풀팝업][AOS] OS 물리백 선택 시 팝업이 닫히지 않고 앱이 종료되는 현상 ",
@@ -111786,7 +112319,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 70
+            "ageDays": 71
           },
           {
             "title": "[홈][EXPLORE][공통]  K-Festival 목록 내 Translate 선택 시 무반응인 현상 ",
@@ -111795,7 +112328,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 69
+            "ageDays": 70
           },
           {
             "title": "[홈][EXPLORE][공통] K-Festival 목록 내 축제명이 2줄 초과 시 말줄임 처리되지 않는 현상",
@@ -111804,7 +112337,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 69
+            "ageDays": 70
           },
           {
             "title": "[홈][PAY][공통] 월렛 영역 ‘>’ 아이콘 선택 시 ‘월렛 내역 조회’ 화면으로 이동하는 현상",
@@ -111813,7 +112346,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 69
+            "ageDays": 70
           },
           {
             "title": "[통합길찾기][경로목록][Mobile Web] ‘택시 호출 안내’ Bottom Sheet 닫기 시 백화되어 서비스 이용이 불가한 ",
@@ -111822,7 +112355,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 69
+            "ageDays": 70
           },
           {
             "title": "[통합길찾기][근처장소][공통] 평점이 동일한 경우 리뷰 수 기준으로 정렬되지 않는 현상",
@@ -111831,7 +112364,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 69
+            "ageDays": 70
           },
           {
             "title": "[통합길찾기][경로상세][공통] 지도 내 환승 지점 마커가 미노출되는 현상",
@@ -111840,7 +112373,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 69
+            "ageDays": 70
           },
           {
             "title": "[통합길찾기][경로목록][Mobile Web] ‘택시 호출하기’ 선택 시 안내 팝업이 기획서와 상이하게 노출되는 현상",
@@ -111849,7 +112382,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 69
+            "ageDays": 70
           },
           {
             "title": "[홈][PAY][공통] 등록된 카드가 존재하는 경우에도 ‘내 카드’ 영역이 미노출되는 현상",
@@ -111858,7 +112391,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 69
+            "ageDays": 70
           },
           {
             "title": "[통합길찾기][경로상세][공통] CTA 화면에서 뒤로가기 후 경로 상세 화면의 종료 버튼이 동작하지 않는 현상",
@@ -111867,7 +112400,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 69
+            "ageDays": 70
           },
           {
             "title": "[통합길찾기][경로목록][공통] 경로 카드 내 출발지·도착지 아이콘이 미노출되는 현상",
@@ -111876,7 +112409,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 69
+            "ageDays": 70
           },
           {
             "title": "[해외송금][공통] ‘송금신청정보 입력’ 화면에서 입력 필드가 중복 노출되는 현상",
@@ -111885,7 +112418,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H]추후 수정-백로그",
             "domain": "GoHanpass",
-            "ageDays": 69
+            "ageDays": 70
           },
           {
             "title": "[홈][MOVE][공통] 메인 이벤트 배너가 1건인 경우에도 인디케이터가 노출되는 현상",
@@ -111894,7 +112427,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 69
+            "ageDays": 70
           },
           {
             "title": "[홈][PAY] 선물하기 상품명 2줄 초과 시 말줄임 미적용",
@@ -111903,7 +112436,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 69
+            "ageDays": 70
           },
           {
             "title": "[통합길찾기][장소상세] Google Maps 장소 공유 문구 기준에 따른 기획서 수정 필요",
@@ -111912,7 +112445,7 @@ header > div { min-width: 0; }
             "severity": "Minor",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 69
+            "ageDays": 70
           },
           {
             "title": "[마이페이지][내쿠폰][공통] ‘내 쿠폰’ 화면에서 뒤로가기가 동작하지 않는 현상",
@@ -111921,7 +112454,7 @@ header > div { min-width: 0; }
             "severity": "Major",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 69
+            "ageDays": 70
           },
           {
             "title": "[마이페이지][공통] 무기명 계정에서 추가 인증 후 ‘여권 등록’ 화면으로 이동되지 않아 기명 전환이 불가한 현상",
@@ -111930,7 +112463,7 @@ header > div { min-width: 0; }
             "severity": "Critical",
             "version": "[G.H][Go.Hanpass][앱개편][APP]-1차 (완료)",
             "domain": "GoHanpass",
-            "ageDays": 69
+            "ageDays": 70
           }
         ],
         "agingDays": 30,
@@ -111943,15 +112476,15 @@ header > div { min-width: 0; }
   },
   "defectSource": {
     "status": "ok",
-    "syncedAt": "2026-12-01T21:02:51+09:00",
-    "attemptedAt": "2026-12-01T21:02:35+09:00",
+    "syncedAt": "2026-12-02T17:49:29+09:00",
+    "attemptedAt": "2026-12-02T17:49:05+09:00",
     "identity": "21473fbd1951800d8321fc2e34c2548e:21473fbd-1951-808b-ad5d-000b0217526f",
     "excludedRows": 0
   },
   "qaTasks": {
     "status": "ok",
-    "syncedAt": "2026-12-01T21:03:01+09:00",
-    "attemptedAt": "2026-12-01T21:02:52+09:00",
+    "syncedAt": "2026-12-02T17:49:39+09:00",
+    "attemptedAt": "2026-12-02T17:49:30+09:00",
     "data": {
       "rows": [
         {
@@ -111963,7 +112496,7 @@ header > div { min-width: 0; }
           "overdue": true,
           "start": "2026-08-13",
           "end": "2026-08-24",
-          "dday": -110,
+          "dday": -111,
           "tcState": "TC 개발 완료",
           "tcCount": 9000,
           "priority": "🔴",
@@ -111990,7 +112523,7 @@ header > div { min-width: 0; }
           "overdue": false,
           "start": "2026-08-25",
           "end": "2026-11-08",
-          "dday": -98,
+          "dday": -99,
           "tcState": "TC 개발 중",
           "tcCount": 13313,
           "priority": "🔴",
@@ -112017,7 +112550,7 @@ header > div { min-width: 0; }
           "overdue": false,
           "start": "2026-08-25",
           "end": "2026-08-26",
-          "dday": -98,
+          "dday": -99,
           "tcState": "TC 개발 완료",
           "tcCount": 600,
           "priority": "🔴",
@@ -112044,7 +112577,7 @@ header > div { min-width: 0; }
           "overdue": false,
           "start": "2026-08-31",
           "end": "2026-09-07",
-          "dday": -92,
+          "dday": -93,
           "tcState": "TC 개발 완료",
           "tcCount": 6000,
           "priority": "🔴",
@@ -112071,7 +112604,7 @@ header > div { min-width: 0; }
           "overdue": false,
           "start": "2026-09-01",
           "end": "",
-          "dday": -91,
+          "dday": -92,
           "tcState": "TC 개발 완료",
           "tcCount": 14,
           "priority": "🔵",
@@ -112090,7 +112623,7 @@ header > div { min-width: 0; }
           "overdue": false,
           "start": "2026-09-08",
           "end": "2026-09-11",
-          "dday": -84,
+          "dday": -85,
           "tcState": "미지정",
           "tcCount": null,
           "priority": "🔴",
@@ -112109,7 +112642,7 @@ header > div { min-width: 0; }
           "overdue": false,
           "start": "2026-09-22",
           "end": "2026-10-13",
-          "dday": -70,
+          "dday": -71,
           "tcState": "TC 개발 완료",
           "tcCount": 9522,
           "priority": "🔵",
@@ -112136,7 +112669,7 @@ header > div { min-width: 0; }
           "overdue": false,
           "start": "2026-10-14",
           "end": "2026-10-19",
-          "dday": -48,
+          "dday": -49,
           "tcState": "TC 개발 완료",
           "tcCount": 415,
           "priority": "",
@@ -112155,7 +112688,7 @@ header > div { min-width: 0; }
           "overdue": true,
           "start": "2026-10-23",
           "end": "2026-10-30",
-          "dday": -39,
+          "dday": -40,
           "tcState": "TC 개발 완료",
           "tcCount": null,
           "priority": "🔵",
@@ -112174,7 +112707,7 @@ header > div { min-width: 0; }
           "overdue": false,
           "start": "2026-11-03",
           "end": "2026-12-31",
-          "dday": -28,
+          "dday": -29,
           "tcState": "TC 개발 완료",
           "tcCount": null,
           "priority": "🔴",
@@ -112200,7 +112733,7 @@ header > div { min-width: 0; }
           "overdue": false,
           "start": "2026-11-09",
           "end": "2026-11-13",
-          "dday": -22,
+          "dday": -23,
           "tcState": "TC 개발 완료",
           "tcCount": 3900,
           "priority": "🔵",
@@ -112219,30 +112752,6 @@ header > div { min-width: 0; }
           "warnings": []
         },
         {
-          "id": "40873fbd-1951-8026-8d24-dbd9cbc1fb1d",
-          "title": "[Hanpass] 티머니 SDK 연동 신규 개발",
-          "url": "https://app.notion.com/p/Hanpass-SDK-40873fbd195180268d24dbd9cbc1fb1d",
-          "status": "테스트 홀딩",
-          "state": "분류 미확인",
-          "overdue": false,
-          "start": "2026-11-10",
-          "end": "2026-11-13",
-          "dday": -21,
-          "tcState": "TC 개발 완료",
-          "tcCount": 232,
-          "priority": "🔵",
-          "owners": [],
-          "ownerSource": "담당자 정보 없음",
-          "relations": [
-            {
-              "id": "40873fbd-1951-80e4-be00-e07bcdd41fa1",
-              "url": "https://www.notion.so/40873fbd195180e4be00e07bcdd41fa1"
-            }
-          ],
-          "predecessors": [],
-          "warnings": []
-        },
-        {
           "id": "41773fbd-1951-80f7-aa2e-ce6e668ea17e",
           "title": "v6.0.6 테스트",
           "url": "https://app.notion.com/p/v6-0-6-41773fbd195180f7aa2ece6e668ea17e",
@@ -112251,7 +112760,7 @@ header > div { min-width: 0; }
           "overdue": false,
           "start": "2026-11-13",
           "end": "2026-11-16",
-          "dday": -18,
+          "dday": -19,
           "tcState": "TC 개발 완료",
           "tcCount": null,
           "priority": "🔵",
@@ -112278,7 +112787,7 @@ header > div { min-width: 0; }
           "overdue": false,
           "start": "2026-11-18",
           "end": "2026-11-19",
-          "dday": -13,
+          "dday": -14,
           "tcState": "TC 개발 완료",
           "tcCount": null,
           "priority": "🔴",
@@ -112308,7 +112817,7 @@ header > div { min-width: 0; }
           "overdue": false,
           "start": "2026-11-19",
           "end": "2026-11-27",
-          "dday": -12,
+          "dday": -13,
           "tcState": "TC 개발 완료",
           "tcCount": null,
           "priority": "🟡",
@@ -112332,7 +112841,7 @@ header > div { min-width: 0; }
           "overdue": false,
           "start": "2026-11-24",
           "end": "2026-11-30",
-          "dday": -7,
+          "dday": -8,
           "tcState": "TC 개발 완료",
           "tcCount": null,
           "priority": "🔴",
@@ -112358,7 +112867,7 @@ header > div { min-width: 0; }
           "overdue": false,
           "start": "2026-11-30",
           "end": "2026-12-07",
-          "dday": -1,
+          "dday": -2,
           "tcState": "TC 개발예정",
           "tcCount": null,
           "priority": "🔵",
@@ -112374,6 +112883,59 @@ header > div { min-width: 0; }
           "warnings": []
         },
         {
+          "id": "40873fbd-1951-8026-8d24-dbd9cbc1fb1d",
+          "title": "[Hanpass] 티머니 SDK 연동 신규 개발",
+          "url": "https://app.notion.com/p/Hanpass-SDK-40873fbd195180268d24dbd9cbc1fb1d",
+          "status": "테스트 예정",
+          "state": "예정",
+          "overdue": false,
+          "start": "2026-12-02",
+          "end": "2026-12-03",
+          "dday": 0,
+          "tcState": "TC 개발 완료",
+          "tcCount": 232,
+          "priority": "🟡",
+          "owners": [],
+          "ownerSource": "담당자 정보 없음",
+          "relations": [
+            {
+              "id": "40873fbd-1951-80e4-be00-e07bcdd41fa1",
+              "url": "https://www.notion.so/40873fbd195180e4be00e07bcdd41fa1"
+            }
+          ],
+          "predecessors": [],
+          "warnings": []
+        },
+        {
+          "id": "42a73fbd-1951-800a-bdb9-e8dc53be916b",
+          "title": "[Hanpass] v6.0.8 테스트",
+          "url": "https://app.notion.com/p/Hanpass-v6-0-8-42a73fbd1951800abdb9e8dc53be916b",
+          "status": "테스트 예정",
+          "state": "예정",
+          "overdue": false,
+          "start": "2026-12-03",
+          "end": "2026-12-08",
+          "dday": 1,
+          "tcState": "TC 개발 중",
+          "tcCount": null,
+          "priority": "",
+          "owners": [],
+          "ownerSource": "담당자 정보 없음",
+          "relations": [
+            {
+              "id": "42a73fbd-1951-8179-ae93-d8448421b31a",
+              "url": "https://www.notion.so/42a73fbd19518179ae93d8448421b31a"
+            }
+          ],
+          "predecessors": [
+            "42a73fbd-1951-815e-be2c-e1a0ef0c7ddf",
+            "42a73fbd-1951-81a4-b87d-e5336d28483f",
+            "42a73fbd-1951-81a2-9711-dc5d27fd6e9d",
+            "42a73fbd-1951-813b-bd4a-ecfe032f2554"
+          ],
+          "warnings": []
+        },
+        {
           "id": "41d73fbd-1951-8028-94c5-d25d5685c7ef",
           "title": "[Hanpass] 호주 테스트",
           "url": "https://app.notion.com/p/Hanpass-41d73fbd1951802894c5d25d5685c7ef",
@@ -112382,7 +112944,7 @@ header > div { min-width: 0; }
           "overdue": false,
           "start": "2026-12-07",
           "end": "2026-12-25",
-          "dday": 6,
+          "dday": 5,
           "tcState": "TC 개발 중",
           "tcCount": null,
           "priority": "🔵",
@@ -112544,8 +113106,8 @@ header > div { min-width: 0; }
   },
   "qaQuality": {
     "status": "ok",
-    "syncedAt": "2026-12-01T21:03:26+09:00",
-    "attemptedAt": "2026-12-01T21:03:01+09:00",
+    "syncedAt": "2026-12-02T17:50:03+09:00",
+    "attemptedAt": "2026-12-02T17:49:39+09:00",
     "data": {
       "sourceUrl": "https://www.notion.so/1fa73fbd195180a59f39d3ae80362936",
       "documents": [
@@ -112674,36 +113236,36 @@ header > div { min-width: 0; }
   "sources": {
     "defects": {
       "status": "ok",
-      "syncedAt": "2026-12-01T21:02:51+09:00",
-      "attemptedAt": "2026-12-01T21:02:35+09:00",
+      "syncedAt": "2026-12-02T17:49:29+09:00",
+      "attemptedAt": "2026-12-02T17:49:05+09:00",
       "identity": "21473fbd1951800d8321fc2e34c2548e:21473fbd-1951-808b-ad5d-000b0217526f",
       "excludedRows": 0
     },
     "tasks": {
       "status": "ok",
-      "syncedAt": "2026-12-01T21:03:01+09:00",
-      "attemptedAt": "2026-12-01T21:02:52+09:00",
+      "syncedAt": "2026-12-02T17:49:39+09:00",
+      "attemptedAt": "2026-12-02T17:49:30+09:00",
       "identity": "7ab73fbd195182da9862015f449308d5",
       "excludedRows": 0
     },
     "quality": {
       "status": "ok",
-      "syncedAt": "2026-12-01T21:03:26+09:00",
-      "attemptedAt": "2026-12-01T21:03:01+09:00",
+      "syncedAt": "2026-12-02T17:50:03+09:00",
+      "attemptedAt": "2026-12-02T17:49:39+09:00",
       "identity": "1fa73fbd195180a59f39d3ae80362936",
       "excludedRows": 0
     },
     "report-한패스": {
       "status": "ok",
-      "syncedAt": "2026-12-01T21:02:51+09:00",
-      "attemptedAt": "2026-12-01T21:02:51+09:00",
+      "syncedAt": "2026-12-02T17:49:29+09:00",
+      "attemptedAt": "2026-12-02T17:49:29+09:00",
       "identity": "36073fbd19518054b59ae4de5c74baeb",
       "excludedRows": 0
     },
     "report-GoHanpass": {
       "status": "ok",
-      "syncedAt": "2026-12-01T21:02:51+09:00",
-      "attemptedAt": "2026-12-01T21:02:51+09:00",
+      "syncedAt": "2026-12-02T17:49:30+09:00",
+      "attemptedAt": "2026-12-02T17:49:29+09:00",
       "identity": "36073fbd19518003b5caebbdb84839fb",
       "excludedRows": 0
     }
@@ -112766,9 +113328,11 @@ header > div { min-width: 0; }
     };
     const SYNC_CONFIG = {
       actionsUrl: "https://github.com/mhjang-qa/run_all_notion/actions/workflows/run_all_notion.yml",
+      dispatchUrl: "https://api.github.com/repos/mhjang-qa/run_all_notion/actions/workflows/run_all_notion.yml/dispatches",
     };
     // Remove credentials left by the retired browser-based dispatcher.
-    sessionStorage.removeItem("run_all_notion_dispatch_token");
+    try { sessionStorage.removeItem("run_all_notion_dispatch_token"); } catch (_) {}
+    let syncPending = false;
     const domainNames = ["한패스", "GoHanpass"];
     const versionModeLabels = {
       ALL: "전체",
@@ -112793,16 +113357,71 @@ header > div { min-width: 0; }
 
     function openSyncModal() {
       $("syncModal").hidden = false;
-      setSyncStatus("정적 화면에서는 직접 실행할 수 없습니다. GitHub에서 Run workflow를 선택하세요. 실행 결과는 Actions에서 확인하세요.");
+      $("syncTokenInput").value = "";
+      if (!syncPending) setSyncStatus("");
+      $("syncTokenInput").focus();
     }
 
     function closeSyncModal() {
+      $("syncTokenInput").value = "";
       $("syncModal").hidden = true;
+      $("syncButton").focus();
     }
 
-    function dispatchSync() {
-      window.open(SYNC_CONFIG.actionsUrl, "_blank", "noopener,noreferrer");
-      setSyncStatus("GitHub 실행 화면을 열었습니다. 아직 동기화가 요청된 것은 아닙니다. Run workflow 실행 후 결과를 확인하세요.");
+    function setSyncPending(pending) {
+      syncPending = pending;
+      $("syncSubmitButton").disabled = pending;
+      $("syncTokenInput").disabled = pending;
+    }
+
+    async function dispatchSync() {
+      if (syncPending) return;
+      const input = $("syncTokenInput");
+      const token = input.value.trim();
+      input.value = "";
+      if (!token) {
+        setSyncStatus("GitHub 토큰을 입력하세요.", "error");
+        input.focus();
+        return;
+      }
+      setSyncPending(true);
+      setSyncStatus("GitHub Actions에 동기화를 요청하는 중입니다.", "loading");
+      let accepted = false;
+      try {
+        const response = await fetch(SYNC_CONFIG.dispatchUrl, {
+          method: "POST",
+          credentials: "omit",
+          redirect: "error",
+          headers: {
+            "Accept": "application/vnd.github+json",
+            "Authorization": "Bearer " + token,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ ref: "main" }),
+        });
+        if (!response.ok) {
+          const message = {
+            401: "토큰이 만료되었거나 유효하지 않습니다.",
+            403: "토큰의 Actions 읽기 및 쓰기 권한 또는 조직 승인을 확인하세요.",
+            404: "저장소 또는 워크플로에 대한 토큰 접근 권한을 확인하세요.",
+            422: "GitHub에서 워크플로가 활성 상태인지 확인하세요.",
+            429: "GitHub 요청 한도에 도달했습니다. 잠시 후 다시 시도하세요.",
+          }[response.status] || ("GitHub가 실행 요청을 거부했습니다 (" + response.status + ").");
+          setSyncStatus(message, "error");
+          return;
+        }
+        accepted = true;
+        closeSyncModal();
+        setSyncStatus('QA 대시보드와 HQI 갱신을 요청했습니다. <a class="sync-link" href="' + SYNC_CONFIG.actionsUrl + '" target="_blank" rel="noreferrer">GitHub Actions</a>에서 실행 결과를 확인할 수 있습니다.', "loading");
+        waitForDashboardRefresh();
+      } catch (_) {
+        setSyncStatus("요청 결과를 확인하지 못했습니다. 다시 요청하기 전에 GitHub Actions 실행 목록을 확인하세요.", "error");
+      } finally {
+        if (!accepted) {
+          setSyncPending(false);
+          if (!$("syncModal").hidden) input.focus();
+        }
+      }
     }
 
     function unavailable(ids, source = DATA.sources?.defects) {
@@ -112853,11 +113472,14 @@ header > div { min-width: 0; }
             reloadWithCacheBuster();
           } else if (attempts >= maxAttempts) {
             window.clearInterval(timer);
+            setSyncPending(false);
             setSyncStatus(`동기화 요청은 완료 대기 중입니다. <a class="sync-link" href="${SYNC_CONFIG.actionsUrl}" target="_blank" rel="noreferrer">GitHub Actions</a> 완료 후 새로고침하면 최신 데이터가 표시됩니다.`, "loading");
           }
         } catch (_) {
           if (attempts >= maxAttempts) {
             window.clearInterval(timer);
+            setSyncPending(false);
+            setSyncStatus("새 보고서를 확인하지 못했습니다. GitHub Actions에서 실행 결과를 확인하세요.", "error");
           }
         }
       }, 20000);
@@ -113317,6 +113939,15 @@ header > div { min-width: 0; }
     $("syncButton").addEventListener("click", openSyncModal);
     $("syncCancelButton").addEventListener("click", closeSyncModal);
     $("syncSubmitButton").addEventListener("click", dispatchSync);
+    $("syncTokenInput").addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        dispatchSync();
+      }
+    });
+    $("syncModal").addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeSyncModal();
+    });
     $("projectVersionSelect").addEventListener("change", (event) => {
       selectedProjectVersion = event.target.value;
       renderProjectProgress();

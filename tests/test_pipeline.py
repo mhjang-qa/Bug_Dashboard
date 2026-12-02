@@ -146,13 +146,14 @@ class PipelineTests(unittest.TestCase):
             self.assertFalse(g.is_recent_date('2026-10-26T23:59:59+09:00',30))
             self.assertFalse(g.is_recent_date('2026-11-26T00:00:00+09:00',30))
 
-    def test_TC012_sync_no_browser_credentials_or_fake_dispatch(self):
+    def test_TC012_sync_uses_one_time_browser_token(self):
         html=g.build_html(self.payload())
-        self.assertNotIn('syncTokenInput',html)
-        self.assertNotIn('api.github.com/repos',html)
-        self.assertNotIn('Authorization',html)
-        self.assertIn('아직 동기화가 요청된 것은 아닙니다',html)
-        self.assertIn('actions/workflows/run_all_notion.yml',html)
+        self.assertIn('id="syncTokenInput" type="password"', html)
+        self.assertIn('https://api.github.com/repos/mhjang-qa/run_all_notion/actions/workflows/run_all_notion.yml/dispatches', html)
+        self.assertIn('input.value = "";', html)
+        self.assertNotIn('sessionStorage.setItem', html)
+        self.assertNotIn('localStorage.setItem', html)
+        self.assertIn('waitForDashboardRefresh();', html)
 
     def test_TC013_atomic_write_failure_preserves_success(self):
         with tempfile.TemporaryDirectory() as tmp:

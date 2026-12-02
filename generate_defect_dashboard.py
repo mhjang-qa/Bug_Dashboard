@@ -1425,13 +1425,18 @@ def build_legacy_html(payload: dict[str, Any]) -> str:
     <div class="sync-dialog" role="dialog" aria-modal="true" aria-labelledby="syncDialogTitle">
       <div>
         <h2 id="syncDialogTitle">통합 실행기 동기화</h2>
-        <p>GitHub Actions에서 로그인 후 Run workflow를 선택하면 실제 수집이 시작됩니다. 이 정적 화면에서는 직접 실행할 수 없습니다.</p>
+        <p>GitHub 토큰으로 QA 대시보드와 HQI 갱신을 함께 요청합니다. 토큰은 이 요청에만 사용됩니다.</p>
       </div>
       <p>대상 저장소: <a class="sync-link" href="https://github.com/mhjang-qa/run_all_notion" target="_blank" rel="noreferrer">mhjang-qa/run_all_notion</a></p>
-      <div class="sync-feedback" id="syncDialogStatus"></div>
+      <div class="sync-field">
+        <label for="syncTokenInput">GitHub Personal Access Token</label>
+        <input id="syncTokenInput" type="password" autocomplete="off" spellcheck="false" aria-describedby="syncTokenHelp">
+        <p id="syncTokenHelp">run_all_notion 저장소의 Actions 읽기 및 쓰기 권한이 필요합니다.</p>
+      </div>
+      <div class="sync-feedback" id="syncDialogStatus" role="status" aria-live="polite"></div>
       <div class="sync-actions">
         <button class="sync-action-btn" id="syncCancelButton" type="button">취소</button>
-        <button class="sync-action-btn primary" id="syncSubmitButton" type="button">GitHub에서 동기화 실행</button>
+        <button class="sync-action-btn primary" id="syncSubmitButton" type="button">대시보드 및 HQI 동기화</button>
       </div>
     </div>
   </div>
@@ -1493,9 +1498,11 @@ def build_legacy_html(payload: dict[str, Any]) -> str:
     }};
     const SYNC_CONFIG = {{
       actionsUrl: "https://github.com/mhjang-qa/run_all_notion/actions/workflows/run_all_notion.yml",
+      dispatchUrl: "https://api.github.com/repos/mhjang-qa/run_all_notion/actions/workflows/run_all_notion.yml/dispatches",
     }};
     // Remove credentials left by the retired browser-based dispatcher.
-    sessionStorage.removeItem("run_all_notion_dispatch_token");
+    try {{ sessionStorage.removeItem("run_all_notion_dispatch_token"); }} catch (_) {{}}
+    let syncPending = false;
     const domainNames = ["한패스", "GoHanpass"];
     const versionModeLabels = {{
       ALL: "전체",
@@ -1520,16 +1527,71 @@ def build_legacy_html(payload: dict[str, Any]) -> str:
 
     function openSyncModal() {{
       $("syncModal").hidden = false;
-      setSyncStatus("정적 화면에서는 직접 실행할 수 없습니다. GitHub에서 Run workflow를 선택하세요. 실행 결과는 Actions에서 확인하세요.");
+      $("syncTokenInput").value = "";
+      if (!syncPending) setSyncStatus("");
+      $("syncTokenInput").focus();
     }}
 
     function closeSyncModal() {{
+      $("syncTokenInput").value = "";
       $("syncModal").hidden = true;
+      $("syncButton").focus();
     }}
 
-    function dispatchSync() {{
-      window.open(SYNC_CONFIG.actionsUrl, "_blank", "noopener,noreferrer");
-      setSyncStatus("GitHub 실행 화면을 열었습니다. 아직 동기화가 요청된 것은 아닙니다. Run workflow 실행 후 결과를 확인하세요.");
+    function setSyncPending(pending) {{
+      syncPending = pending;
+      $("syncSubmitButton").disabled = pending;
+      $("syncTokenInput").disabled = pending;
+    }}
+
+    async function dispatchSync() {{
+      if (syncPending) return;
+      const input = $("syncTokenInput");
+      const token = input.value.trim();
+      input.value = "";
+      if (!token) {{
+        setSyncStatus("GitHub 토큰을 입력하세요.", "error");
+        input.focus();
+        return;
+      }}
+      setSyncPending(true);
+      setSyncStatus("GitHub Actions에 동기화를 요청하는 중입니다.", "loading");
+      let accepted = false;
+      try {{
+        const response = await fetch(SYNC_CONFIG.dispatchUrl, {{
+          method: "POST",
+          credentials: "omit",
+          redirect: "error",
+          headers: {{
+            "Accept": "application/vnd.github+json",
+            "Authorization": "Bearer " + token,
+            "Content-Type": "application/json",
+          }},
+          body: JSON.stringify({{ ref: "main" }}),
+        }});
+        if (!response.ok) {{
+          const message = {{
+            401: "토큰이 만료되었거나 유효하지 않습니다.",
+            403: "토큰의 Actions 읽기 및 쓰기 권한 또는 조직 승인을 확인하세요.",
+            404: "저장소 또는 워크플로에 대한 토큰 접근 권한을 확인하세요.",
+            422: "GitHub에서 워크플로가 활성 상태인지 확인하세요.",
+            429: "GitHub 요청 한도에 도달했습니다. 잠시 후 다시 시도하세요.",
+          }}[response.status] || ("GitHub가 실행 요청을 거부했습니다 (" + response.status + ").");
+          setSyncStatus(message, "error");
+          return;
+        }}
+        accepted = true;
+        closeSyncModal();
+        setSyncStatus('QA 대시보드와 HQI 갱신을 요청했습니다. <a class="sync-link" href="' + SYNC_CONFIG.actionsUrl + '" target="_blank" rel="noreferrer">GitHub Actions</a>에서 실행 결과를 확인할 수 있습니다.', "loading");
+        waitForDashboardRefresh();
+      }} catch (_) {{
+        setSyncStatus("요청 결과를 확인하지 못했습니다. 다시 요청하기 전에 GitHub Actions 실행 목록을 확인하세요.", "error");
+      }} finally {{
+        if (!accepted) {{
+          setSyncPending(false);
+          if (!$("syncModal").hidden) input.focus();
+        }}
+      }}
     }}
 
     function unavailable(ids, source = DATA.sources?.defects) {{
@@ -1580,11 +1642,14 @@ def build_legacy_html(payload: dict[str, Any]) -> str:
             reloadWithCacheBuster();
           }} else if (attempts >= maxAttempts) {{
             window.clearInterval(timer);
+            setSyncPending(false);
             setSyncStatus(`동기화 요청은 완료 대기 중입니다. <a class="sync-link" href="${{SYNC_CONFIG.actionsUrl}}" target="_blank" rel="noreferrer">GitHub Actions</a> 완료 후 새로고침하면 최신 데이터가 표시됩니다.`, "loading");
           }}
         }} catch (_) {{
           if (attempts >= maxAttempts) {{
             window.clearInterval(timer);
+            setSyncPending(false);
+            setSyncStatus("새 보고서를 확인하지 못했습니다. GitHub Actions에서 실행 결과를 확인하세요.", "error");
           }}
         }}
       }}, 20000);
@@ -2044,6 +2109,15 @@ def build_legacy_html(payload: dict[str, Any]) -> str:
     $("syncButton").addEventListener("click", openSyncModal);
     $("syncCancelButton").addEventListener("click", closeSyncModal);
     $("syncSubmitButton").addEventListener("click", dispatchSync);
+    $("syncTokenInput").addEventListener("keydown", (event) => {{
+      if (event.key === "Enter") {{
+        event.preventDefault();
+        dispatchSync();
+      }}
+    }});
+    $("syncModal").addEventListener("keydown", (event) => {{
+      if (event.key === "Escape") closeSyncModal();
+    }});
     $("projectVersionSelect").addEventListener("change", (event) => {{
       selectedProjectVersion = event.target.value;
       renderProjectProgress();

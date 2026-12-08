@@ -204,8 +204,9 @@ with sync_playwright() as playwright:
     assert page.locator('#taskUpcomingList .qa-task-card').count() == sum(t['state']=='예정' for t in unavailable['qaTasks']['data']['rows'])
     page.locator('#syncButton').click()
     assert page.locator('#syncModal').is_visible()
-    assert page.locator('input[type="password"]').count()==0
-    assert '직접 실행할 수 없습니다' in page.locator('#syncModal').inner_text()
+    assert page.locator('#syncTokenInput[type="password"]').count()==1
+    assert page.locator('#syncTokenInput').input_value()==''
+    assert 'Actions 읽기 및 쓰기 권한' in page.locator('#syncModal').inner_text()
     page.locator('#syncCancelButton').click()
 
     stale = json.loads(match[2]); stale['sources']['defects']['status']='stale'
@@ -216,7 +217,7 @@ with sync_playwright() as playwright:
     assert '이전 데이터' in page.locator('#sourceStatus').inner_text()
     assert not errors,errors
     result = {'browser': 'Chromium', 'consoleErrors': errors, 'tabSwitchRequests': switch_requests,
-              'sourceFailureIsolation': 'PASS', 'failedMetricsUseDash':'PASS', 'staleCountsPreserved':'PASS', 'syncNoBrowserToken':'PASS', 'scrollFreeScreensChecked': len(checked),
+              'sourceFailureIsolation': 'PASS', 'failedMetricsUseDash':'PASS', 'staleCountsPreserved':'PASS', 'syncOneTimeToken':'PASS', 'scrollFreeScreensChecked': len(checked),
               'paginationCompleteness': 'PASS', 'notionSizedIframe': [1390,860], 'typography': typography, 'viewports': PROFILES, 'result': 'PASS'}
     (OUT / 'browser_results.json').write_text(json.dumps(result, ensure_ascii=False, indent=2))
     print(json.dumps(result, ensure_ascii=False))

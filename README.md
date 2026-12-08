@@ -168,9 +168,11 @@ python3 generate_defect_dashboard.py --no-publish
 
 ### 안전한 동기화
 
-상단 동기화 버튼 → GitHub 동기화 실행 화면 → 로그인 후 **Run workflow**를 선택합니다. 이 정적 페이지에는 직접 dispatch할 서버가 없으므로 버튼만 누른 상태를 동기화 성공으로 표시하지 않습니다. 실행 중·완료·실패는 GitHub Actions에서 확인합니다. 새 HTML은 모든 수집 소스가 정상인 경우에만 자동 감지하여 새로고침합니다.
+상단 동기화 버튼에서 `run_all_notion` 저장소의 Actions 읽기·쓰기 권한을 가진 GitHub 토큰을 한 번 입력해 실행합니다. 토큰은 전송 전에 입력창에서 지우며 브라우저 저장소에는 저장하지 않습니다. Notion 토큰은 Actions Secrets에서만 사용합니다.
 
-브라우저 PAT 입력·전송·저장 코드를 제거했고, 예전 세션에 남은 dispatch 토큰도 지웁니다. Notion/GitHub 자격 증명은 서버·Actions Secrets에서만 사용합니다.
+요청 접수(HTTP 204), 대기/실행 중, 실제 작업 성공/실패, Pages 반영을 구분합니다. 버튼은 요청 이후 새로 생성된 수동 실행을 추적하며, 실패하면 실패 단계와 해당 실행 링크를 표시하고 재시도할 수 있도록 잠금을 해제합니다. 작업 성공 후에만 Pages 반영을 기다립니다. 자동 갱신은 5분마다 새로 게시된 정상 스냅샷을 확인하며, 수집 시각을 현재 시각으로 꾸며 표시하지 않습니다.
+
+2026-12-08 복구: QA 업무 DB에서 삭제된 담당자 연결 Relation은 선택 항목으로 처리합니다. 이름·상태·날짜·TC 속성의 필수 스키마 검증과 미검증 데이터 게시 차단은 유지합니다. 남아 있는 다른 Relation을 담당자로 추정하지 않습니다. 스키마 오류 로그에는 변경된 필드와 실제/기대 타입을 기록합니다. 실제 추가된 `테스트 홀딩` 상태는 보류로 표시합니다. 브라우저 탭 아이콘은 HTML에 내장해 `/favicon.ico` 누락 요청을 방지합니다.
 
 ### 상위 실행기 변경과 적용 순서
 
@@ -190,6 +192,9 @@ RUN_NOTION_INTEGRATION=1 python3 -m unittest discover -s tests -p test_live_noti
 # 브라우저 테스트에는 playwright와 설치된 Chromium이 필요합니다.
 python3 -m http.server 8876 --bind 127.0.0.1
 QA_DASHBOARD_URL=http://127.0.0.1:8876/defect_dashboard_embed.html python3 tests/browser_dashboard.py
+# 가짜 GitHub 응답으로 수동 실행·자동 갱신을 검증합니다. 실제 토큰은 사용하지 않습니다.
+node --test tests/workflow_sync.test.js
+python3 tests/browser_sync.py
 ```
 
 전체 결과와 미검증 운영 항목은 `QA_DASHBOARD_REPORT.md`의 2026-11-25 기록을 참조하세요.

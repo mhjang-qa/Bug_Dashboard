@@ -24,6 +24,7 @@ TASK_STATES = {
     '태스트 완료': '완료',  # Actual Notion option spelling.
     '1차 테스트 완료': '단계 완료',
     '테스트 중지': '중지',
+    '테스트 홀딩': '보류',  # Verified in the live schema on 2026-12-08.
 }
 KST = ZoneInfo('Asia/Seoul')
 AGING_DAYS = 30
@@ -84,15 +85,25 @@ def sync_source(path, fetch, identity=None):
             'httpStatus': getattr(exc, 'status', None),
             'data': previous.get('data'), 'identity': identity,
         }
+        if isinstance(exc, SchemaError):
+            print(f'[qa-dashboard] schema field={exc.field} expected={exc.expected} actual={exc.actual}', flush=True)
         print(f'[qa-dashboard] source={path.stem} status={result["status"]} http={result["httpStatus"]} code={result["errorCode"]}', flush=True)
         return result
+
+
+class SchemaError(ValueError):
+    code = 'schema_changed'
+
+    def __init__(self, field, expected, actual):
+        self.field, self.expected, self.actual = field, expected, actual or 'missing'
+        super().__init__(f'Notion schema changed: {field} ({self.actual}, expected {expected})')
 
 
 def validate_schema(schema, fields):
     props = schema.get('properties', {})
     for name, kind in fields.items():
         if props.get(name, {}).get('type') != kind:
-            raise ValueError(f'Notion schema changed: {name} ({kind})')
+            raise SchemaError(name, kind, props.get(name, {}).get('type'))
 
 
 def day(value):
@@ -141,7 +152,12 @@ def normalize_tasks(pages, text, related=None, today=None):
 def fetch_tasks(api):
     db = os.getenv('NOTION_QA_TASK_DB_ID', TASK_DB)
     schema = api.database_schema(db)
-    validate_schema(schema, {'이름': 'title', '선택': 'select', '날짜': 'date', 'TC 개발 유/무': 'select', 'TC 개수': 'number', TASK_RELATION: 'relation'})
+    validate_schema(schema, {'이름': 'title', '선택': 'select', '날짜': 'date', 'TC 개발 유/무': 'select', 'TC 개수': 'number'})
+    # This optional owner relation was removed from the live DB. Its absence must
+    # not invalidate the verified title, status, date, and TC fields. Do not guess
+    # a replacement from unrelated new relations such as Testcase or 테스트 결과서.
+    if TASK_RELATION in schema.get('properties', {}):
+        validate_schema(schema, {TASK_RELATION: 'relation'})
     pages = api.fetch_database_pages(db, 'qa-tasks')
     parents, parent_errors = {}, []
     ids = {r['id'] for p in pages for r in p['properties'].get(TASK_RELATION, {}).get('relation', [])}
@@ -250,4 +266,6 @@ def extend_payload(payload, rows, api):
 def integrate_html(html, api):
     css = (api.SCRIPT_DIR / 'qa_dashboard.css').read_text(encoding='utf-8')
     js = (api.SCRIPT_DIR / 'qa_dashboard.js').read_text(encoding='utf-8')
+    workflow_js = (api.SCRIPT_DIR / 'workflow_sync.js').read_text(encoding='utf-8')
+    html = html.replace('<script id="dashboard-data"', '<script>' + workflow_js + '</script><script id="dashboard-data"')
     return html.replace('</head>', '<style>' + css + '</style></head>').replace('</body>', '<script>' + js + '</script></body>')

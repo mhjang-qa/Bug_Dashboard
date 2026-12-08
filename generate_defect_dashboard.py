@@ -926,6 +926,7 @@ def build_legacy_html(payload: dict[str, Any]) -> str:
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>QA Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231d86f2'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='sans-serif' font-size='28' fill='white'%3EQA%3C/text%3E%3C/svg%3E">
   <style>
     :root {{
       color-scheme: light;
@@ -1499,6 +1500,7 @@ def build_legacy_html(payload: dict[str, Any]) -> str:
     const SYNC_CONFIG = {{
       actionsUrl: "https://github.com/mhjang-qa/run_all_notion/actions/workflows/run_all_notion.yml",
       dispatchUrl: "https://api.github.com/repos/mhjang-qa/run_all_notion/actions/workflows/run_all_notion.yml/dispatches",
+      workflowUrl: "https://api.github.com/repos/mhjang-qa/run_all_notion/actions/workflows/run_all_notion.yml",
     }};
     // Remove credentials left by the retired browser-based dispatcher.
     try {{ sessionStorage.removeItem("run_all_notion_dispatch_token"); }} catch (_) {{}}
@@ -1556,38 +1558,25 @@ def build_legacy_html(payload: dict[str, Any]) -> str:
       }}
       setSyncPending(true);
       setSyncStatus("GitHub Actions에 동기화를 요청하는 중입니다.", "loading");
-      let accepted = false;
+      let waitingForPublish = false;
       try {{
-        const response = await fetch(SYNC_CONFIG.dispatchUrl, {{
-          method: "POST",
-          credentials: "omit",
-          redirect: "error",
-          headers: {{
-            "Accept": "application/vnd.github+json",
-            "Authorization": "Bearer " + token,
-            "Content-Type": "application/json",
+        const dispatcher = createWorkflowDispatcher({{
+          workflowUrl: SYNC_CONFIG.workflowUrl,
+          onAccepted: closeSyncModal,
+          onStatus: (status) => {{
+            const link = status.runUrl ? ' <a class="sync-link" href="' + esc(status.runUrl) + '" target="_blank" rel="noreferrer">실행 결과</a>' : '';
+            setSyncStatus(esc(status.message) + link, status.phase === "error" ? "error" : "loading");
           }},
-          body: JSON.stringify({{ ref: "main" }}),
         }});
-        if (!response.ok) {{
-          const message = {{
-            401: "토큰이 만료되었거나 유효하지 않습니다.",
-            403: "토큰의 Actions 읽기 및 쓰기 권한 또는 조직 승인을 확인하세요.",
-            404: "저장소 또는 워크플로에 대한 토큰 접근 권한을 확인하세요.",
-            422: "GitHub에서 워크플로가 활성 상태인지 확인하세요.",
-            429: "GitHub 요청 한도에 도달했습니다. 잠시 후 다시 시도하세요.",
-          }}[response.status] || ("GitHub가 실행 요청을 거부했습니다 (" + response.status + ").");
-          setSyncStatus(message, "error");
-          return;
+        const result = await dispatcher.dispatch(token);
+        if (result.state === "success") {{
+          waitingForPublish = true;
+          waitForDashboardRefresh();
         }}
-        accepted = true;
-        closeSyncModal();
-        setSyncStatus('QA 대시보드와 HQI 갱신을 요청했습니다. <a class="sync-link" href="' + SYNC_CONFIG.actionsUrl + '" target="_blank" rel="noreferrer">GitHub Actions</a>에서 실행 결과를 확인할 수 있습니다.', "loading");
-        waitForDashboardRefresh();
-      }} catch (_) {{
-        setSyncStatus("요청 결과를 확인하지 못했습니다. 다시 요청하기 전에 GitHub Actions 실행 목록을 확인하세요.", "error");
+      }} catch (error) {{
+        setSyncStatus(esc(error.message), "error");
       }} finally {{
-        if (!accepted) {{
+        if (!waitingForPublish) {{
           setSyncPending(false);
           if (!$("syncModal").hidden) input.focus();
         }}
@@ -1643,13 +1632,13 @@ def build_legacy_html(payload: dict[str, Any]) -> str:
           }} else if (attempts >= maxAttempts) {{
             window.clearInterval(timer);
             setSyncPending(false);
-            setSyncStatus(`동기화 요청은 완료 대기 중입니다. <a class="sync-link" href="${{SYNC_CONFIG.actionsUrl}}" target="_blank" rel="noreferrer">GitHub Actions</a> 완료 후 새로고침하면 최신 데이터가 표시됩니다.`, "loading");
+            setSyncStatus(`데이터 수집은 성공했지만 Pages 배포 반영을 아직 확인하지 못했습니다. <a class="sync-link" href="${{SYNC_CONFIG.actionsUrl}}" target="_blank" rel="noreferrer">GitHub Actions</a> 완료 후 새로고침하면 최신 데이터가 표시됩니다.`, "loading");
           }}
         }} catch (_) {{
           if (attempts >= maxAttempts) {{
             window.clearInterval(timer);
             setSyncPending(false);
-            setSyncStatus("새 보고서를 확인하지 못했습니다. GitHub Actions에서 실행 결과를 확인하세요.", "error");
+            setSyncStatus("Pages 배포된 보고서를 확인하지 못했습니다. GitHub Actions에서 배포 상태를 확인하세요.", "error");
           }}
         }}
       }}, 20000);

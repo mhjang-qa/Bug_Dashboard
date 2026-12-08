@@ -109,7 +109,7 @@
       ${source?.data?.ownerLookupFailures ? `<span class="qa-warning">연결 업무 ${source.data.ownerLookupFailures}건 담당자 조회 실패</span>` : ''}
       </article>
       ${taskView==='timeline' ? `<article class="panel"><h2>QA 업무 Timeline</h2>${renderTimeline(rows)}</article>` : `<div class="qa-work-columns compact-focus-group">
-        <article class="panel"><div class="qa-section-head"><h2>${taskFilter==='진행중'?'현재 진행 업무':'업무 현황'} · ${selected.length}</h2><label class="qa-inline-controls">상태 <select id="taskState">${['진행중','단계 완료','완료','중지','지연/주의','전체','분류 미확인'].map(c=>`<option value="${esc(c)}">${esc(c==='전체'?'전체 (예정 제외)':c)}</option>`).join('')}</select></label></div>${taskCards(selected,'taskCurrentList')}</article>
+        <article class="panel"><div class="qa-section-head"><h2>${taskFilter==='진행중'?'현재 진행 업무':'업무 현황'} · ${selected.length}</h2><label class="qa-inline-controls">상태 <select id="taskState">${['진행중','단계 완료','완료','중지','보류','지연/주의','전체','분류 미확인'].map(c=>`<option value="${esc(c)}">${esc(c==='전체'?'전체 (예정 제외)':c)}</option>`).join('')}</select></label></div>${taskCards(selected,'taskCurrentList')}</article>
         <article class="panel"><h2>예정 업무 · ${upcoming.length}</h2>${taskCards(upcoming,'taskUpcomingList')}</article>
       </div>`}`;
     $('taskRange').value=taskRange; $('taskView').value=taskView;

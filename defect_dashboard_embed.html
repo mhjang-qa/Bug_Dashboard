@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>QA Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231d86f2'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='sans-serif' font-size='28' fill='white'%3EQA%3C/text%3E%3C/svg%3E">
   <style>
     :root {
       color-scheme: light;
@@ -735,7 +736,88 @@ header > div { min-width: 0; }
       </div>
     </div>
   </div>
-  <script id="dashboard-data" type="application/json">{
+  <script>/* Track request acceptance and execution separately. Credentials never enter storage. */
+function createWorkflowDispatcher({workflowUrl, fetcher = globalThis.fetch,
+  sleep = ms => new Promise(resolve => setTimeout(resolve, ms)), now = () => Date.now(),
+  onAccepted = () => {}, onStatus = () => {}, intervalMs = 15000, maxAttempts = 60}) {
+  const repoApi = workflowUrl.split('/actions/workflows/')[0];
+  const runLink = id => repoApi.replace('api.github.com/repos/', 'github.com/') + '/actions/runs/' + id;
+  async function request(url, token, options = {}) {
+    let response;
+    try {
+      response = await fetcher(url, {...options, credentials: 'omit', redirect: 'error',
+        headers: {Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + token,
+          'Content-Type': 'application/json', 'X-GitHub-Api-Version': '2022-11-28'}});
+    } catch (_) {
+      throw new Error('GitHub 응답을 확인하지 못했습니다. 다시 요청하기 전에 Actions 실행 목록을 확인하세요.');
+    }
+    if (!response.ok) {
+      throw new Error({
+        401: '토큰이 만료되었거나 유효하지 않습니다.',
+        403: '토큰의 Actions 읽기 및 쓰기 권한 또는 조직 승인을 확인하세요.',
+        404: '저장소 또는 워크플로에 대한 토큰 접근 권한을 확인하세요.',
+        422: 'GitHub에서 워크플로가 활성 상태인지 확인하세요.',
+        429: 'GitHub 요청 한도에 도달했습니다. 잠시 후 다시 시도하세요.',
+      }[response.status] || `GitHub 요청을 처리하지 못했습니다 (${response.status}).`);
+    }
+    return response;
+  }
+  async function read(url, token) {
+    const response = await request(url, token);
+    try { return await response.json(); }
+    catch (_) { throw new Error('GitHub 실행 상태 응답을 읽지 못했습니다. Actions에서 확인하세요.'); }
+  }
+  const listUrl = workflowUrl + '/runs?event=workflow_dispatch&branch=main&per_page=10';
+  return {
+    async dispatch(token) {
+      // Exclude earlier queued/running requests so an old run cannot be reported as this one.
+      const previous = await read(listUrl, token);
+      const known = new Set((previous.workflow_runs || []).map(run => String(run.id)));
+      const requestedAt = now();
+      await request(workflowUrl + '/dispatches', token, {method: 'POST', body: JSON.stringify({ref: 'main'})});
+      onAccepted();
+      onStatus({phase: 'queued', message: '실행 요청이 접수됐습니다. GitHub Actions 작업을 확인하고 있습니다.'});
+      let runId;
+      for (let attempt = 0; attempt < maxAttempts; attempt++) {
+        if (!runId) {
+          const listed = await read(listUrl, token);
+          const candidates = (listed.workflow_runs || []).filter(run =>
+            !known.has(String(run.id)) && /^\d+$/.test(String(run.id)) &&
+            run.event === 'workflow_dispatch' && run.head_branch === 'main' &&
+            Date.parse(run.created_at) >= requestedAt - 2000);
+          candidates.sort((a, b) => Number(a.id) - Number(b.id));
+          runId = candidates[0]?.id;
+        }
+        if (runId) {
+          const run = await read(repoApi + '/actions/runs/' + runId, token);
+          const url = runLink(runId);
+          if (run.status === 'completed') {
+            if (run.conclusion === 'success') {
+              onStatus({phase: 'success', runUrl: url, message: '데이터 동기화 실행이 성공했습니다. Pages 배포 반영을 확인하고 있습니다.'});
+              return {state: 'success', runUrl: url};
+            }
+            let failedStep = '';
+            try {
+              const jobs = await read(repoApi + '/actions/runs/' + runId + '/jobs', token);
+              failedStep = (jobs.jobs || []).flatMap(job => job.steps || []).find(step => step.conclusion === 'failure')?.name || '';
+            } catch (_) { /* The terminal run result is sufficient when job details are inaccessible. */ }
+            const conclusion = {cancelled: '취소', timed_out: '시간 초과', action_required: '추가 조치 필요'}[run.conclusion] || '실패';
+            onStatus({phase: 'error', runUrl: url, message: `동기화 실행 ${conclusion}${failedStep ? ' · 단계: ' + failedStep : ''}. 기존 성공 화면을 유지합니다.`});
+            return {state: 'failure', runUrl: url};
+          }
+          onStatus({phase: 'running', runUrl: url,
+            message: run.status === 'in_progress' ? '데이터를 수집하고 있습니다. 완료 후 배포된 화면을 확인합니다.' : 'GitHub Actions 실행 대기 중입니다.'});
+        }
+        if (attempt + 1 < maxAttempts) await sleep(intervalMs);
+      }
+      const url = runId ? runLink(runId) : workflowUrl.replace('api.github.com/repos/', 'github.com/');
+      onStatus({phase: 'error', runUrl: url, message: '실행 상태 확인 시간이 초과됐습니다. Actions에서 결과를 확인하세요.'});
+      return {state: 'timeout', runUrl: url};
+    },
+  };
+}
+if (typeof module !== 'undefined' && module.exports) module.exports = {createWorkflowDispatcher};
+</script><script id="dashboard-data" type="application/json">{
   "generatedAt": "2026-12-02T23:55:04+00:00",
   "days": 30,
   "domainOrder": [
@@ -113849,6 +113931,7 @@ header > div { min-width: 0; }
     const SYNC_CONFIG = {
       actionsUrl: "https://github.com/mhjang-qa/run_all_notion/actions/workflows/run_all_notion.yml",
       dispatchUrl: "https://api.github.com/repos/mhjang-qa/run_all_notion/actions/workflows/run_all_notion.yml/dispatches",
+      workflowUrl: "https://api.github.com/repos/mhjang-qa/run_all_notion/actions/workflows/run_all_notion.yml",
     };
     // Remove credentials left by the retired browser-based dispatcher.
     try { sessionStorage.removeItem("run_all_notion_dispatch_token"); } catch (_) {}
@@ -113906,38 +113989,25 @@ header > div { min-width: 0; }
       }
       setSyncPending(true);
       setSyncStatus("GitHub Actions에 동기화를 요청하는 중입니다.", "loading");
-      let accepted = false;
+      let waitingForPublish = false;
       try {
-        const response = await fetch(SYNC_CONFIG.dispatchUrl, {
-          method: "POST",
-          credentials: "omit",
-          redirect: "error",
-          headers: {
-            "Accept": "application/vnd.github+json",
-            "Authorization": "Bearer " + token,
-            "Content-Type": "application/json",
+        const dispatcher = createWorkflowDispatcher({
+          workflowUrl: SYNC_CONFIG.workflowUrl,
+          onAccepted: closeSyncModal,
+          onStatus: (status) => {
+            const link = status.runUrl ? ' <a class="sync-link" href="' + esc(status.runUrl) + '" target="_blank" rel="noreferrer">실행 결과</a>' : '';
+            setSyncStatus(esc(status.message) + link, status.phase === "error" ? "error" : "loading");
           },
-          body: JSON.stringify({ ref: "main" }),
         });
-        if (!response.ok) {
-          const message = {
-            401: "토큰이 만료되었거나 유효하지 않습니다.",
-            403: "토큰의 Actions 읽기 및 쓰기 권한 또는 조직 승인을 확인하세요.",
-            404: "저장소 또는 워크플로에 대한 토큰 접근 권한을 확인하세요.",
-            422: "GitHub에서 워크플로가 활성 상태인지 확인하세요.",
-            429: "GitHub 요청 한도에 도달했습니다. 잠시 후 다시 시도하세요.",
-          }[response.status] || ("GitHub가 실행 요청을 거부했습니다 (" + response.status + ").");
-          setSyncStatus(message, "error");
-          return;
+        const result = await dispatcher.dispatch(token);
+        if (result.state === "success") {
+          waitingForPublish = true;
+          waitForDashboardRefresh();
         }
-        accepted = true;
-        closeSyncModal();
-        setSyncStatus('QA 대시보드와 HQI 갱신을 요청했습니다. <a class="sync-link" href="' + SYNC_CONFIG.actionsUrl + '" target="_blank" rel="noreferrer">GitHub Actions</a>에서 실행 결과를 확인할 수 있습니다.', "loading");
-        waitForDashboardRefresh();
-      } catch (_) {
-        setSyncStatus("요청 결과를 확인하지 못했습니다. 다시 요청하기 전에 GitHub Actions 실행 목록을 확인하세요.", "error");
+      } catch (error) {
+        setSyncStatus(esc(error.message), "error");
       } finally {
-        if (!accepted) {
+        if (!waitingForPublish) {
           setSyncPending(false);
           if (!$("syncModal").hidden) input.focus();
         }
@@ -113993,13 +114063,13 @@ header > div { min-width: 0; }
           } else if (attempts >= maxAttempts) {
             window.clearInterval(timer);
             setSyncPending(false);
-            setSyncStatus(`동기화 요청은 완료 대기 중입니다. <a class="sync-link" href="${SYNC_CONFIG.actionsUrl}" target="_blank" rel="noreferrer">GitHub Actions</a> 완료 후 새로고침하면 최신 데이터가 표시됩니다.`, "loading");
+            setSyncStatus(`데이터 수집은 성공했지만 Pages 배포 반영을 아직 확인하지 못했습니다. <a class="sync-link" href="${SYNC_CONFIG.actionsUrl}" target="_blank" rel="noreferrer">GitHub Actions</a> 완료 후 새로고침하면 최신 데이터가 표시됩니다.`, "loading");
           }
         } catch (_) {
           if (attempts >= maxAttempts) {
             window.clearInterval(timer);
             setSyncPending(false);
-            setSyncStatus("새 보고서를 확인하지 못했습니다. GitHub Actions에서 실행 결과를 확인하세요.", "error");
+            setSyncStatus("Pages 배포된 보고서를 확인하지 못했습니다. GitHub Actions에서 배포 상태를 확인하세요.", "error");
           }
         }
       }, 20000);
@@ -114604,7 +114674,7 @@ header > div { min-width: 0; }
       ${source?.data?.ownerLookupFailures ? `<span class="qa-warning">연결 업무 ${source.data.ownerLookupFailures}건 담당자 조회 실패</span>` : ''}
       </article>
       ${taskView==='timeline' ? `<article class="panel"><h2>QA 업무 Timeline</h2>${renderTimeline(rows)}</article>` : `<div class="qa-work-columns compact-focus-group">
-        <article class="panel"><div class="qa-section-head"><h2>${taskFilter==='진행중'?'현재 진행 업무':'업무 현황'} · ${selected.length}</h2><label class="qa-inline-controls">상태 <select id="taskState">${['진행중','단계 완료','완료','중지','지연/주의','전체','분류 미확인'].map(c=>`<option value="${esc(c)}">${esc(c==='전체'?'전체 (예정 제외)':c)}</option>`).join('')}</select></label></div>${taskCards(selected,'taskCurrentList')}</article>
+        <article class="panel"><div class="qa-section-head"><h2>${taskFilter==='진행중'?'현재 진행 업무':'업무 현황'} · ${selected.length}</h2><label class="qa-inline-controls">상태 <select id="taskState">${['진행중','단계 완료','완료','중지','보류','지연/주의','전체','분류 미확인'].map(c=>`<option value="${esc(c)}">${esc(c==='전체'?'전체 (예정 제외)':c)}</option>`).join('')}</select></label></div>${taskCards(selected,'taskCurrentList')}</article>
         <article class="panel"><h2>예정 업무 · ${upcoming.length}</h2>${taskCards(upcoming,'taskUpcomingList')}</article>
       </div>`}`;
     $('taskRange').value=taskRange; $('taskView').value=taskView;

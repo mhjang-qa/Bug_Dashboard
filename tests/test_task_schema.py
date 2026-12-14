@@ -67,5 +67,39 @@ class TaskSchemaTests(unittest.TestCase):
         self.assertEqual(row['state'], '보류')
         self.assertFalse(row['overdue'])
 
+    def test_renamed_date_and_followup_date_are_collected(self):
+        current = schema()
+        properties = current['properties']
+        properties['일정1'] = properties.pop('날짜')
+        properties['일정2'] = {'type': 'date'}
+        source = api(current)
+        page = source.fetch_database_pages()[0]
+        source.fetch_database_pages = lambda *_: [page]
+        page['properties'].update({
+            '선택': {'type': 'select', 'select': {'name': '테스트 진행중'}},
+            '일정1': {'date': {'start': '2026-11-03', 'end': '2026-11-05'}},
+            '일정2': {'date': {'start': '2099-12-20', 'end': None}},
+        })
+        row = q.fetch_tasks(source)['rows'][0]
+        self.assertEqual(row['schedules'], [
+            {'label': '일정1', 'start': '2026-11-03', 'end': '2026-11-05'},
+            {'label': '일정2', 'start': '2099-12-20', 'end': ''},
+        ])
+        self.assertEqual((row['start'], row['end']), ('2099-12-20', ''))
+        self.assertFalse(row['overdue'])
+
+        page['properties']['일정2']['date'] = None
+        row = q.fetch_tasks(source)['rows'][0]
+        self.assertEqual(len(row['schedules']), 1)
+        self.assertEqual((row['start'], row['end']), ('2026-11-03', '2026-11-05'))
+        self.assertTrue(row['overdue'])
+
+    def test_followup_with_wrong_type_is_rejected(self):
+        current = schema()
+        current['properties']['일정2'] = {'type': 'rich_text'}
+        with self.assertRaises(q.SchemaError) as ctx:
+            q.fetch_tasks(api(current))
+        self.assertEqual(ctx.exception.field, '일정2')
+
 
 if __name__ == '__main__': unittest.main()

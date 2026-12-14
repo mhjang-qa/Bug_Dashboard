@@ -126,8 +126,15 @@ def normalize_tasks(pages, text, related=None, today=None):
         props = page.get('properties', {})
         status = text(props.get('선택'))
         state = TASK_STATES.get(status, '분류 미확인')
-        dates = props.get('날짜', {}).get('date') or {}
-        start, end = day(dates.get('start')), day(dates.get('end'))
+        primary = '일정1' if '일정1' in props else '날짜'
+        schedules = []
+        for field, label in ((primary, '일정1'), ('일정2', '일정2')):
+            dates = props.get(field, {}).get('date') or {}
+            start = day(dates.get('start'))
+            if start:
+                schedules.append({'label': label, 'start': start, 'end': day(dates.get('end'))})
+        current = schedules[-1] if schedules else {}
+        start, end = current.get('start', ''), current.get('end', '')
         # A start-only date is NOT an implied target completion date.
         overdue = bool(end and end < today.isoformat() and state in {'진행중', '예정', '단계 완료'})
         relation_ids = [v['id'] for v in props.get(TASK_RELATION, {}).get('relation', [])]
@@ -136,7 +143,7 @@ def normalize_tasks(pages, text, related=None, today=None):
         tasks.append({
             'id': page['id'], 'title': text(props.get('이름')) or '제목 없음',
             'url': page.get('url', ''), 'status': status or '미지정', 'state': state,
-            'overdue': overdue, 'start': start, 'end': end,
+            'overdue': overdue, 'start': start, 'end': end, 'schedules': schedules,
             'dday': (date.fromisoformat(start) - today).days if start else None,
             'tcState': text(props.get('TC 개발 유/무')) or '미지정',
             'tcCount': props.get('TC 개수', {}).get('number'),
@@ -152,7 +159,11 @@ def normalize_tasks(pages, text, related=None, today=None):
 def fetch_tasks(api):
     db = os.getenv('NOTION_QA_TASK_DB_ID', TASK_DB)
     schema = api.database_schema(db)
-    validate_schema(schema, {'이름': 'title', '선택': 'select', '날짜': 'date', 'TC 개발 유/무': 'select', 'TC 개수': 'number'})
+    properties = schema.get('properties', {})
+    primary = '날짜' if '날짜' in properties and '일정1' not in properties else '일정1'
+    validate_schema(schema, {'이름': 'title', '선택': 'select', primary: 'date', 'TC 개발 유/무': 'select', 'TC 개수': 'number'})
+    if '일정2' in properties:
+        validate_schema(schema, {'일정2': 'date'})
     # This optional owner relation was removed from the live DB. Its absence must
     # not invalidate the verified title, status, date, and TC fields. Do not guess
     # a replacement from unrelated new relations such as Testcase or 테스트 결과서.

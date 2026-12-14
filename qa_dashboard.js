@@ -66,24 +66,31 @@
 
   const tasks = () => (DATA.qaTasks?.data?.rows || []).map(t => ({...t,
     overdue: Boolean(t.end && t.end < today && ['진행중','예정','단계 완료'].includes(t.state))}));
+  const schedules = t => t.schedules ?? (t.start ? [{start:t.start,end:t.end}] : []);
+  const inRange = (period, start, end) => (period.end || period.start) >= start && period.start <= end;
+  const dateLabel = period => period.start + (period.end ? ' ~ ' + period.end : '');
   function renderTimeline(rows) {
-    const eligible = rows.filter(t => ['진행중','예정','단계 완료'].includes(t.state) && t.start);
-    if (!eligible.length) return '<p class="qa-note">날짜가 있는 진행·예정 업무가 없어 타임라인을 표시하지 않습니다.</p>';
+    const eligible = rows.filter(t => ['진행중','예정','단계 완료'].includes(t.state) ||
+      (t.state === '보류' && schedules(t).some(period => period.label === '일정2')));
+    const periods = eligible.flatMap(task => schedules(task).map(period => ({task,period})));
+    if (!periods.length) return '<p class="qa-note">타임라인에 표시할 업무 일정이 없습니다.</p>';
     const start = offset(today,-14), end = offset(today,30), span = dateNum(end)-dateNum(start)+1;
     const pos = s => Math.max(0,Math.min(100,(dateNum(s)-dateNum(start))/span*100));
-    const visible = eligible.filter(t => (t.end || t.start)>=start && t.start<=end);
-    return `<div class="table-wrap"><div class="qa-timeline"><div class="qa-timeline-head"><strong>진행·예정 업무</strong><div class="qa-timeline-axis"><span>${start}</span><span style="position:absolute;left:${pos(today)}%;transform:translateX(-50%)">오늘 ${today}</span><span>${end}</span></div></div>${visible.map(t => {
-      const left = pos(t.start), right = pos(offset(t.end || t.start,1));
-      return `<div class="qa-timeline-row"><span>${link(t.title,t.url)}</span><div class="qa-timeline-track"><span class="qa-timeline-today" style="left:${pos(today)}%"></span><a class="qa-timeline-bar ${t.overdue ? 'late' : ''}" href="${safeUrl(t.url)}" target="_blank" rel="noopener noreferrer" style="left:${left}%;width:${Math.max(.6,right-left)}%" aria-label="${esc(t.title)} · ${esc(t.start)} ~ ${esc(t.end || '종료일 미정')}" title="${esc(t.start)} ~ ${esc(t.end || '종료일 미정')}"></a></div></div>`;
-    }).join('')}</div></div><p class="qa-note">오늘 기준 −14일 ~ +30일 · 종료일이 없으면 시작일만 표시합니다. 기간 밖 ${eligible.length-visible.length}건, 날짜 미정 ${rows.filter(t => !t.start && ['진행중','예정','단계 완료'].includes(t.state)).length}건은 목록에서 확인하세요.</p>`;
+    const visible = periods.filter(({period}) => inRange(period, start, end));
+    return `<div class="table-wrap"><div class="qa-timeline"><div class="qa-timeline-head"><strong>업무 일정</strong><div class="qa-timeline-axis"><span>${start}</span><span style="position:absolute;left:${pos(today)}%;transform:translateX(-50%)">오늘 ${today}</span><span>${end}</span></div></div>${visible.map(({task,period}) => {
+      const left = pos(period.start), right = pos(offset(period.end || period.start,1));
+      const label = [task.title, period.label, dateLabel(period)].filter(Boolean).join(' · ');
+      const late = task.overdue && (!task.schedules || period === task.schedules.at(-1));
+      return `<div class="qa-timeline-row"><span>${link(task.title,task.url)}${period.label ? ' · ' + esc(period.label) : ''}</span><div class="qa-timeline-track"><span class="qa-timeline-today" style="left:${pos(today)}%"></span><a class="qa-timeline-bar ${late ? 'late' : ''}" href="${safeUrl(task.url)}" target="_blank" rel="noopener noreferrer" style="left:${left}%;width:${Math.max(.6,right-left)}%" aria-label="${esc(label)}" title="${esc(label)}"></a></div></div>`;
+    }).join('')}</div></div><p class="qa-note">오늘 기준 −14일 ~ +30일 · 종료일이 없으면 시작일만 표시합니다. 기간 밖 일정 ${periods.length-visible.length}건, 일정 미정 업무 ${eligible.filter(t => !schedules(t).length).length}건은 목록에서 확인하세요.</p>`;
   }
   function taskCards(rows, id) {
     return `<div id="${id}" class="qa-task-list">${rows.length ? rows.map(t => {
       const owners = t.owners.length ? t.owners.join(', ') : '담당자 미지정';
-      const dates = `${t.start || '일정 미정'}${t.end ? ' ~ '+t.end : ''}`;
+      const dates = schedules(t).map(period => `<div>${esc([period.label, dateLabel(period)].filter(Boolean).join(' '))}</div>`).join('');
       return `<article class="qa-task-card">
         <div class="qa-task-title">${link(t.title,t.url)}<span class="qa-task-state ${t.overdue ? 'qa-warning' : ''}" title="${esc(t.status)}">${t.overdue ? '일정 초과' : esc(t.state)}</span></div>
-        <div class="qa-task-meta"><span title="${esc(owners)} · ${esc(t.ownerSource)}">${esc(owners)}</span><span>${esc(dates)}</span></div>
+        <div class="qa-task-meta"><span title="${esc(owners)} · ${esc(t.ownerSource)}">${esc(owners)}</span><div>${dates || '일정 미정'}</div></div>
         <div class="qa-task-meta"><span>${esc(t.tcState)} · TC ${t.tcCount === null ? '미입력' : esc(t.tcCount)+'건'}</span><span>${t.start && t.state==='예정' ? `D${dateNum(t.start)>dateNum(today)?'-':'+'}${Math.abs(dateNum(t.start)-dateNum(today))}` : ''}${t.predecessors.length ? ' · 선행 '+t.predecessors.map((id,i)=>link(String(i+1),'https://www.notion.so/'+id.replaceAll('-',''))).join(', ') : ''}</span></div>
         ${t.warnings.length ? `<small class="qa-warning">${esc(t.warnings.join(' · '))}</small>` : ''}
       </article>`;
@@ -95,7 +102,7 @@
     let rows = all;
     if (taskRange !== 'ALL') {
       const end = offset(today,Number(taskRange)-1);
-      rows = rows.filter(t => t.start && t.start <= end && (t.end || t.start) >= today);
+      rows = rows.filter(t => schedules(t).some(period => inRange(period, today, end)));
     }
     const selected = rows.filter(t=>matches(t,taskFilter));
     const upcoming = rows.filter(t=>t.state==='예정');
@@ -103,7 +110,7 @@
       <div class="qa-section-head"><h2>QA 업무 진행 현황</h2><div class="qa-inline-controls">
         <label>화면 <select id="taskView"><option value="list">업무 목록</option><option value="timeline">Timeline</option></select></label>
         <label>일정 <select id="taskRange"><option value="ALL">전체</option><option value="7">7일</option><option value="14">14일</option><option value="30">30일</option></select></label>
-        <span class="qa-help" title="원본 상태 기준입니다. 단계 완료는 최종 완료가 아닙니다. 일정 초과는 실제 종료일이 지난 진행·예정·단계 완료 업무에 중복 표시합니다. TC 개수는 수행률이 아닙니다.">집계 기준 ⓘ</span>
+        <span class="qa-help" title="일정2가 있으면 D-Day와 일정 초과는 일정2를 기준으로 계산합니다. 일정 초과는 종료일이 지난 진행·예정·단계 완료 업무에 표시합니다.">집계 기준 ⓘ</span>
       </div></div>
       <div class="qa-stat-grid">${['진행중','예정','완료','지연/주의'].map(c=>card(c,source?.data ? all.filter(t=>c==='지연/주의'?t.overdue:t.state===c).length : '—')).join('')}</div>
       ${source?.data?.ownerLookupFailures ? `<span class="qa-warning">연결 업무 ${source.data.ownerLookupFailures}건 담당자 조회 실패</span>` : ''}

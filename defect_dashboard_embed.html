@@ -818,7 +818,7 @@ function createWorkflowDispatcher({workflowUrl, fetcher = globalThis.fetch,
 }
 if (typeof module !== 'undefined' && module.exports) module.exports = {createWorkflowDispatcher};
 </script><script id="dashboard-data" type="application/json">{
-  "generatedAt": "2026-12-15T05:35:58+00:00",
+  "generatedAt": "2026-12-15T09:00:50+00:00",
   "days": 30,
   "domainOrder": [
     "한패스",
@@ -827,21 +827,21 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
   "domains": {
     "ALL": {
       "summary": {
-        "total": 2412,
-        "new": 273,
-        "inProgress": 27,
+        "total": 2429,
+        "new": 271,
+        "inProgress": 28,
         "fixed": 0,
-        "closed": 1665,
-        "todayNew": 27,
-        "newDelta": 1,
-        "critical": 138,
-        "todayClosed": 25
+        "closed": 1677,
+        "todayNew": 44,
+        "newDelta": 18,
+        "critical": 140,
+        "todayClosed": 37
       },
       "funnel": [
         {
           "stage": "등록",
-          "count": 273,
-          "rate": 11.3,
+          "count": 271,
+          "rate": 11.2,
           "width": 16
         },
         {
@@ -852,14 +852,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         },
         {
           "stage": "배정",
-          "count": 5,
-          "rate": 0.2,
+          "count": 11,
+          "rate": 0.5,
           "width": 6
         },
         {
           "stage": "진행중",
-          "count": 27,
-          "rate": 1.1,
+          "count": 28,
+          "rate": 1.2,
           "width": 6
         },
         {
@@ -871,12 +871,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         {
           "stage": "QA확인",
           "count": 442,
-          "rate": 18.3,
-          "width": 27
+          "rate": 18.2,
+          "width": 26
         },
         {
           "stage": "종료",
-          "count": 1665,
+          "count": 1677,
           "rate": 69.0,
           "width": 100
         }
@@ -1087,10 +1087,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         },
         {
           "date": "2026-12-15",
-          "new": 27,
-          "fixed": 25,
-          "closed": 25,
-          "deltaNew": 1
+          "new": 44,
+          "fixed": 37,
+          "closed": 37,
+          "deltaNew": 18
         }
       ],
       "versions": [
@@ -2268,20 +2268,28 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         },
         {
           "version": "[Hanpass]AU-BO",
-          "total": 18,
-          "criticalMajor": 12,
-          "doneRate": 0.0,
+          "total": 19,
+          "criticalMajor": 13,
+          "doneRate": 10.5,
           "status": [
             {
               "label": "등록",
-              "count": 13
+              "count": 6
             },
             {
               "label": "배정",
-              "count": 5
+              "count": 11
+            },
+            {
+              "label": "종료",
+              "count": 2
             }
           ],
           "severity": [
+            {
+              "label": "Critical",
+              "count": 1
+            },
             {
               "label": "Major",
               "count": 12
@@ -2294,47 +2302,47 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "priority": [
             {
               "label": "Medium",
-              "count": 18
+              "count": 19
             }
           ]
         },
         {
           "version": "[Hanpass]AU-FO",
-          "total": 68,
-          "criticalMajor": 21,
-          "doneRate": 67.6,
+          "total": 83,
+          "criticalMajor": 25,
+          "doneRate": 67.5,
           "status": [
             {
               "label": "등록",
-              "count": 10
+              "count": 14
             },
             {
               "label": "진행중",
-              "count": 12
+              "count": 13
             },
             {
               "label": "종료",
-              "count": 46
+              "count": 56
             }
           ],
           "severity": [
             {
               "label": "Critical",
-              "count": 2
+              "count": 3
             },
             {
               "label": "Major",
-              "count": 19
+              "count": 22
             },
             {
               "label": "Minor",
-              "count": 47
+              "count": 58
             }
           ],
           "priority": [
             {
               "label": "Medium",
-              "count": 68
+              "count": 83
             }
           ]
         },
@@ -2380,13 +2388,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         },
         {
           "version": "[Hanpass][KB-CBT]",
-          "total": 15,
-          "criticalMajor": 14,
-          "doneRate": 80.0,
+          "total": 16,
+          "criticalMajor": 15,
+          "doneRate": 75.0,
           "status": [
             {
               "label": "등록",
-              "count": 1
+              "count": 2
             },
             {
               "label": "진행중",
@@ -2408,7 +2416,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "label": "Major",
-              "count": 7
+              "count": 8
             },
             {
               "label": "Minor",
@@ -2418,7 +2426,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "priority": [
             {
               "label": "Medium",
-              "count": 15
+              "count": 16
             }
           ]
         },
@@ -42926,66 +42934,70 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         },
         {
           "version": "[Hanpass]AU-BO",
-          "total": 18,
-          "open": 18,
-          "devDone": 0,
+          "total": 19,
+          "open": 17,
+          "devDone": 2,
           "qaRegression": 0,
           "backlogTransfer": 0,
           "done": 0,
-          "scopeTotal": 18,
-          "doneRate": 0.0,
-          "latestSnapshot": "2026-12-14",
+          "scopeTotal": 19,
+          "doneRate": 10.5,
+          "latestSnapshot": "2026-12-15",
           "severityRows": [
             {
               "severity": "Critical",
-              "open": 0,
+              "open": 1,
               "devDone": 0,
               "qaRegression": 0,
               "backlogTransfer": 0,
               "done": 0,
-              "total": 0,
-              "rate": 0,
+              "total": 1,
+              "rate": 0.0,
               "previousRate": 0
             },
             {
               "severity": "Major",
-              "open": 12,
-              "devDone": 0,
+              "open": 11,
+              "devDone": 1,
               "qaRegression": 0,
               "backlogTransfer": 0,
               "done": 0,
               "total": 12,
-              "rate": 0.0,
+              "rate": 8.3,
               "previousRate": 0.0
             },
             {
               "severity": "Minor",
-              "open": 6,
-              "devDone": 0,
+              "open": 5,
+              "devDone": 1,
               "qaRegression": 0,
               "backlogTransfer": 0,
               "done": 0,
               "total": 6,
-              "rate": 0.0,
+              "rate": 16.7,
               "previousRate": 0.0
             },
             {
               "severity": "합계",
-              "open": 18,
-              "devDone": 0,
+              "open": 17,
+              "devDone": 2,
               "qaRegression": 0,
               "backlogTransfer": 0,
               "done": 0,
-              "total": 18,
-              "rate": 0.0,
+              "total": 19,
+              "rate": 10.5,
               "previousRate": 0.0
             }
           ],
           "typeRows": [
             {
               "type": "기능",
-              "total": 12,
+              "total": 13,
               "severity": [
+                {
+                  "label": "Critical",
+                  "count": 1
+                },
                 {
                   "label": "Major",
                   "count": 10
@@ -43059,100 +43071,104 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "date": "2026-12-15",
-              "registered": 18,
-              "fixed": 0
+              "registered": 19,
+              "fixed": 2
             }
           ]
         },
         {
           "version": "[Hanpass]AU-FO",
-          "total": 68,
-          "open": 20,
-          "devDone": 45,
+          "total": 83,
+          "open": 25,
+          "devDone": 55,
           "qaRegression": 0,
           "backlogTransfer": 2,
           "done": 1,
-          "scopeTotal": 68,
-          "doneRate": 70.6,
+          "scopeTotal": 83,
+          "doneRate": 69.9,
           "latestSnapshot": "2026-12-15",
           "severityRows": [
             {
               "severity": "Critical",
-              "open": 2,
+              "open": 3,
               "devDone": 0,
               "qaRegression": 0,
               "backlogTransfer": 0,
               "done": 0,
-              "total": 2,
+              "total": 3,
               "rate": 0.0,
               "previousRate": 0
             },
             {
               "severity": "Major",
-              "open": 5,
-              "devDone": 13,
+              "open": 6,
+              "devDone": 15,
               "qaRegression": 0,
               "backlogTransfer": 1,
               "done": 0,
-              "total": 19,
-              "rate": 73.7,
+              "total": 22,
+              "rate": 72.7,
               "previousRate": 57.1
             },
             {
               "severity": "Minor",
-              "open": 13,
-              "devDone": 32,
+              "open": 16,
+              "devDone": 40,
               "qaRegression": 0,
               "backlogTransfer": 1,
               "done": 1,
-              "total": 47,
-              "rate": 72.3,
+              "total": 58,
+              "rate": 72.4,
               "previousRate": 70.4
             },
             {
               "severity": "합계",
-              "open": 20,
-              "devDone": 45,
+              "open": 25,
+              "devDone": 55,
               "qaRegression": 0,
               "backlogTransfer": 2,
               "done": 1,
-              "total": 68,
-              "rate": 70.6,
+              "total": 83,
+              "rate": 69.9,
               "previousRate": 65.9
             }
           ],
           "typeRows": [
             {
               "type": "UX/UI",
-              "total": 35,
+              "total": 44,
               "severity": [
                 {
+                  "label": "Major",
+                  "count": 1
+                },
+                {
                   "label": "Minor",
-                  "count": 35
+                  "count": 43
                 }
               ]
             },
             {
               "type": "기능",
-              "total": 16,
+              "total": 20,
               "severity": [
                 {
                   "label": "Critical",
-                  "count": 2
+                  "count": 3
                 },
                 {
                   "label": "Major",
-                  "count": 13
+                  "count": 15
                 },
                 {
                   "label": "Minor",
-                  "count": 1
+                  "count": 2
                 }
               ]
             },
             {
               "type": "기획-구현 불일치",
-              "total": 9,
+              "total": 10,
               "severity": [
                 {
                   "label": "Major",
@@ -43160,7 +43176,21 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
                 },
                 {
                   "label": "Minor",
-                  "count": 5
+                  "count": 6
+                }
+              ]
+            },
+            {
+              "type": "다국어",
+              "total": 4,
+              "severity": [
+                {
+                  "label": "Major",
+                  "count": 1
+                },
+                {
+                  "label": "Minor",
+                  "count": 3
                 }
               ]
             },
@@ -43175,20 +43205,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
                 {
                   "label": "Minor",
                   "count": 3
-                }
-              ]
-            },
-            {
-              "type": "다국어",
-              "total": 3,
-              "severity": [
-                {
-                  "label": "Major",
-                  "count": 1
-                },
-                {
-                  "label": "Minor",
-                  "count": 2
                 }
               ]
             },
@@ -43231,8 +43247,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "date": "2026-12-15",
-              "registered": 68,
-              "fixed": 48
+              "registered": 83,
+              "fixed": 58
             }
           ]
         },
@@ -43683,14 +43699,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         },
         {
           "version": "[Hanpass][KB-CBT]",
-          "total": 15,
-          "open": 3,
+          "total": 16,
+          "open": 4,
           "devDone": 11,
           "qaRegression": 0,
           "backlogTransfer": 0,
           "done": 1,
-          "scopeTotal": 15,
-          "doneRate": 80.0,
+          "scopeTotal": 16,
+          "doneRate": 75.0,
           "latestSnapshot": "2026-12-15",
           "severityRows": [
             {
@@ -43706,13 +43722,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "severity": "Major",
-              "open": 2,
+              "open": 3,
               "devDone": 5,
               "qaRegression": 0,
               "backlogTransfer": 0,
               "done": 0,
-              "total": 7,
-              "rate": 71.4,
+              "total": 8,
+              "rate": 62.5,
               "previousRate": 57.1
             },
             {
@@ -43728,13 +43744,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "severity": "합계",
-              "open": 3,
+              "open": 4,
               "devDone": 11,
               "qaRegression": 0,
               "backlogTransfer": 0,
               "done": 1,
-              "total": 15,
-              "rate": 80.0,
+              "total": 16,
+              "rate": 75.0,
               "previousRate": 53.3
             }
           ],
@@ -43773,6 +43789,16 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
               "severity": [
                 {
                   "label": "Minor",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "type": "데이터 정합성",
+              "total": 1,
+              "severity": [
+                {
+                  "label": "Major",
                   "count": 1
                 }
               ]
@@ -43941,7 +43967,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "date": "2026-12-15",
-              "registered": 15,
+              "registered": 16,
               "fixed": 12
             }
           ]
@@ -58880,15 +58906,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "status": [
             {
               "label": "등록",
-              "count": 273
+              "count": 271
             },
             {
               "label": "배정",
-              "count": 5
+              "count": 11
             },
             {
               "label": "진행중",
-              "count": 27
+              "count": 28
             },
             {
               "label": "QA확인",
@@ -58896,7 +58922,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "label": "종료",
-              "count": 1665
+              "count": 1677
             }
           ],
           "severity": [
@@ -58906,15 +58932,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "label": "Critical",
-              "count": 138
+              "count": 140
             },
             {
               "label": "Major",
-              "count": 946
+              "count": 950
             },
             {
               "label": "Minor",
-              "count": 1210
+              "count": 1221
             },
             {
               "label": "미지정",
@@ -58932,7 +58958,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "label": "Medium",
-              "count": 2365
+              "count": 2382
             },
             {
               "label": "Low",
@@ -59155,10 +59181,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         },
         {
           "date": "2026-12-15",
-          "new": 27,
-          "fixed": 25,
-          "closed": 25,
-          "deltaNew": 1
+          "new": 44,
+          "fixed": 37,
+          "closed": 37,
+          "deltaNew": 18
         }
       ],
       "reportBoard": {
@@ -59188,10 +59214,186 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
       },
       "recent": [
         {
-          "id": "43773fbd-1951-81ba-835f-ceee9bbbb3cf",
-          "title": "[한패스 AU][생체 인증관리][iOS] 생체 정보 재등록 과정에서 Face ID 인식 실패로 재등록이 불가능한 현상",
+          "id": "43773fbd-1951-8131-add6-e00498b9b331",
+          "title": "[한패스 AU][즐겨찾기][iOS] 최대 등록 개수(20개) 도달 후 ‘즐겨찾기 추가’ 버튼 선택 시 등록 제한 안내 팝업이 미노출되는 현상",
           "status": "등록 (Registered)",
           "stage": "등록",
+          "severity": "Minor",
+          "defectType": "기능",
+          "priority": "Medium",
+          "assignee": "미지정",
+          "version": "[Hanpass]AU-FO",
+          "versionRaw": "[Hanpass]AU-FO",
+          "domain": "한패스",
+          "os": "미지정",
+          "createdAt": "2026-12-15T08:55:00.000Z",
+          "createdDate": "2026-12-15",
+          "fixedAt": "",
+          "fixedDate": "",
+          "closedAt": "",
+          "closedDate": "",
+          "url": "https://app.notion.com/p/AU-iOS-20-43773fbd19518131add6e00498b9b331",
+          "lastEditedAt": "2026-12-15T08:56:00.000Z"
+        },
+        {
+          "id": "43773fbd-1951-8106-846b-cc07f93375f5",
+          "title": "[한패스 AU][홈][AOS] 우르두어 설정 시 즐겨찾기 및 이벤트 영역 내 이미지와 텍스트가 중첩되어 노출되는 현상",
+          "status": "등록 (Registered)",
+          "stage": "등록",
+          "severity": "Minor",
+          "defectType": "UX/UI",
+          "priority": "Medium",
+          "assignee": "미지정",
+          "version": "[Hanpass]AU-FO",
+          "versionRaw": "[Hanpass]AU-FO",
+          "domain": "한패스",
+          "os": "미지정",
+          "createdAt": "2026-12-15T08:54:00.000Z",
+          "createdDate": "2026-12-15",
+          "fixedAt": "",
+          "fixedDate": "",
+          "closedAt": "",
+          "closedDate": "",
+          "url": "https://app.notion.com/p/AU-AOS-43773fbd19518106846bcc07f93375f5",
+          "lastEditedAt": "2026-12-15T08:54:00.000Z"
+        },
+        {
+          "id": "43773fbd-1951-812d-b3db-e7ef0eb2c0cf",
+          "title": "[한패스 AU][다국어][AOS] 우르두어 설정 시 하단 GNB 메뉴명이 말줄임표로 처리되어 전체 문구가 미노출되는 현상",
+          "status": "등록 (Registered)",
+          "stage": "등록",
+          "severity": "Minor",
+          "defectType": "UX/UI",
+          "priority": "Medium",
+          "assignee": "미지정",
+          "version": "[Hanpass]AU-FO",
+          "versionRaw": "[Hanpass]AU-FO",
+          "domain": "한패스",
+          "os": "미지정",
+          "createdAt": "2026-12-15T08:53:00.000Z",
+          "createdDate": "2026-12-15",
+          "fixedAt": "",
+          "fixedDate": "",
+          "closedAt": "",
+          "closedDate": "",
+          "url": "https://app.notion.com/p/AU-AOS-GNB-43773fbd1951812db3dbe7ef0eb2c0cf",
+          "lastEditedAt": "2026-12-15T08:53:00.000Z"
+        },
+        {
+          "id": "43773fbd-1951-8137-b941-ebe6439dcbbc",
+          "title": "[한패스 AU][다국어][iOS] 우르두어 설정 시 텍스트 우측 정렬(RTL) 미적용 현상",
+          "status": "등록 (Registered)",
+          "stage": "등록",
+          "severity": "Minor",
+          "defectType": "다국어",
+          "priority": "Medium",
+          "assignee": "미지정",
+          "version": "[Hanpass]AU-FO",
+          "versionRaw": "[Hanpass]AU-FO",
+          "domain": "한패스",
+          "os": "미지정",
+          "createdAt": "2026-12-15T08:51:00.000Z",
+          "createdDate": "2026-12-15",
+          "fixedAt": "",
+          "fixedDate": "",
+          "closedAt": "",
+          "closedDate": "",
+          "url": "https://app.notion.com/p/AU-iOS-RTL-43773fbd19518137b941ebe6439dcbbc",
+          "lastEditedAt": "2026-12-15T08:52:00.000Z"
+        },
+        {
+          "id": "43773fbd-1951-8035-a70c-db2c1416b11b",
+          "title": "[한패스 AU BO][캠페인 관리] 쿠폰발급 되지 않는 현상",
+          "status": "등록 (Registered)",
+          "stage": "등록",
+          "severity": "Critical",
+          "defectType": "기능",
+          "priority": "Medium",
+          "assignee": "미지정",
+          "version": "[Hanpass]AU-BO",
+          "versionRaw": "[Hanpass]AU-BO",
+          "domain": "한패스",
+          "os": "미지정",
+          "createdAt": "2026-12-15T08:47:00.000Z",
+          "createdDate": "2026-12-15",
+          "fixedAt": "",
+          "fixedDate": "",
+          "closedAt": "",
+          "closedDate": "",
+          "url": "https://app.notion.com/p/AU-BO-43773fbd19518035a70cdb2c1416b11b",
+          "lastEditedAt": "2026-12-15T08:54:00.000Z"
+        },
+        {
+          "id": "43773fbd-1951-8179-b4b2-ee028be3b4ae",
+          "title": "[한패스 AU][내 정보 관리][공통] 기타 정보 변경 완료 시 하단 Toast 메시지 디자인이 OS별 상이한 현상",
+          "status": "등록 (Registered)",
+          "stage": "등록",
+          "severity": "Minor",
+          "defectType": "UX/UI",
+          "priority": "Medium",
+          "assignee": "미지정",
+          "version": "[Hanpass]AU-FO",
+          "versionRaw": "[Hanpass]AU-FO",
+          "domain": "한패스",
+          "os": "미지정",
+          "createdAt": "2026-12-15T08:40:00.000Z",
+          "createdDate": "2026-12-15",
+          "fixedAt": "",
+          "fixedDate": "",
+          "closedAt": "",
+          "closedDate": "",
+          "url": "https://app.notion.com/p/AU-Toast-OS-43773fbd19518179b4b2ee028be3b4ae",
+          "lastEditedAt": "2026-12-15T08:40:00.000Z"
+        },
+        {
+          "id": "43773fbd-1951-813b-b206-faeb1ff09c6c",
+          "title": "[한패스 AU][즐겨찾기][공통] 필리핀 GCash wallet 송금대상자 등록 시 ‘수취인 필드가 유효하지 않습니다’ 팝업이 노출되며 저장이 불가능한 현상",
+          "status": "등록 (Registered)",
+          "stage": "등록",
+          "severity": "Major",
+          "defectType": "기능",
+          "priority": "Medium",
+          "assignee": "미지정",
+          "version": "[Hanpass]AU-FO",
+          "versionRaw": "[Hanpass]AU-FO",
+          "domain": "한패스",
+          "os": "미지정",
+          "createdAt": "2026-12-15T08:29:00.000Z",
+          "createdDate": "2026-12-15",
+          "fixedAt": "",
+          "fixedDate": "",
+          "closedAt": "",
+          "closedDate": "",
+          "url": "https://app.notion.com/p/AU-GCash-wallet-43773fbd1951813bb206faeb1ff09c6c",
+          "lastEditedAt": "2026-12-15T08:30:00.000Z"
+        },
+        {
+          "id": "43773fbd-1951-81d2-8474-e14684f08c7e",
+          "title": "[한패스 AU][즐겨찾기][AOS] 송금대상자 등록 시 ‘Relationship to recipient’ 및 ‘Source of income’ 항목의 입력값 Validation 미적용 현상",
+          "status": "처리중 (In Progress)",
+          "stage": "진행중",
+          "severity": "Major",
+          "defectType": "기능",
+          "priority": "Medium",
+          "assignee": "미지정",
+          "version": "[Hanpass]AU-FO",
+          "versionRaw": "[Hanpass]AU-FO",
+          "domain": "한패스",
+          "os": "미지정",
+          "createdAt": "2026-12-15T08:09:00.000Z",
+          "createdDate": "2026-12-15",
+          "fixedAt": "",
+          "fixedDate": "",
+          "closedAt": "",
+          "closedDate": "",
+          "url": "https://app.notion.com/p/AU-AOS-Relationship-to-recipient-Source-of-income-Validation-43773fbd195181d28474e14684f08c7e",
+          "lastEditedAt": "2026-12-15T08:27:00.000Z"
+        },
+        {
+          "id": "43773fbd-1951-8182-923b-e20f5e21ae38",
+          "title": "[한패스 AU][해외송금][AOS] 쿠폰 적용 시 APP Crash가 발생하여 송금 진행이 불가능한 현상",
+          "status": "처리중 (In Progress)",
+          "stage": "진행중",
           "severity": "Critical",
           "defectType": "기능",
           "priority": "Medium",
@@ -59200,219 +59402,43 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "versionRaw": "[Hanpass]AU-FO",
           "domain": "한패스",
           "os": "미지정",
-          "createdAt": "2026-12-15T05:27:00.000Z",
+          "createdAt": "2026-12-15T08:00:00.000Z",
           "createdDate": "2026-12-15",
           "fixedAt": "",
           "fixedDate": "",
           "closedAt": "",
           "closedDate": "",
-          "url": "https://app.notion.com/p/AU-iOS-Face-ID-43773fbd195181ba835fceee9bbbb3cf",
-          "lastEditedAt": "2026-12-15T05:27:00.000Z"
+          "url": "https://app.notion.com/p/AU-AOS-APP-Crash-43773fbd19518182923be20f5e21ae38",
+          "lastEditedAt": "2026-12-15T08:19:00.000Z"
         },
         {
-          "id": "43773fbd-1951-8193-8117-c26e45e9f59d",
-          "title": "[한패스 AU][생체 인증관리][iOS] 시스템 Face ID 등록 상태에서 생체 인증 설정 토글 ON 시 생체 인증 상태 확인 불가 팝업이 노출되는 현상",
-          "status": "등록 (Registered)",
-          "stage": "등록",
-          "severity": "Major",
-          "defectType": "기능",
-          "priority": "Medium",
-          "assignee": "미지정",
-          "version": "[Hanpass]AU-FO",
-          "versionRaw": "[Hanpass]AU-FO",
-          "domain": "한패스",
-          "os": "미지정",
-          "createdAt": "2026-12-15T05:26:00.000Z",
-          "createdDate": "2026-12-15",
-          "fixedAt": "",
-          "fixedDate": "",
-          "closedAt": "",
-          "closedDate": "",
-          "url": "https://app.notion.com/p/AU-iOS-Face-ID-ON-43773fbd195181938117c26e45e9f59d",
-          "lastEditedAt": "2026-12-15T05:29:00.000Z"
-        },
-        {
-          "id": "43773fbd-1951-81e6-8bcf-c94d25315f3a",
-          "title": "[한패스 AU][생체 인증관리][iOS] 생체 정보 재등록 버튼 선택 시 시스템 Face ID 설정 화면으로 이동되지 않는 현상",
-          "status": "등록 (Registered)",
-          "stage": "등록",
-          "severity": "Major",
-          "defectType": "기능",
-          "priority": "Medium",
-          "assignee": "미지정",
-          "version": "[Hanpass]AU-FO",
-          "versionRaw": "[Hanpass]AU-FO",
-          "domain": "한패스",
-          "os": "미지정",
-          "createdAt": "2026-12-15T05:17:00.000Z",
-          "createdDate": "2026-12-15",
-          "fixedAt": "",
-          "fixedDate": "",
-          "closedAt": "",
-          "closedDate": "",
-          "url": "https://app.notion.com/p/AU-iOS-Face-ID-43773fbd195181e68bcfc94d25315f3a",
-          "lastEditedAt": "2026-12-15T05:17:00.000Z"
-        },
-        {
-          "id": "43773fbd-1951-8134-b8cb-c566c5ec1255",
-          "title": "[한패스 AU][생체 인증관리][AOS] 생체 정보 재등록 시 PIN 번호 입력 후 앱 크래시 발생 현상",
-          "status": "등록 (Registered)",
-          "stage": "등록",
-          "severity": "Critical",
-          "defectType": "기능",
-          "priority": "Medium",
-          "assignee": "미지정",
-          "version": "[Hanpass]AU-FO",
-          "versionRaw": "[Hanpass]AU-FO",
-          "domain": "한패스",
-          "os": "미지정",
-          "createdAt": "2026-12-15T05:11:00.000Z",
-          "createdDate": "2026-12-15",
-          "fixedAt": "",
-          "fixedDate": "",
-          "closedAt": "",
-          "closedDate": "",
-          "url": "https://app.notion.com/p/AU-AOS-PIN-43773fbd19518134b8cbc566c5ec1255",
-          "lastEditedAt": "2026-12-15T05:12:00.000Z"
-        },
-        {
-          "id": "43773fbd-1951-8174-8b5b-caf0ad34b0bb",
-          "title": "[한패스 AU][생체 인증관리][AOS] 특정 단말에서 생체 인증 오류 팝업 내 ‘생체 정보 다시 등록’ 버튼이 잘려서 노출되는 현상",
-          "status": "처리중 (In Progress)",
-          "stage": "진행중",
+          "id": "43773fbd-1951-8132-ab19-effe7036d6e8",
+          "title": "[한패스 AU][MY][공통] 이용 국가 변경 Bottom Sheet 내 서비스 국가 목록 및 상태 표기가 기획서와 상이한 현상",
+          "status": "개발 완료 (Dev Done)",
+          "stage": "종료",
           "severity": "Minor",
-          "defectType": "UX/UI",
+          "defectType": "기획-구현 불일치",
           "priority": "Medium",
           "assignee": "미지정",
           "version": "[Hanpass]AU-FO",
           "versionRaw": "[Hanpass]AU-FO",
           "domain": "한패스",
           "os": "미지정",
-          "createdAt": "2026-12-15T05:02:00.000Z",
+          "createdAt": "2026-12-15T07:34:00.000Z",
           "createdDate": "2026-12-15",
-          "fixedAt": "",
-          "fixedDate": "",
-          "closedAt": "",
-          "closedDate": "",
-          "url": "https://app.notion.com/p/AU-AOS-43773fbd195181748b5bcaf0ad34b0bb",
-          "lastEditedAt": "2026-12-15T05:28:00.000Z"
-        },
-        {
-          "id": "43773fbd-1951-8146-b677-cc828bf13881",
-          "title": "[한패스 AU][6자리 비밀번호 변경][공통] 기존 PIN과 동일한 PIN 입력 시 인증 만료 안내 문구가 잘못 노출되는 현상",
-          "status": "처리중 (In Progress)",
-          "stage": "진행중",
-          "severity": "Minor",
-          "defectType": "UX/UI",
-          "priority": "Medium",
-          "assignee": "미지정",
-          "version": "[Hanpass]AU-FO",
-          "versionRaw": "[Hanpass]AU-FO",
-          "domain": "한패스",
-          "os": "미지정",
-          "createdAt": "2026-12-15T04:57:00.000Z",
-          "createdDate": "2026-12-15",
-          "fixedAt": "",
-          "fixedDate": "",
-          "closedAt": "",
-          "closedDate": "",
-          "url": "https://app.notion.com/p/AU-6-PIN-PIN-43773fbd19518146b677cc828bf13881",
-          "lastEditedAt": "2026-12-15T05:28:00.000Z"
-        },
-        {
-          "id": "43773fbd-1951-81f9-8b27-cf3325f49cfb",
-          "title": "[한패스 AU][즐겨찾기][공통] 송금대상자 등록 중 네트워크 단절 시 오류 팝업 안내 문구가 OS별 상이한 현상",
-          "status": "처리중 (In Progress)",
-          "stage": "진행중",
-          "severity": "Minor",
-          "defectType": "예외 케이스 미처리",
-          "priority": "Medium",
-          "assignee": "미지정",
-          "version": "[Hanpass]AU-FO",
-          "versionRaw": "[Hanpass]AU-FO",
-          "domain": "한패스",
-          "os": "미지정",
-          "createdAt": "2026-12-15T04:49:00.000Z",
-          "createdDate": "2026-12-15",
-          "fixedAt": "",
-          "fixedDate": "",
-          "closedAt": "",
-          "closedDate": "",
-          "url": "https://app.notion.com/p/AU-OS-43773fbd195181f98b27cf3325f49cfb",
-          "lastEditedAt": "2026-12-15T05:28:00.000Z"
-        },
-        {
-          "id": "43773fbd-1951-81d4-b699-c1eb53679701",
-          "title": "[한패스 AU][로그인 비밀번호 변경][iOS] 비밀번호 입력값 Validation 미적용으로 정책에 위배되는 값 입력 시에도 다음 단계 진행이 가능한 현상",
-          "status": "처리중 (In Progress)",
-          "stage": "진행중",
-          "severity": "Major",
-          "defectType": "기능",
-          "priority": "Medium",
-          "assignee": "미지정",
-          "version": "[Hanpass]AU-FO",
-          "versionRaw": "[Hanpass]AU-FO",
-          "domain": "한패스",
-          "os": "미지정",
-          "createdAt": "2026-12-15T04:46:00.000Z",
-          "createdDate": "2026-12-15",
-          "fixedAt": "",
-          "fixedDate": "",
-          "closedAt": "",
-          "closedDate": "",
-          "url": "https://app.notion.com/p/AU-iOS-Validation-43773fbd195181d4b699c1eb53679701",
-          "lastEditedAt": "2026-12-15T05:28:00.000Z"
-        },
-        {
-          "id": "43773fbd-1951-812a-bd02-fc0b0561bb78",
-          "title": "[한패스 AU][로그인 비밀번호 변경][iOS] 현재 비밀번호 오입력 시 Validation 안내 문구가 미노출되는 현상",
-          "status": "처리중 (In Progress)",
-          "stage": "진행중",
-          "severity": "Minor",
-          "defectType": "UX/UI",
-          "priority": "Medium",
-          "assignee": "미지정",
-          "version": "[Hanpass]AU-FO",
-          "versionRaw": "[Hanpass]AU-FO",
-          "domain": "한패스",
-          "os": "미지정",
-          "createdAt": "2026-12-15T04:38:00.000Z",
-          "createdDate": "2026-12-15",
-          "fixedAt": "",
-          "fixedDate": "",
-          "closedAt": "",
-          "closedDate": "",
-          "url": "https://app.notion.com/p/AU-iOS-Validation-43773fbd1951812abd02fc0b0561bb78",
-          "lastEditedAt": "2026-12-15T05:28:00.000Z"
-        },
-        {
-          "id": "43773fbd-1951-81b0-aac2-f6951665db57",
-          "title": "[한패스 AU][즐겨찾기][공통] 송금대상자 등록 화면 내 ‘Nationality’ 및 ‘전화번호’ 항목의 Placeholder 문구가 OS별 상이한 현상",
-          "status": "처리중 (In Progress)",
-          "stage": "진행중",
-          "severity": "Minor",
-          "defectType": "UX/UI",
-          "priority": "Medium",
-          "assignee": "미지정",
-          "version": "[Hanpass]AU-FO",
-          "versionRaw": "[Hanpass]AU-FO",
-          "domain": "한패스",
-          "os": "미지정",
-          "createdAt": "2026-12-15T04:34:00.000Z",
-          "createdDate": "2026-12-15",
-          "fixedAt": "",
-          "fixedDate": "",
-          "closedAt": "",
-          "closedDate": "",
-          "url": "https://app.notion.com/p/AU-Nationality-Placeholder-OS-43773fbd195181b0aac2f6951665db57",
-          "lastEditedAt": "2026-12-15T05:28:00.000Z"
+          "fixedAt": "2026-12-15T07:47:00.000Z",
+          "fixedDate": "2026-12-15",
+          "closedAt": "2026-12-15T07:47:00.000Z",
+          "closedDate": "2026-12-15",
+          "url": "https://app.notion.com/p/AU-MY-Bottom-Sheet-43773fbd19518132ab19effe7036d6e8",
+          "lastEditedAt": "2026-12-15T07:47:00.000Z"
         }
       ],
       "quality": {
-        "unresolvedCritical": 49,
-        "unresolvedMajor": 335,
-        "awaitingVerification": 91,
-        "highCount": 384,
+        "unresolvedCritical": 51,
+        "unresolvedMajor": 339,
+        "awaitingVerification": 103,
+        "highCount": 390,
         "high": [
           {
             "title": "[SDK변경][Go.Hanpass][iOS] PIN입력 화면 전환 때 상태바 제어 시 앱 크래시 현상 ",
@@ -59838,6 +59864,24 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             "ageDays": 6
           },
           {
+            "title": "[한패스 AU BO][캠페인 관리] 쿠폰발급 되지 않는 현상",
+            "url": "https://app.notion.com/p/AU-BO-43773fbd19518035a70cdb2c1416b11b",
+            "status": "등록 (Registered)",
+            "severity": "Critical",
+            "version": "[Hanpass]AU-BO",
+            "domain": "한패스",
+            "ageDays": 0
+          },
+          {
+            "title": "[한패스 AU][해외송금][AOS] 쿠폰 적용 시 APP Crash가 발생하여 송금 진행이 불가능한 현상",
+            "url": "https://app.notion.com/p/AU-AOS-APP-Crash-43773fbd19518182923be20f5e21ae38",
+            "status": "처리중 (In Progress)",
+            "severity": "Critical",
+            "version": "[Hanpass]AU-FO",
+            "domain": "한패스",
+            "ageDays": 0
+          },
+          {
             "title": "[한패스 AU][생체 인증관리][iOS] 생체 정보 재등록 과정에서 Face ID 인식 실패로 재등록이 불가능한 현상",
             "url": "https://app.notion.com/p/AU-iOS-Face-ID-43773fbd195181ba835fceee9bbbb3cf",
             "status": "등록 (Registered)",
@@ -59845,24 +59889,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             "version": "[Hanpass]AU-FO",
             "domain": "한패스",
             "ageDays": 0
-          },
-          {
-            "title": "[한패스 AU][생체 인증관리][AOS] 생체 정보 재등록 시 PIN 번호 입력 후 앱 크래시 발생 현상",
-            "url": "https://app.notion.com/p/AU-AOS-PIN-43773fbd19518134b8cbc566c5ec1255",
-            "status": "등록 (Registered)",
-            "severity": "Critical",
-            "version": "[Hanpass]AU-FO",
-            "domain": "한패스",
-            "ageDays": 0
-          },
-          {
-            "title": "[공통][구인구직][증명서 발급](외국인) 일부 증명서 발급 항목에서 발급 불가 오류 ",
-            "url": "https://app.notion.com/p/2b773fbd1951804cb131c02a36b3e206",
-            "status": "추척 관찰-백로그",
-            "severity": "Major",
-            "version": "5.16.0 (완료)",
-            "domain": "한패스",
-            "ageDays": 384
           }
         ],
         "agingCount": 547,
@@ -60327,22 +60353,22 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
     },
     "한패스": {
       "summary": {
-        "total": 1966,
-        "new": 206,
-        "inProgress": 27,
+        "total": 1983,
+        "new": 204,
+        "inProgress": 28,
         "fixed": 0,
-        "closed": 1397,
-        "todayNew": 27,
-        "newDelta": 1,
-        "critical": 125,
-        "todayClosed": 25
+        "closed": 1409,
+        "todayNew": 44,
+        "newDelta": 18,
+        "critical": 127,
+        "todayClosed": 37
       },
       "funnel": [
         {
           "stage": "등록",
-          "count": 206,
-          "rate": 10.5,
-          "width": 15
+          "count": 204,
+          "rate": 10.3,
+          "width": 14
         },
         {
           "stage": "검토",
@@ -60352,13 +60378,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         },
         {
           "stage": "배정",
-          "count": 5,
-          "rate": 0.3,
+          "count": 11,
+          "rate": 0.6,
           "width": 6
         },
         {
           "stage": "진행중",
-          "count": 27,
+          "count": 28,
           "rate": 1.4,
           "width": 6
         },
@@ -60371,12 +60397,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         {
           "stage": "QA확인",
           "count": 331,
-          "rate": 16.8,
-          "width": 24
+          "rate": 16.7,
+          "width": 23
         },
         {
           "stage": "종료",
-          "count": 1397,
+          "count": 1409,
           "rate": 71.1,
           "width": 100
         }
@@ -60587,10 +60613,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         },
         {
           "date": "2026-12-15",
-          "new": 27,
-          "fixed": 25,
-          "closed": 25,
-          "deltaNew": 1
+          "new": 44,
+          "fixed": 37,
+          "closed": 37,
+          "deltaNew": 18
         }
       ],
       "versions": [
@@ -61476,20 +61502,28 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         },
         {
           "version": "[Hanpass]AU-BO",
-          "total": 18,
-          "criticalMajor": 12,
-          "doneRate": 0.0,
+          "total": 19,
+          "criticalMajor": 13,
+          "doneRate": 10.5,
           "status": [
             {
               "label": "등록",
-              "count": 13
+              "count": 6
             },
             {
               "label": "배정",
-              "count": 5
+              "count": 11
+            },
+            {
+              "label": "종료",
+              "count": 2
             }
           ],
           "severity": [
+            {
+              "label": "Critical",
+              "count": 1
+            },
             {
               "label": "Major",
               "count": 12
@@ -61502,47 +61536,47 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "priority": [
             {
               "label": "Medium",
-              "count": 18
+              "count": 19
             }
           ]
         },
         {
           "version": "[Hanpass]AU-FO",
-          "total": 68,
-          "criticalMajor": 21,
-          "doneRate": 67.6,
+          "total": 83,
+          "criticalMajor": 25,
+          "doneRate": 67.5,
           "status": [
             {
               "label": "등록",
-              "count": 10
+              "count": 14
             },
             {
               "label": "진행중",
-              "count": 12
+              "count": 13
             },
             {
               "label": "종료",
-              "count": 46
+              "count": 56
             }
           ],
           "severity": [
             {
               "label": "Critical",
-              "count": 2
+              "count": 3
             },
             {
               "label": "Major",
-              "count": 19
+              "count": 22
             },
             {
               "label": "Minor",
-              "count": 47
+              "count": 58
             }
           ],
           "priority": [
             {
               "label": "Medium",
-              "count": 68
+              "count": 83
             }
           ]
         },
@@ -61588,13 +61622,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         },
         {
           "version": "[Hanpass][KB-CBT]",
-          "total": 15,
-          "criticalMajor": 14,
-          "doneRate": 80.0,
+          "total": 16,
+          "criticalMajor": 15,
+          "doneRate": 75.0,
           "status": [
             {
               "label": "등록",
-              "count": 1
+              "count": 2
             },
             {
               "label": "진행중",
@@ -61616,7 +61650,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "label": "Major",
-              "count": 7
+              "count": 8
             },
             {
               "label": "Minor",
@@ -61626,7 +61660,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "priority": [
             {
               "label": "Medium",
-              "count": 15
+              "count": 16
             }
           ]
         },
@@ -93676,66 +93710,70 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         },
         {
           "version": "[Hanpass]AU-BO",
-          "total": 18,
-          "open": 18,
-          "devDone": 0,
+          "total": 19,
+          "open": 17,
+          "devDone": 2,
           "qaRegression": 0,
           "backlogTransfer": 0,
           "done": 0,
-          "scopeTotal": 18,
-          "doneRate": 0.0,
-          "latestSnapshot": "2026-12-14",
+          "scopeTotal": 19,
+          "doneRate": 10.5,
+          "latestSnapshot": "2026-12-15",
           "severityRows": [
             {
               "severity": "Critical",
-              "open": 0,
+              "open": 1,
               "devDone": 0,
               "qaRegression": 0,
               "backlogTransfer": 0,
               "done": 0,
-              "total": 0,
-              "rate": 0,
+              "total": 1,
+              "rate": 0.0,
               "previousRate": 0
             },
             {
               "severity": "Major",
-              "open": 12,
-              "devDone": 0,
+              "open": 11,
+              "devDone": 1,
               "qaRegression": 0,
               "backlogTransfer": 0,
               "done": 0,
               "total": 12,
-              "rate": 0.0,
+              "rate": 8.3,
               "previousRate": 0.0
             },
             {
               "severity": "Minor",
-              "open": 6,
-              "devDone": 0,
+              "open": 5,
+              "devDone": 1,
               "qaRegression": 0,
               "backlogTransfer": 0,
               "done": 0,
               "total": 6,
-              "rate": 0.0,
+              "rate": 16.7,
               "previousRate": 0.0
             },
             {
               "severity": "합계",
-              "open": 18,
-              "devDone": 0,
+              "open": 17,
+              "devDone": 2,
               "qaRegression": 0,
               "backlogTransfer": 0,
               "done": 0,
-              "total": 18,
-              "rate": 0.0,
+              "total": 19,
+              "rate": 10.5,
               "previousRate": 0.0
             }
           ],
           "typeRows": [
             {
               "type": "기능",
-              "total": 12,
+              "total": 13,
               "severity": [
+                {
+                  "label": "Critical",
+                  "count": 1
+                },
                 {
                   "label": "Major",
                   "count": 10
@@ -93809,100 +93847,104 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "date": "2026-12-15",
-              "registered": 18,
-              "fixed": 0
+              "registered": 19,
+              "fixed": 2
             }
           ]
         },
         {
           "version": "[Hanpass]AU-FO",
-          "total": 68,
-          "open": 20,
-          "devDone": 45,
+          "total": 83,
+          "open": 25,
+          "devDone": 55,
           "qaRegression": 0,
           "backlogTransfer": 2,
           "done": 1,
-          "scopeTotal": 68,
-          "doneRate": 70.6,
+          "scopeTotal": 83,
+          "doneRate": 69.9,
           "latestSnapshot": "2026-12-15",
           "severityRows": [
             {
               "severity": "Critical",
-              "open": 2,
+              "open": 3,
               "devDone": 0,
               "qaRegression": 0,
               "backlogTransfer": 0,
               "done": 0,
-              "total": 2,
+              "total": 3,
               "rate": 0.0,
               "previousRate": 0
             },
             {
               "severity": "Major",
-              "open": 5,
-              "devDone": 13,
+              "open": 6,
+              "devDone": 15,
               "qaRegression": 0,
               "backlogTransfer": 1,
               "done": 0,
-              "total": 19,
-              "rate": 73.7,
+              "total": 22,
+              "rate": 72.7,
               "previousRate": 57.1
             },
             {
               "severity": "Minor",
-              "open": 13,
-              "devDone": 32,
+              "open": 16,
+              "devDone": 40,
               "qaRegression": 0,
               "backlogTransfer": 1,
               "done": 1,
-              "total": 47,
-              "rate": 72.3,
+              "total": 58,
+              "rate": 72.4,
               "previousRate": 70.4
             },
             {
               "severity": "합계",
-              "open": 20,
-              "devDone": 45,
+              "open": 25,
+              "devDone": 55,
               "qaRegression": 0,
               "backlogTransfer": 2,
               "done": 1,
-              "total": 68,
-              "rate": 70.6,
+              "total": 83,
+              "rate": 69.9,
               "previousRate": 65.9
             }
           ],
           "typeRows": [
             {
               "type": "UX/UI",
-              "total": 35,
+              "total": 44,
               "severity": [
                 {
+                  "label": "Major",
+                  "count": 1
+                },
+                {
                   "label": "Minor",
-                  "count": 35
+                  "count": 43
                 }
               ]
             },
             {
               "type": "기능",
-              "total": 16,
+              "total": 20,
               "severity": [
                 {
                   "label": "Critical",
-                  "count": 2
+                  "count": 3
                 },
                 {
                   "label": "Major",
-                  "count": 13
+                  "count": 15
                 },
                 {
                   "label": "Minor",
-                  "count": 1
+                  "count": 2
                 }
               ]
             },
             {
               "type": "기획-구현 불일치",
-              "total": 9,
+              "total": 10,
               "severity": [
                 {
                   "label": "Major",
@@ -93910,7 +93952,21 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
                 },
                 {
                   "label": "Minor",
-                  "count": 5
+                  "count": 6
+                }
+              ]
+            },
+            {
+              "type": "다국어",
+              "total": 4,
+              "severity": [
+                {
+                  "label": "Major",
+                  "count": 1
+                },
+                {
+                  "label": "Minor",
+                  "count": 3
                 }
               ]
             },
@@ -93925,20 +93981,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
                 {
                   "label": "Minor",
                   "count": 3
-                }
-              ]
-            },
-            {
-              "type": "다국어",
-              "total": 3,
-              "severity": [
-                {
-                  "label": "Major",
-                  "count": 1
-                },
-                {
-                  "label": "Minor",
-                  "count": 2
                 }
               ]
             },
@@ -93981,8 +94023,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "date": "2026-12-15",
-              "registered": 68,
-              "fixed": 48
+              "registered": 83,
+              "fixed": 58
             }
           ]
         },
@@ -94433,14 +94475,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         },
         {
           "version": "[Hanpass][KB-CBT]",
-          "total": 15,
-          "open": 3,
+          "total": 16,
+          "open": 4,
           "devDone": 11,
           "qaRegression": 0,
           "backlogTransfer": 0,
           "done": 1,
-          "scopeTotal": 15,
-          "doneRate": 80.0,
+          "scopeTotal": 16,
+          "doneRate": 75.0,
           "latestSnapshot": "2026-12-15",
           "severityRows": [
             {
@@ -94456,13 +94498,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "severity": "Major",
-              "open": 2,
+              "open": 3,
               "devDone": 5,
               "qaRegression": 0,
               "backlogTransfer": 0,
               "done": 0,
-              "total": 7,
-              "rate": 71.4,
+              "total": 8,
+              "rate": 62.5,
               "previousRate": 57.1
             },
             {
@@ -94478,13 +94520,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "severity": "합계",
-              "open": 3,
+              "open": 4,
               "devDone": 11,
               "qaRegression": 0,
               "backlogTransfer": 0,
               "done": 1,
-              "total": 15,
-              "rate": 80.0,
+              "total": 16,
+              "rate": 75.0,
               "previousRate": 53.3
             }
           ],
@@ -94523,6 +94565,16 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
               "severity": [
                 {
                   "label": "Minor",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "type": "데이터 정합성",
+              "total": 1,
+              "severity": [
+                {
+                  "label": "Major",
                   "count": 1
                 }
               ]
@@ -94691,7 +94743,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "date": "2026-12-15",
-              "registered": 15,
+              "registered": 16,
               "fixed": 12
             }
           ]
@@ -109630,15 +109682,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "status": [
             {
               "label": "등록",
-              "count": 206
+              "count": 204
             },
             {
               "label": "배정",
-              "count": 5
+              "count": 11
             },
             {
               "label": "진행중",
-              "count": 27
+              "count": 28
             },
             {
               "label": "QA확인",
@@ -109646,7 +109698,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "label": "종료",
-              "count": 1397
+              "count": 1409
             }
           ],
           "severity": [
@@ -109656,15 +109708,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "label": "Critical",
-              "count": 125
+              "count": 127
             },
             {
               "label": "Major",
-              "count": 693
+              "count": 697
             },
             {
               "label": "Minor",
-              "count": 1030
+              "count": 1041
             },
             {
               "label": "미지정",
@@ -109682,7 +109734,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "label": "Medium",
-              "count": 1920
+              "count": 1937
             },
             {
               "label": "Low",
@@ -109905,10 +109957,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         },
         {
           "date": "2026-12-15",
-          "new": 27,
-          "fixed": 25,
-          "closed": 25,
-          "deltaNew": 1
+          "new": 44,
+          "fixed": 37,
+          "closed": 37,
+          "deltaNew": 18
         }
       ],
       "reportBoard": {
@@ -109938,10 +109990,186 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
       },
       "recent": [
         {
-          "id": "43773fbd-1951-81ba-835f-ceee9bbbb3cf",
-          "title": "[한패스 AU][생체 인증관리][iOS] 생체 정보 재등록 과정에서 Face ID 인식 실패로 재등록이 불가능한 현상",
+          "id": "43773fbd-1951-8131-add6-e00498b9b331",
+          "title": "[한패스 AU][즐겨찾기][iOS] 최대 등록 개수(20개) 도달 후 ‘즐겨찾기 추가’ 버튼 선택 시 등록 제한 안내 팝업이 미노출되는 현상",
           "status": "등록 (Registered)",
           "stage": "등록",
+          "severity": "Minor",
+          "defectType": "기능",
+          "priority": "Medium",
+          "assignee": "미지정",
+          "version": "[Hanpass]AU-FO",
+          "versionRaw": "[Hanpass]AU-FO",
+          "domain": "한패스",
+          "os": "미지정",
+          "createdAt": "2026-12-15T08:55:00.000Z",
+          "createdDate": "2026-12-15",
+          "fixedAt": "",
+          "fixedDate": "",
+          "closedAt": "",
+          "closedDate": "",
+          "url": "https://app.notion.com/p/AU-iOS-20-43773fbd19518131add6e00498b9b331",
+          "lastEditedAt": "2026-12-15T08:56:00.000Z"
+        },
+        {
+          "id": "43773fbd-1951-8106-846b-cc07f93375f5",
+          "title": "[한패스 AU][홈][AOS] 우르두어 설정 시 즐겨찾기 및 이벤트 영역 내 이미지와 텍스트가 중첩되어 노출되는 현상",
+          "status": "등록 (Registered)",
+          "stage": "등록",
+          "severity": "Minor",
+          "defectType": "UX/UI",
+          "priority": "Medium",
+          "assignee": "미지정",
+          "version": "[Hanpass]AU-FO",
+          "versionRaw": "[Hanpass]AU-FO",
+          "domain": "한패스",
+          "os": "미지정",
+          "createdAt": "2026-12-15T08:54:00.000Z",
+          "createdDate": "2026-12-15",
+          "fixedAt": "",
+          "fixedDate": "",
+          "closedAt": "",
+          "closedDate": "",
+          "url": "https://app.notion.com/p/AU-AOS-43773fbd19518106846bcc07f93375f5",
+          "lastEditedAt": "2026-12-15T08:54:00.000Z"
+        },
+        {
+          "id": "43773fbd-1951-812d-b3db-e7ef0eb2c0cf",
+          "title": "[한패스 AU][다국어][AOS] 우르두어 설정 시 하단 GNB 메뉴명이 말줄임표로 처리되어 전체 문구가 미노출되는 현상",
+          "status": "등록 (Registered)",
+          "stage": "등록",
+          "severity": "Minor",
+          "defectType": "UX/UI",
+          "priority": "Medium",
+          "assignee": "미지정",
+          "version": "[Hanpass]AU-FO",
+          "versionRaw": "[Hanpass]AU-FO",
+          "domain": "한패스",
+          "os": "미지정",
+          "createdAt": "2026-12-15T08:53:00.000Z",
+          "createdDate": "2026-12-15",
+          "fixedAt": "",
+          "fixedDate": "",
+          "closedAt": "",
+          "closedDate": "",
+          "url": "https://app.notion.com/p/AU-AOS-GNB-43773fbd1951812db3dbe7ef0eb2c0cf",
+          "lastEditedAt": "2026-12-15T08:53:00.000Z"
+        },
+        {
+          "id": "43773fbd-1951-8137-b941-ebe6439dcbbc",
+          "title": "[한패스 AU][다국어][iOS] 우르두어 설정 시 텍스트 우측 정렬(RTL) 미적용 현상",
+          "status": "등록 (Registered)",
+          "stage": "등록",
+          "severity": "Minor",
+          "defectType": "다국어",
+          "priority": "Medium",
+          "assignee": "미지정",
+          "version": "[Hanpass]AU-FO",
+          "versionRaw": "[Hanpass]AU-FO",
+          "domain": "한패스",
+          "os": "미지정",
+          "createdAt": "2026-12-15T08:51:00.000Z",
+          "createdDate": "2026-12-15",
+          "fixedAt": "",
+          "fixedDate": "",
+          "closedAt": "",
+          "closedDate": "",
+          "url": "https://app.notion.com/p/AU-iOS-RTL-43773fbd19518137b941ebe6439dcbbc",
+          "lastEditedAt": "2026-12-15T08:52:00.000Z"
+        },
+        {
+          "id": "43773fbd-1951-8035-a70c-db2c1416b11b",
+          "title": "[한패스 AU BO][캠페인 관리] 쿠폰발급 되지 않는 현상",
+          "status": "등록 (Registered)",
+          "stage": "등록",
+          "severity": "Critical",
+          "defectType": "기능",
+          "priority": "Medium",
+          "assignee": "미지정",
+          "version": "[Hanpass]AU-BO",
+          "versionRaw": "[Hanpass]AU-BO",
+          "domain": "한패스",
+          "os": "미지정",
+          "createdAt": "2026-12-15T08:47:00.000Z",
+          "createdDate": "2026-12-15",
+          "fixedAt": "",
+          "fixedDate": "",
+          "closedAt": "",
+          "closedDate": "",
+          "url": "https://app.notion.com/p/AU-BO-43773fbd19518035a70cdb2c1416b11b",
+          "lastEditedAt": "2026-12-15T08:54:00.000Z"
+        },
+        {
+          "id": "43773fbd-1951-8179-b4b2-ee028be3b4ae",
+          "title": "[한패스 AU][내 정보 관리][공통] 기타 정보 변경 완료 시 하단 Toast 메시지 디자인이 OS별 상이한 현상",
+          "status": "등록 (Registered)",
+          "stage": "등록",
+          "severity": "Minor",
+          "defectType": "UX/UI",
+          "priority": "Medium",
+          "assignee": "미지정",
+          "version": "[Hanpass]AU-FO",
+          "versionRaw": "[Hanpass]AU-FO",
+          "domain": "한패스",
+          "os": "미지정",
+          "createdAt": "2026-12-15T08:40:00.000Z",
+          "createdDate": "2026-12-15",
+          "fixedAt": "",
+          "fixedDate": "",
+          "closedAt": "",
+          "closedDate": "",
+          "url": "https://app.notion.com/p/AU-Toast-OS-43773fbd19518179b4b2ee028be3b4ae",
+          "lastEditedAt": "2026-12-15T08:40:00.000Z"
+        },
+        {
+          "id": "43773fbd-1951-813b-b206-faeb1ff09c6c",
+          "title": "[한패스 AU][즐겨찾기][공통] 필리핀 GCash wallet 송금대상자 등록 시 ‘수취인 필드가 유효하지 않습니다’ 팝업이 노출되며 저장이 불가능한 현상",
+          "status": "등록 (Registered)",
+          "stage": "등록",
+          "severity": "Major",
+          "defectType": "기능",
+          "priority": "Medium",
+          "assignee": "미지정",
+          "version": "[Hanpass]AU-FO",
+          "versionRaw": "[Hanpass]AU-FO",
+          "domain": "한패스",
+          "os": "미지정",
+          "createdAt": "2026-12-15T08:29:00.000Z",
+          "createdDate": "2026-12-15",
+          "fixedAt": "",
+          "fixedDate": "",
+          "closedAt": "",
+          "closedDate": "",
+          "url": "https://app.notion.com/p/AU-GCash-wallet-43773fbd1951813bb206faeb1ff09c6c",
+          "lastEditedAt": "2026-12-15T08:30:00.000Z"
+        },
+        {
+          "id": "43773fbd-1951-81d2-8474-e14684f08c7e",
+          "title": "[한패스 AU][즐겨찾기][AOS] 송금대상자 등록 시 ‘Relationship to recipient’ 및 ‘Source of income’ 항목의 입력값 Validation 미적용 현상",
+          "status": "처리중 (In Progress)",
+          "stage": "진행중",
+          "severity": "Major",
+          "defectType": "기능",
+          "priority": "Medium",
+          "assignee": "미지정",
+          "version": "[Hanpass]AU-FO",
+          "versionRaw": "[Hanpass]AU-FO",
+          "domain": "한패스",
+          "os": "미지정",
+          "createdAt": "2026-12-15T08:09:00.000Z",
+          "createdDate": "2026-12-15",
+          "fixedAt": "",
+          "fixedDate": "",
+          "closedAt": "",
+          "closedDate": "",
+          "url": "https://app.notion.com/p/AU-AOS-Relationship-to-recipient-Source-of-income-Validation-43773fbd195181d28474e14684f08c7e",
+          "lastEditedAt": "2026-12-15T08:27:00.000Z"
+        },
+        {
+          "id": "43773fbd-1951-8182-923b-e20f5e21ae38",
+          "title": "[한패스 AU][해외송금][AOS] 쿠폰 적용 시 APP Crash가 발생하여 송금 진행이 불가능한 현상",
+          "status": "처리중 (In Progress)",
+          "stage": "진행중",
           "severity": "Critical",
           "defectType": "기능",
           "priority": "Medium",
@@ -109950,219 +110178,43 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "versionRaw": "[Hanpass]AU-FO",
           "domain": "한패스",
           "os": "미지정",
-          "createdAt": "2026-12-15T05:27:00.000Z",
+          "createdAt": "2026-12-15T08:00:00.000Z",
           "createdDate": "2026-12-15",
           "fixedAt": "",
           "fixedDate": "",
           "closedAt": "",
           "closedDate": "",
-          "url": "https://app.notion.com/p/AU-iOS-Face-ID-43773fbd195181ba835fceee9bbbb3cf",
-          "lastEditedAt": "2026-12-15T05:27:00.000Z"
+          "url": "https://app.notion.com/p/AU-AOS-APP-Crash-43773fbd19518182923be20f5e21ae38",
+          "lastEditedAt": "2026-12-15T08:19:00.000Z"
         },
         {
-          "id": "43773fbd-1951-8193-8117-c26e45e9f59d",
-          "title": "[한패스 AU][생체 인증관리][iOS] 시스템 Face ID 등록 상태에서 생체 인증 설정 토글 ON 시 생체 인증 상태 확인 불가 팝업이 노출되는 현상",
-          "status": "등록 (Registered)",
-          "stage": "등록",
-          "severity": "Major",
-          "defectType": "기능",
-          "priority": "Medium",
-          "assignee": "미지정",
-          "version": "[Hanpass]AU-FO",
-          "versionRaw": "[Hanpass]AU-FO",
-          "domain": "한패스",
-          "os": "미지정",
-          "createdAt": "2026-12-15T05:26:00.000Z",
-          "createdDate": "2026-12-15",
-          "fixedAt": "",
-          "fixedDate": "",
-          "closedAt": "",
-          "closedDate": "",
-          "url": "https://app.notion.com/p/AU-iOS-Face-ID-ON-43773fbd195181938117c26e45e9f59d",
-          "lastEditedAt": "2026-12-15T05:29:00.000Z"
-        },
-        {
-          "id": "43773fbd-1951-81e6-8bcf-c94d25315f3a",
-          "title": "[한패스 AU][생체 인증관리][iOS] 생체 정보 재등록 버튼 선택 시 시스템 Face ID 설정 화면으로 이동되지 않는 현상",
-          "status": "등록 (Registered)",
-          "stage": "등록",
-          "severity": "Major",
-          "defectType": "기능",
-          "priority": "Medium",
-          "assignee": "미지정",
-          "version": "[Hanpass]AU-FO",
-          "versionRaw": "[Hanpass]AU-FO",
-          "domain": "한패스",
-          "os": "미지정",
-          "createdAt": "2026-12-15T05:17:00.000Z",
-          "createdDate": "2026-12-15",
-          "fixedAt": "",
-          "fixedDate": "",
-          "closedAt": "",
-          "closedDate": "",
-          "url": "https://app.notion.com/p/AU-iOS-Face-ID-43773fbd195181e68bcfc94d25315f3a",
-          "lastEditedAt": "2026-12-15T05:17:00.000Z"
-        },
-        {
-          "id": "43773fbd-1951-8134-b8cb-c566c5ec1255",
-          "title": "[한패스 AU][생체 인증관리][AOS] 생체 정보 재등록 시 PIN 번호 입력 후 앱 크래시 발생 현상",
-          "status": "등록 (Registered)",
-          "stage": "등록",
-          "severity": "Critical",
-          "defectType": "기능",
-          "priority": "Medium",
-          "assignee": "미지정",
-          "version": "[Hanpass]AU-FO",
-          "versionRaw": "[Hanpass]AU-FO",
-          "domain": "한패스",
-          "os": "미지정",
-          "createdAt": "2026-12-15T05:11:00.000Z",
-          "createdDate": "2026-12-15",
-          "fixedAt": "",
-          "fixedDate": "",
-          "closedAt": "",
-          "closedDate": "",
-          "url": "https://app.notion.com/p/AU-AOS-PIN-43773fbd19518134b8cbc566c5ec1255",
-          "lastEditedAt": "2026-12-15T05:12:00.000Z"
-        },
-        {
-          "id": "43773fbd-1951-8174-8b5b-caf0ad34b0bb",
-          "title": "[한패스 AU][생체 인증관리][AOS] 특정 단말에서 생체 인증 오류 팝업 내 ‘생체 정보 다시 등록’ 버튼이 잘려서 노출되는 현상",
-          "status": "처리중 (In Progress)",
-          "stage": "진행중",
+          "id": "43773fbd-1951-8132-ab19-effe7036d6e8",
+          "title": "[한패스 AU][MY][공통] 이용 국가 변경 Bottom Sheet 내 서비스 국가 목록 및 상태 표기가 기획서와 상이한 현상",
+          "status": "개발 완료 (Dev Done)",
+          "stage": "종료",
           "severity": "Minor",
-          "defectType": "UX/UI",
+          "defectType": "기획-구현 불일치",
           "priority": "Medium",
           "assignee": "미지정",
           "version": "[Hanpass]AU-FO",
           "versionRaw": "[Hanpass]AU-FO",
           "domain": "한패스",
           "os": "미지정",
-          "createdAt": "2026-12-15T05:02:00.000Z",
+          "createdAt": "2026-12-15T07:34:00.000Z",
           "createdDate": "2026-12-15",
-          "fixedAt": "",
-          "fixedDate": "",
-          "closedAt": "",
-          "closedDate": "",
-          "url": "https://app.notion.com/p/AU-AOS-43773fbd195181748b5bcaf0ad34b0bb",
-          "lastEditedAt": "2026-12-15T05:28:00.000Z"
-        },
-        {
-          "id": "43773fbd-1951-8146-b677-cc828bf13881",
-          "title": "[한패스 AU][6자리 비밀번호 변경][공통] 기존 PIN과 동일한 PIN 입력 시 인증 만료 안내 문구가 잘못 노출되는 현상",
-          "status": "처리중 (In Progress)",
-          "stage": "진행중",
-          "severity": "Minor",
-          "defectType": "UX/UI",
-          "priority": "Medium",
-          "assignee": "미지정",
-          "version": "[Hanpass]AU-FO",
-          "versionRaw": "[Hanpass]AU-FO",
-          "domain": "한패스",
-          "os": "미지정",
-          "createdAt": "2026-12-15T04:57:00.000Z",
-          "createdDate": "2026-12-15",
-          "fixedAt": "",
-          "fixedDate": "",
-          "closedAt": "",
-          "closedDate": "",
-          "url": "https://app.notion.com/p/AU-6-PIN-PIN-43773fbd19518146b677cc828bf13881",
-          "lastEditedAt": "2026-12-15T05:28:00.000Z"
-        },
-        {
-          "id": "43773fbd-1951-81f9-8b27-cf3325f49cfb",
-          "title": "[한패스 AU][즐겨찾기][공통] 송금대상자 등록 중 네트워크 단절 시 오류 팝업 안내 문구가 OS별 상이한 현상",
-          "status": "처리중 (In Progress)",
-          "stage": "진행중",
-          "severity": "Minor",
-          "defectType": "예외 케이스 미처리",
-          "priority": "Medium",
-          "assignee": "미지정",
-          "version": "[Hanpass]AU-FO",
-          "versionRaw": "[Hanpass]AU-FO",
-          "domain": "한패스",
-          "os": "미지정",
-          "createdAt": "2026-12-15T04:49:00.000Z",
-          "createdDate": "2026-12-15",
-          "fixedAt": "",
-          "fixedDate": "",
-          "closedAt": "",
-          "closedDate": "",
-          "url": "https://app.notion.com/p/AU-OS-43773fbd195181f98b27cf3325f49cfb",
-          "lastEditedAt": "2026-12-15T05:28:00.000Z"
-        },
-        {
-          "id": "43773fbd-1951-81d4-b699-c1eb53679701",
-          "title": "[한패스 AU][로그인 비밀번호 변경][iOS] 비밀번호 입력값 Validation 미적용으로 정책에 위배되는 값 입력 시에도 다음 단계 진행이 가능한 현상",
-          "status": "처리중 (In Progress)",
-          "stage": "진행중",
-          "severity": "Major",
-          "defectType": "기능",
-          "priority": "Medium",
-          "assignee": "미지정",
-          "version": "[Hanpass]AU-FO",
-          "versionRaw": "[Hanpass]AU-FO",
-          "domain": "한패스",
-          "os": "미지정",
-          "createdAt": "2026-12-15T04:46:00.000Z",
-          "createdDate": "2026-12-15",
-          "fixedAt": "",
-          "fixedDate": "",
-          "closedAt": "",
-          "closedDate": "",
-          "url": "https://app.notion.com/p/AU-iOS-Validation-43773fbd195181d4b699c1eb53679701",
-          "lastEditedAt": "2026-12-15T05:28:00.000Z"
-        },
-        {
-          "id": "43773fbd-1951-812a-bd02-fc0b0561bb78",
-          "title": "[한패스 AU][로그인 비밀번호 변경][iOS] 현재 비밀번호 오입력 시 Validation 안내 문구가 미노출되는 현상",
-          "status": "처리중 (In Progress)",
-          "stage": "진행중",
-          "severity": "Minor",
-          "defectType": "UX/UI",
-          "priority": "Medium",
-          "assignee": "미지정",
-          "version": "[Hanpass]AU-FO",
-          "versionRaw": "[Hanpass]AU-FO",
-          "domain": "한패스",
-          "os": "미지정",
-          "createdAt": "2026-12-15T04:38:00.000Z",
-          "createdDate": "2026-12-15",
-          "fixedAt": "",
-          "fixedDate": "",
-          "closedAt": "",
-          "closedDate": "",
-          "url": "https://app.notion.com/p/AU-iOS-Validation-43773fbd1951812abd02fc0b0561bb78",
-          "lastEditedAt": "2026-12-15T05:28:00.000Z"
-        },
-        {
-          "id": "43773fbd-1951-81b0-aac2-f6951665db57",
-          "title": "[한패스 AU][즐겨찾기][공통] 송금대상자 등록 화면 내 ‘Nationality’ 및 ‘전화번호’ 항목의 Placeholder 문구가 OS별 상이한 현상",
-          "status": "처리중 (In Progress)",
-          "stage": "진행중",
-          "severity": "Minor",
-          "defectType": "UX/UI",
-          "priority": "Medium",
-          "assignee": "미지정",
-          "version": "[Hanpass]AU-FO",
-          "versionRaw": "[Hanpass]AU-FO",
-          "domain": "한패스",
-          "os": "미지정",
-          "createdAt": "2026-12-15T04:34:00.000Z",
-          "createdDate": "2026-12-15",
-          "fixedAt": "",
-          "fixedDate": "",
-          "closedAt": "",
-          "closedDate": "",
-          "url": "https://app.notion.com/p/AU-Nationality-Placeholder-OS-43773fbd195181b0aac2f6951665db57",
-          "lastEditedAt": "2026-12-15T05:28:00.000Z"
+          "fixedAt": "2026-12-15T07:47:00.000Z",
+          "fixedDate": "2026-12-15",
+          "closedAt": "2026-12-15T07:47:00.000Z",
+          "closedDate": "2026-12-15",
+          "url": "https://app.notion.com/p/AU-MY-Bottom-Sheet-43773fbd19518132ab19effe7036d6e8",
+          "lastEditedAt": "2026-12-15T07:47:00.000Z"
         }
       ],
       "quality": {
-        "unresolvedCritical": 40,
-        "unresolvedMajor": 238,
-        "awaitingVerification": 87,
-        "highCount": 278,
+        "unresolvedCritical": 42,
+        "unresolvedMajor": 242,
+        "awaitingVerification": 99,
+        "highCount": 284,
         "high": [
           {
             "title": "[SDK변경][Go.Hanpass][iOS] PIN입력 화면 전환 때 상태바 제어 시 앱 크래시 현상 ",
@@ -110507,6 +110559,24 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             "ageDays": 6
           },
           {
+            "title": "[한패스 AU BO][캠페인 관리] 쿠폰발급 되지 않는 현상",
+            "url": "https://app.notion.com/p/AU-BO-43773fbd19518035a70cdb2c1416b11b",
+            "status": "등록 (Registered)",
+            "severity": "Critical",
+            "version": "[Hanpass]AU-BO",
+            "domain": "한패스",
+            "ageDays": 0
+          },
+          {
+            "title": "[한패스 AU][해외송금][AOS] 쿠폰 적용 시 APP Crash가 발생하여 송금 진행이 불가능한 현상",
+            "url": "https://app.notion.com/p/AU-AOS-APP-Crash-43773fbd19518182923be20f5e21ae38",
+            "status": "처리중 (In Progress)",
+            "severity": "Critical",
+            "version": "[Hanpass]AU-FO",
+            "domain": "한패스",
+            "ageDays": 0
+          },
+          {
             "title": "[한패스 AU][생체 인증관리][iOS] 생체 정보 재등록 과정에서 Face ID 인식 실패로 재등록이 불가능한 현상",
             "url": "https://app.notion.com/p/AU-iOS-Face-ID-43773fbd195181ba835fceee9bbbb3cf",
             "status": "등록 (Registered)",
@@ -110518,7 +110588,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           {
             "title": "[한패스 AU][생체 인증관리][AOS] 생체 정보 재등록 시 PIN 번호 입력 후 앱 크래시 발생 현상",
             "url": "https://app.notion.com/p/AU-AOS-PIN-43773fbd19518134b8cbc566c5ec1255",
-            "status": "등록 (Registered)",
+            "status": "처리중 (In Progress)",
             "severity": "Critical",
             "version": "[Hanpass]AU-FO",
             "domain": "한패스",
@@ -110591,24 +110661,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             "title": "[대출비교] 승인 완료 / 승인 거절 시 앱푸시 미발송 현상",
             "url": "https://app.notion.com/p/2fe73fbd1951804ba063f0af11a13f54",
             "status": "등록 (Registered)",
-            "severity": "Major",
-            "version": "5.18.0 (완료)",
-            "domain": "한패스",
-            "ageDays": 313
-          },
-          {
-            "title": "[대출비교]1원 인증번호 입력 시간 초과 후 계좌 재선택 화면에서 뒤로가기(\u003c) 시 만료된 1원인증 입력 화면이 재표출됨",
-            "url": "https://app.notion.com/p/1-1-2fe73fbd195180ecb348d9be4f2bb280",
-            "status": "QA 검증 -회귀 (QA Verification)",
-            "severity": "Major",
-            "version": "5.18.0 (완료)",
-            "domain": "한패스",
-            "ageDays": 313
-          },
-          {
-            "title": "[대출비교][iOS]셀피 인증 진입 시 카메라 접근 권한 미허용 상태에서도 권한 허용 팝업 미표출",
-            "url": "https://app.notion.com/p/iOS-2fe73fbd195180cdbe6ac16b3493d702",
-            "status": "QA 검증 -회귀 (QA Verification)",
             "severity": "Major",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
@@ -121532,15 +121584,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
   },
   "defectSource": {
     "status": "ok",
-    "syncedAt": "2026-12-15T14:35:28+09:00",
-    "attemptedAt": "2026-12-15T14:35:10+09:00",
+    "syncedAt": "2026-12-15T18:00:19+09:00",
+    "attemptedAt": "2026-12-15T17:59:58+09:00",
     "identity": "21473fbd1951800d8321fc2e34c2548e:21473fbd-1951-808b-ad5d-000b0217526f",
     "excludedRows": 0
   },
   "qaTasks": {
     "status": "ok",
-    "syncedAt": "2026-12-15T14:35:31+09:00",
-    "attemptedAt": "2026-12-15T14:35:30+09:00",
+    "syncedAt": "2026-12-15T18:00:22+09:00",
+    "attemptedAt": "2026-12-15T18:00:21+09:00",
     "data": {
       "rows": [
         {
@@ -122318,8 +122370,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
   },
   "qaQuality": {
     "status": "ok",
-    "syncedAt": "2026-12-15T14:35:58+09:00",
-    "attemptedAt": "2026-12-15T14:35:31+09:00",
+    "syncedAt": "2026-12-15T18:00:50+09:00",
+    "attemptedAt": "2026-12-15T18:00:22+09:00",
     "data": {
       "sourceUrl": "https://www.notion.so/1fa73fbd195180a59f39d3ae80362936",
       "documents": [
@@ -122457,36 +122509,36 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
   "sources": {
     "defects": {
       "status": "ok",
-      "syncedAt": "2026-12-15T14:35:28+09:00",
-      "attemptedAt": "2026-12-15T14:35:10+09:00",
+      "syncedAt": "2026-12-15T18:00:19+09:00",
+      "attemptedAt": "2026-12-15T17:59:58+09:00",
       "identity": "21473fbd1951800d8321fc2e34c2548e:21473fbd-1951-808b-ad5d-000b0217526f",
       "excludedRows": 0
     },
     "tasks": {
       "status": "ok",
-      "syncedAt": "2026-12-15T14:35:31+09:00",
-      "attemptedAt": "2026-12-15T14:35:30+09:00",
+      "syncedAt": "2026-12-15T18:00:22+09:00",
+      "attemptedAt": "2026-12-15T18:00:21+09:00",
       "identity": "7ab73fbd195182da9862015f449308d5",
       "excludedRows": 0
     },
     "quality": {
       "status": "ok",
-      "syncedAt": "2026-12-15T14:35:58+09:00",
-      "attemptedAt": "2026-12-15T14:35:31+09:00",
+      "syncedAt": "2026-12-15T18:00:50+09:00",
+      "attemptedAt": "2026-12-15T18:00:22+09:00",
       "identity": "1fa73fbd195180a59f39d3ae80362936",
       "excludedRows": 0
     },
     "report-한패스": {
       "status": "ok",
-      "syncedAt": "2026-12-15T14:35:29+09:00",
-      "attemptedAt": "2026-12-15T14:35:28+09:00",
+      "syncedAt": "2026-12-15T18:00:20+09:00",
+      "attemptedAt": "2026-12-15T18:00:19+09:00",
       "identity": "36073fbd19518054b59ae4de5c74baeb",
       "excludedRows": 0
     },
     "report-GoHanpass": {
       "status": "ok",
-      "syncedAt": "2026-12-15T14:35:30+09:00",
-      "attemptedAt": "2026-12-15T14:35:29+09:00",
+      "syncedAt": "2026-12-15T18:00:20+09:00",
+      "attemptedAt": "2026-12-15T18:00:20+09:00",
       "identity": "36073fbd19518003b5caebbdb84839fb",
       "excludedRows": 0
     }

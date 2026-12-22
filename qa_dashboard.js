@@ -23,6 +23,56 @@
     return '';
   };
   const labels = {defects:'결함 데이터',tasks:'QA 업무',quality:'QA 품질', 'report-한패스':'Hanpass 제보', 'report-GoHanpass':'Gohanpass 제보'};
+  const series = [['new','신규 결함','blue'], ['closed','종료 결함','green'], ['critical','신규 Critical','red']];
+  const hiddenSeries = new Set();
+  const trend = $('workTrend');
+  function renderWorkTrend() {
+    const t = currentScope().workTrend;
+    const source = DATA.sources?.defects;
+    const heading = '<h2>최근 5영업일 결함 추이</h2>';
+    if (!t?.days || !['ok','stale'].includes(source?.status)) {
+      trend.innerHTML = heading + (sourceNotice(source) || '<p class="qa-note">'+esc(t?.error || '데이터 없음')+'</p>');
+      return;
+    }
+    const days = t.days, last = days.at(-1).date;
+    const value = n => n == null ? '집계 불가' : n+'건';
+    const metrics = [['신규 결함',t.new],['종료 결함',t.closed],['미종료 결함 순증감',t.delta],
+      ['신규 Critical',t.critical],['일평균 신규 결함',t.average.toFixed(1)]];
+    const active = series.filter(([key]) => !hiddenSeries.has(key) && t[key]!=null);
+    const max = Math.ceil(Math.max(2,...days.flatMap(d=>active.map(([key])=>d[key])))/2)*2;
+    const legend = series.map(([key,label,color]) =>
+      `<button type="button" data-series="${key}" aria-pressed="${!hiddenSeries.has(key) && t[key]!=null}" ${t[key]==null?'disabled':''}>
+        <i class="dot" style="background:var(--${color})"></i>${label}${t[key]==null?' (집계 불가)':''}</button>`).join('');
+    const groups = days.map((d,i) => {
+      const weekday = '일월화수목금토'[new Date(d.date+'T00:00:00Z').getUTCDay()];
+      const details = [d.date+' ('+weekday+')', ...series.map(([k,l])=>l+' '+value(d[k]))];
+      if (d.unresolved!=null) details.push('미종료 '+value(d.unresolved));
+      const bars = active.map(([key,,color]) =>
+        `<i style="height:${d[key]/max*100}%;background:var(--${color})"><b>${d[key]}</b></i>`).join('');
+      return `<button type="button" class="wt-day" aria-label="${esc(details.join(', '))}">
+        ${bars}<span>${esc(d.date.slice(5).replace('-','/'))} (${weekday})</span>
+        <small role="tooltip">${details.map(esc).join('<br>')}</small></button>`;
+    }).join('');
+    trend.innerHTML = sourceNotice(source) + `<div class="wt-head">${heading}
+      <span class="subtle">${esc(days[0].date)} ~ ${esc(last)} · 갱신 ${esc(formatKstDateTime(t.syncedAt))}
+      ${last===today?'<b>오늘 집계 중</b>':''}</span></div>
+      <div class="wt-kpis">${metrics.map(([label,n])=>card(label, label.startsWith('미종료') && n>0?'+'+n:value(n))).join('')}</div>
+      <div class="wt-head"><div class="wt-legend">${legend}</div>
+      <span class="subtle">${t.closed==null?'종료일 미제공 · ':''}${t.delta==null?'시작·종료 시점 미종료 이력 부족':''}</span></div>
+      <div class="wt-plot"><div class="wt-axis"><span>${max}건</span><span>${max/2}</span><span>0</span></div>${groups}</div>`;
+  }
+  trend.addEventListener('click', e => {
+    const key = e.target.closest('[data-series]')?.dataset.series;
+    if (key) {
+      if (hiddenSeries.has(key)) hiddenSeries.delete(key);
+      else hiddenSeries.add(key);
+      renderWorkTrend();
+      trend.querySelector('[data-series="'+key+'"]').focus({preventScroll:true});
+    } else e.target.closest('.wt-day')?.focus({preventScroll:true});
+  });
+  $('domainSwitch').addEventListener('click',renderWorkTrend);
+  renderWorkTrend();
+
   $('sourceStatus').innerHTML = Object.entries(DATA.sources || {}).filter(([,s]) => s.status !== 'ok').map(([key,s]) => `<span class="source-badge ${esc(s.status)}" title="마지막 성공: ${esc(s.syncedAt ? formatKstDateTime(s.syncedAt) : '없음')} · 최근 시도: ${esc(s.attemptedAt ? formatKstDateTime(s.attemptedAt) : '-')} ">${esc(labels[key] || key)} · ${s.status === 'ok' ? '정상' : s.status === 'stale' ? '갱신 실패 · 이전 데이터' : s.status === 'partial' ? '일부 조회 실패' : '조회 실패'}</span>`).join('');
 
   $('sourceStatus').hidden = !$('sourceStatus').childElementCount;
@@ -176,7 +226,7 @@
     const panel=container.closest('.panel');
     const after=panel ? Array.from(panel.children).filter(n=>n.compareDocumentPosition(container)&Node.DOCUMENT_POSITION_PRECEDING).reduce((sum,n)=>sum+(n===container||n.contains(container)?0:n.getBoundingClientRect().height+6),0) : 0;
     const headHeight=container.tagName==='TABLE' ? container.querySelector('thead')?.getBoundingClientRect().height||0 : container.querySelector('.qa-timeline-head, h2')?.getBoundingClientRect().height||0;
-    const available=innerHeight-container.getBoundingClientRect().top-22-after-headHeight;
+    const available=innerHeight-container.getBoundingClientRect().top-scrollY-22-after-headHeight;
     const take=Math.max(columns,Math.floor((available+gap)/(rowHeight+gap))*columns);
     const pages=Math.max(1,Math.ceil(items.length/take));
     const current=Math.min(pageState.get(key)||0,pages-1); pageState.set(key,current);
@@ -274,6 +324,11 @@
     document.querySelectorAll('.dist-list').forEach(node=>paginateItems(node,Array.from(node.querySelectorAll('.row')),'distribution-'+node.querySelector('h2')?.textContent));
     document.querySelectorAll('.project-pie-legend').forEach(node=>paginateItems(node,Array.from(node.children),'project-pie-legend'));
     document.querySelectorAll('.qa-timeline').forEach(node=>paginateItems(node,Array.from(node.querySelectorAll('.qa-timeline-row')),'timeline'));
+    const plot = trend.querySelector('.wt-plot');
+    if (plot && trend.getClientRects().length) {
+      const top = plot.getBoundingClientRect().top + scrollY;
+      plot.style.height = innerWidth < 900 ? '' : Math.max(72, innerHeight-top-47)+'px';
+    }
     observe();
   }
   const observer=new MutationObserver(scheduleFit);

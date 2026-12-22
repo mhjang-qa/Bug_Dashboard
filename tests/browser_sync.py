@@ -1,5 +1,5 @@
 """Mocked browser checks: never sends a live credential or dispatch."""
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 import json
 from pathlib import Path
 import re
@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 import generate_defect_dashboard as g
 raw=(ROOT/'defect_dashboard_embed.html').read_text();data=json.loads(re.search(r'<script id="dashboard-data" type="application/json">(.*?)</script>',raw,re.S)[1])
-html=g.build_html(data);data['generatedAt']='2026-12-08T03:30:00+00:00';data['sources']['defects']['syncedAt']=data['generatedAt'];fresh=g.build_html(data)
+html=g.build_html(data);data['generatedAt']=(datetime.fromisoformat(data['generatedAt'])+timedelta(minutes=5)).isoformat();data['sources']['defects']['syncedAt']=data['generatedAt'];fresh=g.build_html(data)
 TOKEN='browser-test-token-do-not-store';URL='https://qa-sync.test/dashboard.html'
 with sync_playwright() as p:
  b=p.chromium.launch()

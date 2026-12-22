@@ -610,6 +610,46 @@ th, td, .qa-table th, .qa-table td { min-width: 0 !important; padding: 8px 7px; 
 /* Collection timestamps must fit Notion/mobile embeds without widening the grid. */
 header > div { min-width: 0; }
 .stamp { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+
+/* Business-day overview */
+#workTrend { padding: 10px 14px; }
+.wt-head, .wt-legend { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; }
+.wt-head { justify-content:space-between; }
+.wt-head h2 { margin:0; }
+.wt-head b { white-space:nowrap; display:inline-block; color:var(--blue); margin-left:5px; }
+.wt-kpis { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; margin:7px 0 3px; }
+.wt-kpis .card { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; padding:7px 10px; background:var(--panel-soft); gap:4px; }
+.wt-kpis .card span { margin:0; }
+.wt-kpis .card strong { font-size:17px; letter-spacing:0; }
+#workTrend button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; padding:0; }
+.wt-legend button { display:flex; align-items:center; gap:5px; min-height:28px; font-size:12px!important; }
+.wt-legend button[aria-pressed=false]:enabled { opacity:.6; text-decoration:line-through; }
+#workTrend button:disabled { cursor:default; color:var(--muted); }
+.wt-plot { position:relative; display:flex; height:clamp(76px,calc(100dvh - 760px),240px); margin:19px 0 22px 35px;
+  border-block:1px solid var(--line); background:linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat; }
+.wt-axis { position:absolute; right:calc(100% + 6px); top:-7px; bottom:-7px; display:flex; flex-direction:column; justify-content:space-between; text-align:right; font-size:11px; color:var(--muted); white-space:nowrap; }
+.wt-day { flex:1; min-width:0; position:relative; display:flex; justify-content:center; align-items:end; gap:5%; }
+.wt-day i { position:relative; width:min(22%,34px); border-radius:4px 4px 0 0; }
+.wt-day b, .wt-day span { position:absolute; left:50%; transform:translateX(-50%); line-height:1.3; white-space:nowrap; }
+.wt-day b { bottom:calc(100% + 2px); font-style:normal; font-size:11px; }
+.wt-day span { top:calc(100% + 6px); font-size:12px; }
+.wt-day small { display:none; position:absolute; z-index:4; bottom:15%; padding:9px 12px; background:var(--text); color:var(--panel); border-radius:8px; font-size:12px; line-height:1.6; text-align:left; white-space:nowrap; pointer-events:none; }
+.wt-day:first-of-type small { left:0; }
+.wt-day:last-of-type small { right:0; }
+.wt-day:is(:hover,:focus) small { display:block; }
+.wt-plot:has(:hover) .wt-day:focus:not(:hover) small { display:none; }
+@media(max-width:899px) {
+  #workTrend { padding:10px 8px; }
+  .wt-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .wt-kpis .card:last-child { grid-column:1/-1; }
+  .wt-plot { height:clamp(110px,18dvh,190px); margin-left:27px; }
+  .wt-day span { font-size:11px; white-space:normal; width:100%; }
+  .wt-legend button { min-height:36px; }
+}
+@media(max-width:420px) {
+  .wt-plot { margin-bottom:38px; }
+  .wt-day span { max-width:40px; }
+}
 </style></head>
 <body>
   <div class="wrap">
@@ -667,6 +707,7 @@ header > div { min-width: 0; }
             </div>
           </article>
         </div>
+        <article class="panel" id="workTrend"></article>
       </section>
       <section class="view" id="trend">
         <article class="panel"><div class="panel-head"><h2>일별 결함 변동 추이</h2><div class="range-controls"><button class="range-btn" data-days="7">7일</button><button class="range-btn" data-days="14">14일</button><button class="range-btn active" data-days="30">30일</button></div></div><div class="chart" id="dailyChart"></div><div class="legend"><span><i class="dot" style="background:var(--blue)"></i>신규</span><span><i class="dot" style="background:var(--yellow)"></i>수정완료</span><span><i class="dot" style="background:var(--green)"></i>종료</span></div><div class="meta" id="trendNote" style="margin-top:10px"></div></article>
@@ -818,7 +859,7 @@ function createWorkflowDispatcher({workflowUrl, fetcher = globalThis.fetch,
 }
 if (typeof module !== 'undefined' && module.exports) module.exports = {createWorkflowDispatcher};
 </script><script id="dashboard-data" type="application/json">{
-  "generatedAt": "2026-12-22T04:40:38+00:00",
+  "generatedAt": "2026-12-22T07:29:34+00:00",
   "days": 30,
   "domainOrder": [
     "한패스",
@@ -827,22 +868,22 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
   "domains": {
     "ALL": {
       "summary": {
-        "total": 2481,
-        "new": 263,
-        "inProgress": 25,
+        "total": 2485,
+        "new": 264,
+        "inProgress": 27,
         "fixed": 0,
-        "closed": 1708,
-        "todayNew": 4,
-        "newDelta": 1,
-        "critical": 145,
-        "todayClosed": 17
+        "closed": 1693,
+        "todayNew": 8,
+        "newDelta": 5,
+        "critical": 146,
+        "todayClosed": null
       },
       "funnel": [
         {
           "stage": "등록",
-          "count": 263,
+          "count": 264,
           "rate": 10.6,
-          "width": 15
+          "width": 16
         },
         {
           "stage": "검토",
@@ -858,8 +899,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         },
         {
           "stage": "진행중",
-          "count": 25,
-          "rate": 1.0,
+          "count": 27,
+          "rate": 1.1,
           "width": 6
         },
         {
@@ -870,14 +911,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         },
         {
           "stage": "QA확인",
-          "count": 485,
-          "rate": 19.5,
-          "width": 28
+          "count": 501,
+          "rate": 20.2,
+          "width": 30
         },
         {
           "stage": "종료",
-          "count": 1708,
-          "rate": 68.8,
+          "count": 1693,
+          "rate": 68.1,
           "width": 100
         }
       ],
@@ -886,211 +927,211 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "date": "2026-11-23",
           "new": 8,
           "fixed": 14,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 8
         },
         {
           "date": "2026-11-24",
           "new": 19,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 11
         },
         {
           "date": "2026-11-25",
           "new": 16,
           "fixed": 10,
-          "closed": 0,
+          "closed": null,
           "deltaNew": -3
         },
         {
           "date": "2026-11-26",
           "new": 11,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": -5
         },
         {
           "date": "2026-11-27",
           "new": 7,
           "fixed": 4,
-          "closed": 4,
+          "closed": null,
           "deltaNew": -4
         },
         {
           "date": "2026-11-28",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": -7
         },
         {
           "date": "2026-11-29",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-11-30",
           "new": 0,
           "fixed": 3,
-          "closed": 2,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-01",
           "new": 6,
           "fixed": 20,
-          "closed": 20,
+          "closed": null,
           "deltaNew": 6
         },
         {
           "date": "2026-12-02",
           "new": 4,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": -2
         },
         {
           "date": "2026-12-03",
           "new": 6,
           "fixed": 2,
-          "closed": 1,
+          "closed": null,
           "deltaNew": 2
         },
         {
           "date": "2026-12-04",
           "new": 2,
           "fixed": 12,
-          "closed": 12,
+          "closed": null,
           "deltaNew": -4
         },
         {
           "date": "2026-12-05",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": -2
         },
         {
           "date": "2026-12-06",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-07",
           "new": 0,
           "fixed": 26,
-          "closed": 6,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-08",
           "new": 1,
           "fixed": 20,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 1
         },
         {
           "date": "2026-12-09",
           "new": 14,
           "fixed": 30,
-          "closed": 20,
+          "closed": null,
           "deltaNew": 13
         },
         {
           "date": "2026-12-10",
           "new": 28,
           "fixed": 15,
-          "closed": 12,
+          "closed": null,
           "deltaNew": 14
         },
         {
           "date": "2026-12-11",
           "new": 18,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": -10
         },
         {
           "date": "2026-12-12",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": -18
         },
         {
           "date": "2026-12-13",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-14",
           "new": 26,
           "fixed": 9,
-          "closed": 9,
+          "closed": null,
           "deltaNew": 26
         },
         {
           "date": "2026-12-15",
           "new": 47,
-          "fixed": 12,
-          "closed": 12,
+          "fixed": 10,
+          "closed": null,
           "deltaNew": 21
         },
         {
           "date": "2026-12-16",
           "new": 10,
-          "fixed": 20,
-          "closed": 19,
+          "fixed": 7,
+          "closed": null,
           "deltaNew": -37
         },
         {
           "date": "2026-12-17",
           "new": 18,
-          "fixed": 19,
-          "closed": 19,
+          "fixed": 15,
+          "closed": null,
           "deltaNew": 8
         },
         {
           "date": "2026-12-18",
           "new": 14,
           "fixed": 24,
-          "closed": 16,
+          "closed": null,
           "deltaNew": -4
         },
         {
           "date": "2026-12-19",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": -14
         },
         {
           "date": "2026-12-20",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-21",
           "new": 3,
           "fixed": 35,
-          "closed": 13,
+          "closed": null,
           "deltaNew": 3
         },
         {
           "date": "2026-12-22",
-          "new": 4,
-          "fixed": 30,
-          "closed": 17,
-          "deltaNew": 1
+          "new": 8,
+          "fixed": 50,
+          "closed": null,
+          "deltaNew": 5
         }
       ],
       "versions": [
@@ -2294,15 +2335,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "version": "[Hanpass]AU-BO",
           "total": 29,
           "criticalMajor": 19,
-          "doneRate": 75.9,
+          "doneRate": 79.3,
           "status": [
             {
               "label": "등록",
-              "count": 7
+              "count": 6
             },
             {
               "label": "종료",
-              "count": 22
+              "count": 23
             }
           ],
           "severity": [
@@ -2332,9 +2373,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         },
         {
           "version": "[Hanpass]AU-FO",
-          "total": 112,
-          "criticalMajor": 32,
-          "doneRate": 95.5,
+          "total": 113,
+          "criticalMajor": 33,
+          "doneRate": 94.7,
           "status": [
             {
               "label": "등록",
@@ -2342,15 +2383,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "label": "진행중",
-              "count": 1
+              "count": 2
             },
             {
               "label": "QA확인",
-              "count": 34
+              "count": 50
             },
             {
               "label": "종료",
-              "count": 73
+              "count": 57
             }
           ],
           "severity": [
@@ -2360,7 +2401,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "label": "Major",
-              "count": 26
+              "count": 27
             },
             {
               "label": "Minor",
@@ -2370,7 +2411,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "priority": [
             {
               "label": "Medium",
-              "count": 112
+              "count": 113
             }
           ]
         },
@@ -2416,17 +2457,17 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         },
         {
           "version": "[Hanpass][KB-CBT]",
-          "total": 28,
-          "criticalMajor": 23,
-          "doneRate": 53.6,
+          "total": 31,
+          "criticalMajor": 25,
+          "doneRate": 48.4,
           "status": [
             {
               "label": "등록",
-              "count": 2
+              "count": 4
             },
             {
               "label": "진행중",
-              "count": 11
+              "count": 12
             },
             {
               "label": "QA확인",
@@ -2444,21 +2485,21 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "label": "Critical",
-              "count": 8
+              "count": 9
             },
             {
               "label": "Major",
-              "count": 14
+              "count": 15
             },
             {
               "label": "Minor",
-              "count": 5
+              "count": 6
             }
           ],
           "priority": [
             {
               "label": "Medium",
-              "count": 28
+              "count": 31
             }
           ]
         },
@@ -44240,13 +44281,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         {
           "version": "[Hanpass]AU-BO",
           "total": 29,
-          "open": 7,
-          "devDone": 22,
+          "open": 6,
+          "devDone": 23,
           "qaRegression": 0,
           "backlogTransfer": 0,
           "done": 0,
           "scopeTotal": 29,
-          "doneRate": 75.9,
+          "doneRate": 79.3,
           "latestSnapshot": "2026-12-22",
           "severityRows": [
             {
@@ -44262,13 +44303,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "severity": "Major",
-              "open": 3,
-              "devDone": 15,
+              "open": 2,
+              "devDone": 16,
               "qaRegression": 0,
               "backlogTransfer": 0,
               "done": 0,
               "total": 18,
-              "rate": 83.3,
+              "rate": 88.9,
               "previousRate": 38.9
             },
             {
@@ -44284,13 +44325,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "severity": "합계",
-              "open": 7,
-              "devDone": 22,
+              "open": 6,
+              "devDone": 23,
               "qaRegression": 0,
               "backlogTransfer": 0,
               "done": 0,
               "total": 29,
-              "rate": 75.9,
+              "rate": 79.3,
               "previousRate": 44.8
             }
           ],
@@ -44420,20 +44461,20 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             {
               "date": "2026-12-22",
               "registered": 29,
-              "fixed": 22
+              "fixed": 23
             }
           ]
         },
         {
           "version": "[Hanpass]AU-FO",
-          "total": 112,
-          "open": 3,
-          "devDone": 58,
-          "qaRegression": 34,
+          "total": 113,
+          "open": 4,
+          "devDone": 39,
+          "qaRegression": 50,
           "backlogTransfer": 2,
-          "done": 15,
-          "scopeTotal": 112,
-          "doneRate": 97.3,
+          "done": 18,
+          "scopeTotal": 113,
+          "doneRate": 96.5,
           "latestSnapshot": "2026-12-22",
           "severityRows": [
             {
@@ -44449,42 +44490,42 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "severity": "Major",
-              "open": 0,
-              "devDone": 11,
-              "qaRegression": 12,
+              "open": 1,
+              "devDone": 6,
+              "qaRegression": 17,
               "backlogTransfer": 1,
               "done": 2,
-              "total": 26,
-              "rate": 100.0,
-              "previousRate": 84.6
+              "total": 27,
+              "rate": 96.3,
+              "previousRate": 65.4
             },
             {
               "severity": "Minor",
               "open": 2,
-              "devDone": 43,
-              "qaRegression": 21,
+              "devDone": 29,
+              "qaRegression": 32,
               "backlogTransfer": 1,
-              "done": 13,
+              "done": 16,
               "total": 80,
               "rate": 97.5,
-              "previousRate": 80.0
+              "previousRate": 62.5
             },
             {
               "severity": "합계",
-              "open": 3,
-              "devDone": 58,
-              "qaRegression": 34,
+              "open": 4,
+              "devDone": 39,
+              "qaRegression": 50,
               "backlogTransfer": 2,
-              "done": 15,
-              "total": 112,
-              "rate": 97.3,
-              "previousRate": 81.1
+              "done": 18,
+              "total": 113,
+              "rate": 96.5,
+              "previousRate": 64.0
             }
           ],
           "typeRows": [
             {
               "type": "UX/UI",
-              "total": 56,
+              "total": 55,
               "severity": [
                 {
                   "label": "Major",
@@ -44492,13 +44533,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
                 },
                 {
                   "label": "Minor",
-                  "count": 55
+                  "count": 54
                 }
               ]
             },
             {
               "type": "기능",
-              "total": 28,
+              "total": 29,
               "severity": [
                 {
                   "label": "Critical",
@@ -44506,7 +44547,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
                 },
                 {
                   "label": "Major",
-                  "count": 18
+                  "count": 19
                 },
                 {
                   "label": "Minor",
@@ -44530,7 +44571,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "type": "기획서 수정 요청",
-              "total": 8,
+              "total": 9,
               "severity": [
                 {
                   "label": "Major",
@@ -44538,7 +44579,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
                 },
                 {
                   "label": "Minor",
-                  "count": 7
+                  "count": 8
                 }
               ]
             },
@@ -44610,41 +44651,41 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             {
               "date": "2026-12-15",
               "registered": 86,
-              "fixed": 14
+              "fixed": 12
             },
             {
               "date": "2026-12-16",
               "registered": 95,
-              "fixed": 33
+              "fixed": 18
             },
             {
               "date": "2026-12-17",
               "registered": 107,
-              "fixed": 48
+              "fixed": 29
             },
             {
               "date": "2026-12-18",
               "registered": 111,
-              "fixed": 66
+              "fixed": 47
             },
             {
               "date": "2026-12-19",
               "registered": 111,
-              "fixed": 66
+              "fixed": 47
             },
             {
               "date": "2026-12-20",
               "registered": 111,
-              "fixed": 66
+              "fixed": 47
             },
             {
               "date": "2026-12-21",
               "registered": 111,
-              "fixed": 90
+              "fixed": 71
             },
             {
               "date": "2026-12-22",
-              "registered": 112,
+              "registered": 113,
               "fixed": 109
             }
           ]
@@ -45131,65 +45172,65 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         },
         {
           "version": "[Hanpass][KB-CBT]",
-          "total": 28,
-          "open": 13,
+          "total": 31,
+          "open": 16,
           "devDone": 5,
           "qaRegression": 9,
           "backlogTransfer": 0,
           "done": 1,
-          "scopeTotal": 28,
-          "doneRate": 53.6,
+          "scopeTotal": 31,
+          "doneRate": 48.4,
           "latestSnapshot": "2026-12-22",
           "severityRows": [
             {
               "severity": "Critical",
-              "open": 3,
+              "open": 4,
               "devDone": 2,
               "qaRegression": 3,
               "backlogTransfer": 0,
               "done": 0,
-              "total": 8,
-              "rate": 62.5,
+              "total": 9,
+              "rate": 55.6,
               "previousRate": 83.3
             },
             {
               "severity": "Major",
-              "open": 6,
+              "open": 7,
               "devDone": 2,
               "qaRegression": 6,
               "backlogTransfer": 0,
               "done": 0,
-              "total": 14,
-              "rate": 57.1,
+              "total": 15,
+              "rate": 53.3,
               "previousRate": 46.2
             },
             {
               "severity": "Minor",
-              "open": 4,
+              "open": 5,
               "devDone": 1,
               "qaRegression": 0,
               "backlogTransfer": 0,
               "done": 0,
-              "total": 5,
-              "rate": 20.0,
+              "total": 6,
+              "rate": 16.7,
               "previousRate": 20.0
             },
             {
               "severity": "합계",
-              "open": 13,
+              "open": 16,
               "devDone": 5,
               "qaRegression": 9,
               "backlogTransfer": 0,
               "done": 1,
-              "total": 28,
-              "rate": 53.6,
+              "total": 31,
+              "rate": 48.4,
               "previousRate": 52.0
             }
           ],
           "typeRows": [
             {
               "type": "기능",
-              "total": 15,
+              "total": 17,
               "severity": [
                 {
                   "label": "Blocker",
@@ -45197,11 +45238,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
                 },
                 {
                   "label": "Critical",
-                  "count": 8
+                  "count": 9
                 },
                 {
                   "label": "Major",
-                  "count": 6
+                  "count": 7
                 }
               ]
             },
@@ -45230,9 +45271,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
               ]
             },
             {
-              "type": "기획-구현 불일치",
-              "total": 1,
+              "type": "예외 케이스 미처리",
+              "total": 2,
               "severity": [
+                {
+                  "label": "Major",
+                  "count": 1
+                },
                 {
                   "label": "Minor",
                   "count": 1
@@ -45240,11 +45285,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
               ]
             },
             {
-              "type": "예외 케이스 미처리",
+              "type": "기획-구현 불일치",
               "total": 1,
               "severity": [
                 {
-                  "label": "Major",
+                  "label": "Minor",
                   "count": 1
                 }
               ]
@@ -45448,7 +45493,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "date": "2026-12-22",
-              "registered": 28,
+              "registered": 31,
               "fixed": 15
             }
           ]
@@ -61045,26 +61090,26 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           ]
         }
       ],
-      "defaultProjectVersion": "[Hanpass]AU-FO",
+      "defaultProjectVersion": "[Hanpass][KB-CBT]",
       "selectedVersion": "ALL",
       "distributions": {
         "ALL": {
           "status": [
             {
               "label": "등록",
-              "count": 263
+              "count": 264
             },
             {
               "label": "진행중",
-              "count": 25
+              "count": 27
             },
             {
               "label": "QA확인",
-              "count": 485
+              "count": 501
             },
             {
               "label": "종료",
-              "count": 1708
+              "count": 1693
             }
           ],
           "severity": [
@@ -61074,15 +61119,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "label": "Critical",
-              "count": 145
+              "count": 146
             },
             {
               "label": "Major",
-              "count": 966
+              "count": 968
             },
             {
               "label": "Minor",
-              "count": 1251
+              "count": 1252
             },
             {
               "label": "미지정",
@@ -61100,7 +61145,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "label": "Medium",
-              "count": 2434
+              "count": 2438
             },
             {
               "label": "Low",
@@ -61122,211 +61167,211 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "date": "2026-11-23",
           "new": 8,
           "fixed": 14,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 8
         },
         {
           "date": "2026-11-24",
           "new": 19,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 11
         },
         {
           "date": "2026-11-25",
           "new": 16,
           "fixed": 10,
-          "closed": 0,
+          "closed": null,
           "deltaNew": -3
         },
         {
           "date": "2026-11-26",
           "new": 11,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": -5
         },
         {
           "date": "2026-11-27",
           "new": 7,
           "fixed": 4,
-          "closed": 4,
+          "closed": null,
           "deltaNew": -4
         },
         {
           "date": "2026-11-28",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": -7
         },
         {
           "date": "2026-11-29",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-11-30",
           "new": 0,
           "fixed": 3,
-          "closed": 2,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-01",
           "new": 6,
           "fixed": 20,
-          "closed": 20,
+          "closed": null,
           "deltaNew": 6
         },
         {
           "date": "2026-12-02",
           "new": 4,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": -2
         },
         {
           "date": "2026-12-03",
           "new": 6,
           "fixed": 2,
-          "closed": 1,
+          "closed": null,
           "deltaNew": 2
         },
         {
           "date": "2026-12-04",
           "new": 2,
           "fixed": 12,
-          "closed": 12,
+          "closed": null,
           "deltaNew": -4
         },
         {
           "date": "2026-12-05",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": -2
         },
         {
           "date": "2026-12-06",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-07",
           "new": 0,
           "fixed": 26,
-          "closed": 6,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-08",
           "new": 1,
           "fixed": 20,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 1
         },
         {
           "date": "2026-12-09",
           "new": 14,
           "fixed": 30,
-          "closed": 20,
+          "closed": null,
           "deltaNew": 13
         },
         {
           "date": "2026-12-10",
           "new": 28,
           "fixed": 15,
-          "closed": 12,
+          "closed": null,
           "deltaNew": 14
         },
         {
           "date": "2026-12-11",
           "new": 18,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": -10
         },
         {
           "date": "2026-12-12",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": -18
         },
         {
           "date": "2026-12-13",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-14",
           "new": 26,
           "fixed": 9,
-          "closed": 9,
+          "closed": null,
           "deltaNew": 26
         },
         {
           "date": "2026-12-15",
           "new": 47,
-          "fixed": 12,
-          "closed": 12,
+          "fixed": 10,
+          "closed": null,
           "deltaNew": 21
         },
         {
           "date": "2026-12-16",
           "new": 10,
-          "fixed": 20,
-          "closed": 19,
+          "fixed": 7,
+          "closed": null,
           "deltaNew": -37
         },
         {
           "date": "2026-12-17",
           "new": 18,
-          "fixed": 19,
-          "closed": 19,
+          "fixed": 15,
+          "closed": null,
           "deltaNew": 8
         },
         {
           "date": "2026-12-18",
           "new": 14,
           "fixed": 24,
-          "closed": 16,
+          "closed": null,
           "deltaNew": -4
         },
         {
           "date": "2026-12-19",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": -14
         },
         {
           "date": "2026-12-20",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-21",
           "new": 3,
           "fixed": 35,
-          "closed": 13,
+          "closed": null,
           "deltaNew": 3
         },
         {
           "date": "2026-12-22",
-          "new": 4,
-          "fixed": 30,
-          "closed": 17,
-          "deltaNew": 1
+          "new": 8,
+          "fixed": 50,
+          "closed": null,
+          "deltaNew": 5
         }
       ],
       "reportBoard": {
@@ -61356,10 +61401,98 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
       },
       "recent": [
         {
-          "id": "43e73fbd-1951-8176-809d-da56ae1b89a6",
-          "title": "[한패스 AU][생체 인증 관리][AOS] Face ID & 지문 인증 활성화 시 FIDO 인증 Activity 반복 호출로 무한 로딩이 발생하며 기능 이용이 불가능한 현상",
+          "id": "43e73fbd-1951-81dd-83a7-e777a4d005e3",
+          "title": "[한패스 KB카드][카드 신청][공통] 월렛 잔액이 없는 상태에서 카드 발급 신청 시 잔액 부족 안내 없이 오류 팝업이 노출되는 현상",
           "status": "등록 (Registered)",
           "stage": "등록",
+          "severity": "Major",
+          "defectType": "기능",
+          "priority": "Medium",
+          "assignee": "미지정",
+          "version": "[Hanpass][KB-CBT]",
+          "versionRaw": "[Hanpass][KB-CBT]",
+          "domain": "한패스",
+          "os": "미지정",
+          "createdAt": "2026-12-22T07:18:00.000Z",
+          "createdDate": "2026-12-22",
+          "fixedAt": "",
+          "fixedDate": "",
+          "closedAt": "",
+          "closedDate": "",
+          "url": "https://app.notion.com/p/KB-43e73fbd195181dd83a7e777a4d005e3",
+          "lastEditedAt": "2026-12-22T07:19:00.000Z"
+        },
+        {
+          "id": "43e73fbd-1951-8115-ba5f-fcd3277369db",
+          "title": "[한패스 AU][쿠폰][공통] 사용완료 탭 선택 시 사용완료된 쿠폰이 미노출되는 현상",
+          "status": "등록 (Registered)",
+          "stage": "등록",
+          "severity": "Major",
+          "defectType": "기능",
+          "priority": "Medium",
+          "assignee": "미지정",
+          "version": "[Hanpass]AU-FO",
+          "versionRaw": "[Hanpass]AU-FO",
+          "domain": "한패스",
+          "os": "미지정",
+          "createdAt": "2026-12-22T07:13:00.000Z",
+          "createdDate": "2026-12-22",
+          "fixedAt": "",
+          "fixedDate": "",
+          "closedAt": "",
+          "closedDate": "",
+          "url": "https://app.notion.com/p/AU-43e73fbd19518115ba5ffcd3277369db",
+          "lastEditedAt": "2026-12-22T07:13:00.000Z"
+        },
+        {
+          "id": "43e73fbd-1951-81e2-81e2-fba7c970db56",
+          "title": "[한패스 KB카드][카드 신청][공통] 추천인 코드 입력 필드 내 최대 입력 자릿수 제한이 적용되지 않는 현상",
+          "status": "등록 (Registered)",
+          "stage": "등록",
+          "severity": "Minor",
+          "defectType": "예외 케이스 미처리",
+          "priority": "Medium",
+          "assignee": "미지정",
+          "version": "[Hanpass][KB-CBT]",
+          "versionRaw": "[Hanpass][KB-CBT]",
+          "domain": "한패스",
+          "os": "미지정",
+          "createdAt": "2026-12-22T06:36:00.000Z",
+          "createdDate": "2026-12-22",
+          "fixedAt": "",
+          "fixedDate": "",
+          "closedAt": "",
+          "closedDate": "",
+          "url": "https://app.notion.com/p/KB-43e73fbd195181e281e2fba7c970db56",
+          "lastEditedAt": "2026-12-22T06:41:00.000Z"
+        },
+        {
+          "id": "43e73fbd-1951-81ad-a8e6-f98c64b8267c",
+          "title": "[한패스 KB카드][BO] 국내 발급 접수 상세에서 발급 신청 시 오류 팝업이 노출되며 카드 발급이 불가능한 현상",
+          "status": "처리중 (In Progress)",
+          "stage": "진행중",
+          "severity": "Critical",
+          "defectType": "기능",
+          "priority": "Medium",
+          "assignee": "미지정",
+          "version": "[Hanpass][KB-CBT]",
+          "versionRaw": "[Hanpass][KB-CBT]",
+          "domain": "한패스",
+          "os": "미지정",
+          "createdAt": "2026-12-22T06:33:00.000Z",
+          "createdDate": "2026-12-22",
+          "fixedAt": "",
+          "fixedDate": "",
+          "closedAt": "",
+          "closedDate": "",
+          "url": "https://app.notion.com/p/KB-BO-43e73fbd195181ada8e6f98c64b8267c",
+          "lastEditedAt": "2026-12-22T06:49:00.000Z"
+        },
+        {
+          "id": "43e73fbd-1951-8176-809d-da56ae1b89a6",
+          "title": "[한패스 AU][생체 인증 관리][AOS] Face ID & 지문 인증 활성화 시 FIDO 인증 Activity 반복 호출로 무한 로딩이 발생하며 기능 이용이 불가능한 현상",
+          "status": "처리중 (In Progress)",
+          "stage": "진행중",
           "severity": "Critical",
           "defectType": "기능",
           "priority": "Medium",
@@ -61375,7 +61508,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "closedAt": "",
           "closedDate": "",
           "url": "https://app.notion.com/p/AU-AOS-Face-ID-FIDO-Activity-43e73fbd19518176809dda56ae1b89a6",
-          "lastEditedAt": "2026-12-22T04:27:00.000Z"
+          "lastEditedAt": "2026-12-22T05:45:00.000Z"
         },
         {
           "id": "43e73fbd-1951-8183-824f-e9cfcce755b0",
@@ -61486,101 +61619,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "closedDate": "",
           "url": "https://app.notion.com/p/iOS-Urdu-RTL-43d73fbd195181bf875eea9bea17df7a",
           "lastEditedAt": "2026-12-21T23:51:00.000Z"
-        },
-        {
-          "id": "43d73fbd-1951-8164-9fcb-df2651766e02",
-          "title": "[한패스 KB카드][BO] 비밀번호 초기화 후 임시 비밀번호로 로그인 시 비밀번호 변경 안내 팝업이 미노출되는 현상",
-          "status": "개발 완료 (Dev Done)",
-          "stage": "종료",
-          "severity": "Major",
-          "defectType": "기능",
-          "priority": "Medium",
-          "assignee": "미지정",
-          "version": "[Hanpass][KB-CBT]",
-          "versionRaw": "[Hanpass][KB-CBT]",
-          "domain": "한패스",
-          "os": "미지정",
-          "createdAt": "2026-12-21T01:48:00.000Z",
-          "createdDate": "2026-12-21",
-          "fixedAt": "2026-12-22T01:00:00.000Z",
-          "fixedDate": "2026-12-22",
-          "closedAt": "2026-12-22T01:00:00.000Z",
-          "closedDate": "2026-12-22",
-          "url": "https://app.notion.com/p/KB-BO-43d73fbd195181649fcbdf2651766e02",
-          "lastEditedAt": "2026-12-22T01:00:00.000Z"
-        },
-        {
-          "id": "43a73fbd-1951-819e-ab2a-d247766ed515",
-          "title": "[한패스 KB카드][공통] 카드 선택 Bottom Sheet 내 한패스 MAX 카드_화이트(비RF) 이미지가 미노출되는 현상",
-          "status": "처리중 (In Progress)",
-          "stage": "진행중",
-          "severity": "Minor",
-          "defectType": "UX/UI",
-          "priority": "Medium",
-          "assignee": "미지정",
-          "version": "[Hanpass][KB-CBT]",
-          "versionRaw": "[Hanpass][KB-CBT]",
-          "domain": "한패스",
-          "os": "미지정",
-          "createdAt": "2026-12-18T09:05:00.000Z",
-          "createdDate": "2026-12-18",
-          "fixedAt": "",
-          "fixedDate": "",
-          "closedAt": "",
-          "closedDate": "",
-          "url": "https://app.notion.com/p/KB-Bottom-Sheet-MAX-_-RF-43a73fbd1951819eab2ad247766ed515",
-          "lastEditedAt": "2026-12-22T04:33:00.000Z"
-        },
-        {
-          "id": "43a73fbd-1951-81ab-a01f-c9f780a0a396",
-          "title": "[한패스 KB카드][공통] 카드 선택 Bottom Sheet 내 한패스Q 카드가 비정상적으로 노출되는 현상",
-          "status": "처리중 (In Progress)",
-          "stage": "진행중",
-          "severity": "Major",
-          "defectType": "데이터 정합성",
-          "priority": "Medium",
-          "assignee": "미지정",
-          "version": "[Hanpass][KB-CBT]",
-          "versionRaw": "[Hanpass][KB-CBT]",
-          "domain": "한패스",
-          "os": "미지정",
-          "createdAt": "2026-12-18T09:04:00.000Z",
-          "createdDate": "2026-12-18",
-          "fixedAt": "",
-          "fixedDate": "",
-          "closedAt": "",
-          "closedDate": "",
-          "url": "https://app.notion.com/p/KB-Bottom-Sheet-Q-43a73fbd195181aba01fc9f780a0a396",
-          "lastEditedAt": "2026-12-22T04:33:00.000Z"
-        },
-        {
-          "id": "43a73fbd-1951-8191-b748-e3fca2419d7b",
-          "title": "[한패스 KB카드][공통] 혜택 내역 화면 내 캐시백 적립 금액이 0원인 내역이 노출되는 현상",
-          "status": "등록 (Registered)",
-          "stage": "등록",
-          "severity": "Major",
-          "defectType": "예외 케이스 미처리",
-          "priority": "Medium",
-          "assignee": "미지정",
-          "version": "[Hanpass][KB-CBT]",
-          "versionRaw": "[Hanpass][KB-CBT]",
-          "domain": "한패스",
-          "os": "미지정",
-          "createdAt": "2026-12-18T08:54:00.000Z",
-          "createdDate": "2026-12-18",
-          "fixedAt": "",
-          "fixedDate": "",
-          "closedAt": "",
-          "closedDate": "",
-          "url": "https://app.notion.com/p/KB-0-43a73fbd19518191b748e3fca2419d7b",
-          "lastEditedAt": "2026-12-18T08:55:00.000Z"
         }
       ],
       "quality": {
-        "unresolvedCritical": 56,
-        "unresolvedMajor": 353,
-        "awaitingVerification": 120,
-        "highCount": 409,
+        "unresolvedCritical": 57,
+        "unresolvedMajor": 355,
+        "awaitingVerification": 102,
+        "highCount": 412,
         "high": [
           {
             "title": "[SDK변경][Go.Hanpass][iOS] PIN입력 화면 전환 때 상태바 제어 시 앱 크래시 현상 ",
@@ -62491,25 +62536,70 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "level": null,
           "reason": "릴리즈별 결함·QA 업무 연결 및 배포 예정일 근거 부족으로 등급 미산출"
         }
+      },
+      "workTrend": {
+        "days": [
+          {
+            "date": "2026-12-16",
+            "new": 10,
+            "critical": 0,
+            "closed": null,
+            "unresolved": null
+          },
+          {
+            "date": "2026-12-17",
+            "new": 18,
+            "critical": 1,
+            "closed": null,
+            "unresolved": null
+          },
+          {
+            "date": "2026-12-18",
+            "new": 14,
+            "critical": 1,
+            "closed": null,
+            "unresolved": null
+          },
+          {
+            "date": "2026-12-21",
+            "new": 3,
+            "critical": 0,
+            "closed": null,
+            "unresolved": null
+          },
+          {
+            "date": "2026-12-22",
+            "new": 8,
+            "critical": 4,
+            "closed": null,
+            "unresolved": 805
+          }
+        ],
+        "new": 53,
+        "critical": 6,
+        "closed": null,
+        "delta": null,
+        "average": 10.6,
+        "syncedAt": "2026-12-22T16:25:28+09:00"
       }
     },
     "한패스": {
       "summary": {
-        "total": 2035,
-        "new": 196,
-        "inProgress": 25,
+        "total": 2039,
+        "new": 197,
+        "inProgress": 27,
         "fixed": 0,
-        "closed": 1440,
-        "todayNew": 4,
-        "newDelta": 1,
-        "critical": 132,
-        "todayClosed": 17
+        "closed": 1425,
+        "todayNew": 8,
+        "newDelta": 5,
+        "critical": 133,
+        "todayClosed": null
       },
       "funnel": [
         {
           "stage": "등록",
-          "count": 196,
-          "rate": 9.6,
+          "count": 197,
+          "rate": 9.7,
           "width": 14
         },
         {
@@ -62526,8 +62616,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         },
         {
           "stage": "진행중",
-          "count": 25,
-          "rate": 1.2,
+          "count": 27,
+          "rate": 1.3,
           "width": 6
         },
         {
@@ -62538,14 +62628,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         },
         {
           "stage": "QA확인",
-          "count": 374,
-          "rate": 18.4,
-          "width": 26
+          "count": 390,
+          "rate": 19.1,
+          "width": 27
         },
         {
           "stage": "종료",
-          "count": 1440,
-          "rate": 70.8,
+          "count": 1425,
+          "rate": 69.9,
           "width": 100
         }
       ],
@@ -62554,211 +62644,211 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "date": "2026-11-23",
           "new": 8,
           "fixed": 14,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 8
         },
         {
           "date": "2026-11-24",
           "new": 19,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 11
         },
         {
           "date": "2026-11-25",
           "new": 16,
           "fixed": 10,
-          "closed": 0,
+          "closed": null,
           "deltaNew": -3
         },
         {
           "date": "2026-11-26",
           "new": 11,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": -5
         },
         {
           "date": "2026-11-27",
           "new": 7,
           "fixed": 4,
-          "closed": 4,
+          "closed": null,
           "deltaNew": -4
         },
         {
           "date": "2026-11-28",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": -7
         },
         {
           "date": "2026-11-29",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-11-30",
           "new": 0,
           "fixed": 3,
-          "closed": 2,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-01",
           "new": 6,
           "fixed": 20,
-          "closed": 20,
+          "closed": null,
           "deltaNew": 6
         },
         {
           "date": "2026-12-02",
           "new": 4,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": -2
         },
         {
           "date": "2026-12-03",
           "new": 6,
           "fixed": 2,
-          "closed": 1,
+          "closed": null,
           "deltaNew": 2
         },
         {
           "date": "2026-12-04",
           "new": 2,
           "fixed": 12,
-          "closed": 12,
+          "closed": null,
           "deltaNew": -4
         },
         {
           "date": "2026-12-05",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": -2
         },
         {
           "date": "2026-12-06",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-07",
           "new": 0,
           "fixed": 26,
-          "closed": 6,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-08",
           "new": 1,
           "fixed": 20,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 1
         },
         {
           "date": "2026-12-09",
           "new": 14,
           "fixed": 30,
-          "closed": 20,
+          "closed": null,
           "deltaNew": 13
         },
         {
           "date": "2026-12-10",
           "new": 28,
           "fixed": 15,
-          "closed": 12,
+          "closed": null,
           "deltaNew": 14
         },
         {
           "date": "2026-12-11",
           "new": 18,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": -10
         },
         {
           "date": "2026-12-12",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": -18
         },
         {
           "date": "2026-12-13",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-14",
           "new": 26,
           "fixed": 9,
-          "closed": 9,
+          "closed": null,
           "deltaNew": 26
         },
         {
           "date": "2026-12-15",
           "new": 47,
-          "fixed": 12,
-          "closed": 12,
+          "fixed": 10,
+          "closed": null,
           "deltaNew": 21
         },
         {
           "date": "2026-12-16",
           "new": 10,
-          "fixed": 20,
-          "closed": 19,
+          "fixed": 7,
+          "closed": null,
           "deltaNew": -37
         },
         {
           "date": "2026-12-17",
           "new": 18,
-          "fixed": 19,
-          "closed": 19,
+          "fixed": 15,
+          "closed": null,
           "deltaNew": 8
         },
         {
           "date": "2026-12-18",
           "new": 14,
           "fixed": 24,
-          "closed": 16,
+          "closed": null,
           "deltaNew": -4
         },
         {
           "date": "2026-12-19",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": -14
         },
         {
           "date": "2026-12-20",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-21",
           "new": 3,
           "fixed": 35,
-          "closed": 13,
+          "closed": null,
           "deltaNew": 3
         },
         {
           "date": "2026-12-22",
-          "new": 4,
-          "fixed": 30,
-          "closed": 17,
-          "deltaNew": 1
+          "new": 8,
+          "fixed": 50,
+          "closed": null,
+          "deltaNew": 5
         }
       ],
       "versions": [
@@ -63670,15 +63760,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "version": "[Hanpass]AU-BO",
           "total": 29,
           "criticalMajor": 19,
-          "doneRate": 75.9,
+          "doneRate": 79.3,
           "status": [
             {
               "label": "등록",
-              "count": 7
+              "count": 6
             },
             {
               "label": "종료",
-              "count": 22
+              "count": 23
             }
           ],
           "severity": [
@@ -63708,9 +63798,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         },
         {
           "version": "[Hanpass]AU-FO",
-          "total": 112,
-          "criticalMajor": 32,
-          "doneRate": 95.5,
+          "total": 113,
+          "criticalMajor": 33,
+          "doneRate": 94.7,
           "status": [
             {
               "label": "등록",
@@ -63718,15 +63808,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "label": "진행중",
-              "count": 1
+              "count": 2
             },
             {
               "label": "QA확인",
-              "count": 34
+              "count": 50
             },
             {
               "label": "종료",
-              "count": 73
+              "count": 57
             }
           ],
           "severity": [
@@ -63736,7 +63826,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "label": "Major",
-              "count": 26
+              "count": 27
             },
             {
               "label": "Minor",
@@ -63746,7 +63836,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "priority": [
             {
               "label": "Medium",
-              "count": 112
+              "count": 113
             }
           ]
         },
@@ -63792,17 +63882,17 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         },
         {
           "version": "[Hanpass][KB-CBT]",
-          "total": 28,
-          "criticalMajor": 23,
-          "doneRate": 53.6,
+          "total": 31,
+          "criticalMajor": 25,
+          "doneRate": 48.4,
           "status": [
             {
               "label": "등록",
-              "count": 2
+              "count": 4
             },
             {
               "label": "진행중",
-              "count": 11
+              "count": 12
             },
             {
               "label": "QA확인",
@@ -63820,21 +63910,21 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "label": "Critical",
-              "count": 8
+              "count": 9
             },
             {
               "label": "Major",
-              "count": 14
+              "count": 15
             },
             {
               "label": "Minor",
-              "count": 5
+              "count": 6
             }
           ],
           "priority": [
             {
               "label": "Medium",
-              "count": 28
+              "count": 31
             }
           ]
         },
@@ -96843,13 +96933,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         {
           "version": "[Hanpass]AU-BO",
           "total": 29,
-          "open": 7,
-          "devDone": 22,
+          "open": 6,
+          "devDone": 23,
           "qaRegression": 0,
           "backlogTransfer": 0,
           "done": 0,
           "scopeTotal": 29,
-          "doneRate": 75.9,
+          "doneRate": 79.3,
           "latestSnapshot": "2026-12-22",
           "severityRows": [
             {
@@ -96865,13 +96955,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "severity": "Major",
-              "open": 3,
-              "devDone": 15,
+              "open": 2,
+              "devDone": 16,
               "qaRegression": 0,
               "backlogTransfer": 0,
               "done": 0,
               "total": 18,
-              "rate": 83.3,
+              "rate": 88.9,
               "previousRate": 38.9
             },
             {
@@ -96887,13 +96977,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "severity": "합계",
-              "open": 7,
-              "devDone": 22,
+              "open": 6,
+              "devDone": 23,
               "qaRegression": 0,
               "backlogTransfer": 0,
               "done": 0,
               "total": 29,
-              "rate": 75.9,
+              "rate": 79.3,
               "previousRate": 44.8
             }
           ],
@@ -97023,20 +97113,20 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             {
               "date": "2026-12-22",
               "registered": 29,
-              "fixed": 22
+              "fixed": 23
             }
           ]
         },
         {
           "version": "[Hanpass]AU-FO",
-          "total": 112,
-          "open": 3,
-          "devDone": 58,
-          "qaRegression": 34,
+          "total": 113,
+          "open": 4,
+          "devDone": 39,
+          "qaRegression": 50,
           "backlogTransfer": 2,
-          "done": 15,
-          "scopeTotal": 112,
-          "doneRate": 97.3,
+          "done": 18,
+          "scopeTotal": 113,
+          "doneRate": 96.5,
           "latestSnapshot": "2026-12-22",
           "severityRows": [
             {
@@ -97052,42 +97142,42 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "severity": "Major",
-              "open": 0,
-              "devDone": 11,
-              "qaRegression": 12,
+              "open": 1,
+              "devDone": 6,
+              "qaRegression": 17,
               "backlogTransfer": 1,
               "done": 2,
-              "total": 26,
-              "rate": 100.0,
-              "previousRate": 84.6
+              "total": 27,
+              "rate": 96.3,
+              "previousRate": 65.4
             },
             {
               "severity": "Minor",
               "open": 2,
-              "devDone": 43,
-              "qaRegression": 21,
+              "devDone": 29,
+              "qaRegression": 32,
               "backlogTransfer": 1,
-              "done": 13,
+              "done": 16,
               "total": 80,
               "rate": 97.5,
-              "previousRate": 80.0
+              "previousRate": 62.5
             },
             {
               "severity": "합계",
-              "open": 3,
-              "devDone": 58,
-              "qaRegression": 34,
+              "open": 4,
+              "devDone": 39,
+              "qaRegression": 50,
               "backlogTransfer": 2,
-              "done": 15,
-              "total": 112,
-              "rate": 97.3,
-              "previousRate": 81.1
+              "done": 18,
+              "total": 113,
+              "rate": 96.5,
+              "previousRate": 64.0
             }
           ],
           "typeRows": [
             {
               "type": "UX/UI",
-              "total": 56,
+              "total": 55,
               "severity": [
                 {
                   "label": "Major",
@@ -97095,13 +97185,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
                 },
                 {
                   "label": "Minor",
-                  "count": 55
+                  "count": 54
                 }
               ]
             },
             {
               "type": "기능",
-              "total": 28,
+              "total": 29,
               "severity": [
                 {
                   "label": "Critical",
@@ -97109,7 +97199,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
                 },
                 {
                   "label": "Major",
-                  "count": 18
+                  "count": 19
                 },
                 {
                   "label": "Minor",
@@ -97133,7 +97223,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "type": "기획서 수정 요청",
-              "total": 8,
+              "total": 9,
               "severity": [
                 {
                   "label": "Major",
@@ -97141,7 +97231,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
                 },
                 {
                   "label": "Minor",
-                  "count": 7
+                  "count": 8
                 }
               ]
             },
@@ -97213,41 +97303,41 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             {
               "date": "2026-12-15",
               "registered": 86,
-              "fixed": 14
+              "fixed": 12
             },
             {
               "date": "2026-12-16",
               "registered": 95,
-              "fixed": 33
+              "fixed": 18
             },
             {
               "date": "2026-12-17",
               "registered": 107,
-              "fixed": 48
+              "fixed": 29
             },
             {
               "date": "2026-12-18",
               "registered": 111,
-              "fixed": 66
+              "fixed": 47
             },
             {
               "date": "2026-12-19",
               "registered": 111,
-              "fixed": 66
+              "fixed": 47
             },
             {
               "date": "2026-12-20",
               "registered": 111,
-              "fixed": 66
+              "fixed": 47
             },
             {
               "date": "2026-12-21",
               "registered": 111,
-              "fixed": 90
+              "fixed": 71
             },
             {
               "date": "2026-12-22",
-              "registered": 112,
+              "registered": 113,
               "fixed": 109
             }
           ]
@@ -97734,65 +97824,65 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         },
         {
           "version": "[Hanpass][KB-CBT]",
-          "total": 28,
-          "open": 13,
+          "total": 31,
+          "open": 16,
           "devDone": 5,
           "qaRegression": 9,
           "backlogTransfer": 0,
           "done": 1,
-          "scopeTotal": 28,
-          "doneRate": 53.6,
+          "scopeTotal": 31,
+          "doneRate": 48.4,
           "latestSnapshot": "2026-12-22",
           "severityRows": [
             {
               "severity": "Critical",
-              "open": 3,
+              "open": 4,
               "devDone": 2,
               "qaRegression": 3,
               "backlogTransfer": 0,
               "done": 0,
-              "total": 8,
-              "rate": 62.5,
+              "total": 9,
+              "rate": 55.6,
               "previousRate": 83.3
             },
             {
               "severity": "Major",
-              "open": 6,
+              "open": 7,
               "devDone": 2,
               "qaRegression": 6,
               "backlogTransfer": 0,
               "done": 0,
-              "total": 14,
-              "rate": 57.1,
+              "total": 15,
+              "rate": 53.3,
               "previousRate": 46.2
             },
             {
               "severity": "Minor",
-              "open": 4,
+              "open": 5,
               "devDone": 1,
               "qaRegression": 0,
               "backlogTransfer": 0,
               "done": 0,
-              "total": 5,
-              "rate": 20.0,
+              "total": 6,
+              "rate": 16.7,
               "previousRate": 20.0
             },
             {
               "severity": "합계",
-              "open": 13,
+              "open": 16,
               "devDone": 5,
               "qaRegression": 9,
               "backlogTransfer": 0,
               "done": 1,
-              "total": 28,
-              "rate": 53.6,
+              "total": 31,
+              "rate": 48.4,
               "previousRate": 52.0
             }
           ],
           "typeRows": [
             {
               "type": "기능",
-              "total": 15,
+              "total": 17,
               "severity": [
                 {
                   "label": "Blocker",
@@ -97800,11 +97890,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
                 },
                 {
                   "label": "Critical",
-                  "count": 8
+                  "count": 9
                 },
                 {
                   "label": "Major",
-                  "count": 6
+                  "count": 7
                 }
               ]
             },
@@ -97833,9 +97923,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
               ]
             },
             {
-              "type": "기획-구현 불일치",
-              "total": 1,
+              "type": "예외 케이스 미처리",
+              "total": 2,
               "severity": [
+                {
+                  "label": "Major",
+                  "count": 1
+                },
                 {
                   "label": "Minor",
                   "count": 1
@@ -97843,11 +97937,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
               ]
             },
             {
-              "type": "예외 케이스 미처리",
+              "type": "기획-구현 불일치",
               "total": 1,
               "severity": [
                 {
-                  "label": "Major",
+                  "label": "Minor",
                   "count": 1
                 }
               ]
@@ -98051,7 +98145,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "date": "2026-12-22",
-              "registered": 28,
+              "registered": 31,
               "fixed": 15
             }
           ]
@@ -113648,26 +113742,26 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           ]
         }
       ],
-      "defaultProjectVersion": "[Hanpass]AU-FO",
+      "defaultProjectVersion": "[Hanpass][KB-CBT]",
       "selectedVersion": "ALL",
       "distributions": {
         "ALL": {
           "status": [
             {
               "label": "등록",
-              "count": 196
+              "count": 197
             },
             {
               "label": "진행중",
-              "count": 25
+              "count": 27
             },
             {
               "label": "QA확인",
-              "count": 374
+              "count": 390
             },
             {
               "label": "종료",
-              "count": 1440
+              "count": 1425
             }
           ],
           "severity": [
@@ -113677,15 +113771,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "label": "Critical",
-              "count": 132
+              "count": 133
             },
             {
               "label": "Major",
-              "count": 713
+              "count": 715
             },
             {
               "label": "Minor",
-              "count": 1071
+              "count": 1072
             },
             {
               "label": "미지정",
@@ -113703,7 +113797,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "label": "Medium",
-              "count": 1989
+              "count": 1993
             },
             {
               "label": "Low",
@@ -113725,211 +113819,211 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "date": "2026-11-23",
           "new": 8,
           "fixed": 14,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 8
         },
         {
           "date": "2026-11-24",
           "new": 19,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 11
         },
         {
           "date": "2026-11-25",
           "new": 16,
           "fixed": 10,
-          "closed": 0,
+          "closed": null,
           "deltaNew": -3
         },
         {
           "date": "2026-11-26",
           "new": 11,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": -5
         },
         {
           "date": "2026-11-27",
           "new": 7,
           "fixed": 4,
-          "closed": 4,
+          "closed": null,
           "deltaNew": -4
         },
         {
           "date": "2026-11-28",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": -7
         },
         {
           "date": "2026-11-29",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-11-30",
           "new": 0,
           "fixed": 3,
-          "closed": 2,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-01",
           "new": 6,
           "fixed": 20,
-          "closed": 20,
+          "closed": null,
           "deltaNew": 6
         },
         {
           "date": "2026-12-02",
           "new": 4,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": -2
         },
         {
           "date": "2026-12-03",
           "new": 6,
           "fixed": 2,
-          "closed": 1,
+          "closed": null,
           "deltaNew": 2
         },
         {
           "date": "2026-12-04",
           "new": 2,
           "fixed": 12,
-          "closed": 12,
+          "closed": null,
           "deltaNew": -4
         },
         {
           "date": "2026-12-05",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": -2
         },
         {
           "date": "2026-12-06",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-07",
           "new": 0,
           "fixed": 26,
-          "closed": 6,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-08",
           "new": 1,
           "fixed": 20,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 1
         },
         {
           "date": "2026-12-09",
           "new": 14,
           "fixed": 30,
-          "closed": 20,
+          "closed": null,
           "deltaNew": 13
         },
         {
           "date": "2026-12-10",
           "new": 28,
           "fixed": 15,
-          "closed": 12,
+          "closed": null,
           "deltaNew": 14
         },
         {
           "date": "2026-12-11",
           "new": 18,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": -10
         },
         {
           "date": "2026-12-12",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": -18
         },
         {
           "date": "2026-12-13",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-14",
           "new": 26,
           "fixed": 9,
-          "closed": 9,
+          "closed": null,
           "deltaNew": 26
         },
         {
           "date": "2026-12-15",
           "new": 47,
-          "fixed": 12,
-          "closed": 12,
+          "fixed": 10,
+          "closed": null,
           "deltaNew": 21
         },
         {
           "date": "2026-12-16",
           "new": 10,
-          "fixed": 20,
-          "closed": 19,
+          "fixed": 7,
+          "closed": null,
           "deltaNew": -37
         },
         {
           "date": "2026-12-17",
           "new": 18,
-          "fixed": 19,
-          "closed": 19,
+          "fixed": 15,
+          "closed": null,
           "deltaNew": 8
         },
         {
           "date": "2026-12-18",
           "new": 14,
           "fixed": 24,
-          "closed": 16,
+          "closed": null,
           "deltaNew": -4
         },
         {
           "date": "2026-12-19",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": -14
         },
         {
           "date": "2026-12-20",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-21",
           "new": 3,
           "fixed": 35,
-          "closed": 13,
+          "closed": null,
           "deltaNew": 3
         },
         {
           "date": "2026-12-22",
-          "new": 4,
-          "fixed": 30,
-          "closed": 17,
-          "deltaNew": 1
+          "new": 8,
+          "fixed": 50,
+          "closed": null,
+          "deltaNew": 5
         }
       ],
       "reportBoard": {
@@ -113959,10 +114053,98 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
       },
       "recent": [
         {
-          "id": "43e73fbd-1951-8176-809d-da56ae1b89a6",
-          "title": "[한패스 AU][생체 인증 관리][AOS] Face ID & 지문 인증 활성화 시 FIDO 인증 Activity 반복 호출로 무한 로딩이 발생하며 기능 이용이 불가능한 현상",
+          "id": "43e73fbd-1951-81dd-83a7-e777a4d005e3",
+          "title": "[한패스 KB카드][카드 신청][공통] 월렛 잔액이 없는 상태에서 카드 발급 신청 시 잔액 부족 안내 없이 오류 팝업이 노출되는 현상",
           "status": "등록 (Registered)",
           "stage": "등록",
+          "severity": "Major",
+          "defectType": "기능",
+          "priority": "Medium",
+          "assignee": "미지정",
+          "version": "[Hanpass][KB-CBT]",
+          "versionRaw": "[Hanpass][KB-CBT]",
+          "domain": "한패스",
+          "os": "미지정",
+          "createdAt": "2026-12-22T07:18:00.000Z",
+          "createdDate": "2026-12-22",
+          "fixedAt": "",
+          "fixedDate": "",
+          "closedAt": "",
+          "closedDate": "",
+          "url": "https://app.notion.com/p/KB-43e73fbd195181dd83a7e777a4d005e3",
+          "lastEditedAt": "2026-12-22T07:19:00.000Z"
+        },
+        {
+          "id": "43e73fbd-1951-8115-ba5f-fcd3277369db",
+          "title": "[한패스 AU][쿠폰][공통] 사용완료 탭 선택 시 사용완료된 쿠폰이 미노출되는 현상",
+          "status": "등록 (Registered)",
+          "stage": "등록",
+          "severity": "Major",
+          "defectType": "기능",
+          "priority": "Medium",
+          "assignee": "미지정",
+          "version": "[Hanpass]AU-FO",
+          "versionRaw": "[Hanpass]AU-FO",
+          "domain": "한패스",
+          "os": "미지정",
+          "createdAt": "2026-12-22T07:13:00.000Z",
+          "createdDate": "2026-12-22",
+          "fixedAt": "",
+          "fixedDate": "",
+          "closedAt": "",
+          "closedDate": "",
+          "url": "https://app.notion.com/p/AU-43e73fbd19518115ba5ffcd3277369db",
+          "lastEditedAt": "2026-12-22T07:13:00.000Z"
+        },
+        {
+          "id": "43e73fbd-1951-81e2-81e2-fba7c970db56",
+          "title": "[한패스 KB카드][카드 신청][공통] 추천인 코드 입력 필드 내 최대 입력 자릿수 제한이 적용되지 않는 현상",
+          "status": "등록 (Registered)",
+          "stage": "등록",
+          "severity": "Minor",
+          "defectType": "예외 케이스 미처리",
+          "priority": "Medium",
+          "assignee": "미지정",
+          "version": "[Hanpass][KB-CBT]",
+          "versionRaw": "[Hanpass][KB-CBT]",
+          "domain": "한패스",
+          "os": "미지정",
+          "createdAt": "2026-12-22T06:36:00.000Z",
+          "createdDate": "2026-12-22",
+          "fixedAt": "",
+          "fixedDate": "",
+          "closedAt": "",
+          "closedDate": "",
+          "url": "https://app.notion.com/p/KB-43e73fbd195181e281e2fba7c970db56",
+          "lastEditedAt": "2026-12-22T06:41:00.000Z"
+        },
+        {
+          "id": "43e73fbd-1951-81ad-a8e6-f98c64b8267c",
+          "title": "[한패스 KB카드][BO] 국내 발급 접수 상세에서 발급 신청 시 오류 팝업이 노출되며 카드 발급이 불가능한 현상",
+          "status": "처리중 (In Progress)",
+          "stage": "진행중",
+          "severity": "Critical",
+          "defectType": "기능",
+          "priority": "Medium",
+          "assignee": "미지정",
+          "version": "[Hanpass][KB-CBT]",
+          "versionRaw": "[Hanpass][KB-CBT]",
+          "domain": "한패스",
+          "os": "미지정",
+          "createdAt": "2026-12-22T06:33:00.000Z",
+          "createdDate": "2026-12-22",
+          "fixedAt": "",
+          "fixedDate": "",
+          "closedAt": "",
+          "closedDate": "",
+          "url": "https://app.notion.com/p/KB-BO-43e73fbd195181ada8e6f98c64b8267c",
+          "lastEditedAt": "2026-12-22T06:49:00.000Z"
+        },
+        {
+          "id": "43e73fbd-1951-8176-809d-da56ae1b89a6",
+          "title": "[한패스 AU][생체 인증 관리][AOS] Face ID & 지문 인증 활성화 시 FIDO 인증 Activity 반복 호출로 무한 로딩이 발생하며 기능 이용이 불가능한 현상",
+          "status": "처리중 (In Progress)",
+          "stage": "진행중",
           "severity": "Critical",
           "defectType": "기능",
           "priority": "Medium",
@@ -113978,7 +114160,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "closedAt": "",
           "closedDate": "",
           "url": "https://app.notion.com/p/AU-AOS-Face-ID-FIDO-Activity-43e73fbd19518176809dda56ae1b89a6",
-          "lastEditedAt": "2026-12-22T04:27:00.000Z"
+          "lastEditedAt": "2026-12-22T05:45:00.000Z"
         },
         {
           "id": "43e73fbd-1951-8183-824f-e9cfcce755b0",
@@ -114089,101 +114271,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "closedDate": "",
           "url": "https://app.notion.com/p/iOS-Urdu-RTL-43d73fbd195181bf875eea9bea17df7a",
           "lastEditedAt": "2026-12-21T23:51:00.000Z"
-        },
-        {
-          "id": "43d73fbd-1951-8164-9fcb-df2651766e02",
-          "title": "[한패스 KB카드][BO] 비밀번호 초기화 후 임시 비밀번호로 로그인 시 비밀번호 변경 안내 팝업이 미노출되는 현상",
-          "status": "개발 완료 (Dev Done)",
-          "stage": "종료",
-          "severity": "Major",
-          "defectType": "기능",
-          "priority": "Medium",
-          "assignee": "미지정",
-          "version": "[Hanpass][KB-CBT]",
-          "versionRaw": "[Hanpass][KB-CBT]",
-          "domain": "한패스",
-          "os": "미지정",
-          "createdAt": "2026-12-21T01:48:00.000Z",
-          "createdDate": "2026-12-21",
-          "fixedAt": "2026-12-22T01:00:00.000Z",
-          "fixedDate": "2026-12-22",
-          "closedAt": "2026-12-22T01:00:00.000Z",
-          "closedDate": "2026-12-22",
-          "url": "https://app.notion.com/p/KB-BO-43d73fbd195181649fcbdf2651766e02",
-          "lastEditedAt": "2026-12-22T01:00:00.000Z"
-        },
-        {
-          "id": "43a73fbd-1951-819e-ab2a-d247766ed515",
-          "title": "[한패스 KB카드][공통] 카드 선택 Bottom Sheet 내 한패스 MAX 카드_화이트(비RF) 이미지가 미노출되는 현상",
-          "status": "처리중 (In Progress)",
-          "stage": "진행중",
-          "severity": "Minor",
-          "defectType": "UX/UI",
-          "priority": "Medium",
-          "assignee": "미지정",
-          "version": "[Hanpass][KB-CBT]",
-          "versionRaw": "[Hanpass][KB-CBT]",
-          "domain": "한패스",
-          "os": "미지정",
-          "createdAt": "2026-12-18T09:05:00.000Z",
-          "createdDate": "2026-12-18",
-          "fixedAt": "",
-          "fixedDate": "",
-          "closedAt": "",
-          "closedDate": "",
-          "url": "https://app.notion.com/p/KB-Bottom-Sheet-MAX-_-RF-43a73fbd1951819eab2ad247766ed515",
-          "lastEditedAt": "2026-12-22T04:33:00.000Z"
-        },
-        {
-          "id": "43a73fbd-1951-81ab-a01f-c9f780a0a396",
-          "title": "[한패스 KB카드][공통] 카드 선택 Bottom Sheet 내 한패스Q 카드가 비정상적으로 노출되는 현상",
-          "status": "처리중 (In Progress)",
-          "stage": "진행중",
-          "severity": "Major",
-          "defectType": "데이터 정합성",
-          "priority": "Medium",
-          "assignee": "미지정",
-          "version": "[Hanpass][KB-CBT]",
-          "versionRaw": "[Hanpass][KB-CBT]",
-          "domain": "한패스",
-          "os": "미지정",
-          "createdAt": "2026-12-18T09:04:00.000Z",
-          "createdDate": "2026-12-18",
-          "fixedAt": "",
-          "fixedDate": "",
-          "closedAt": "",
-          "closedDate": "",
-          "url": "https://app.notion.com/p/KB-Bottom-Sheet-Q-43a73fbd195181aba01fc9f780a0a396",
-          "lastEditedAt": "2026-12-22T04:33:00.000Z"
-        },
-        {
-          "id": "43a73fbd-1951-8191-b748-e3fca2419d7b",
-          "title": "[한패스 KB카드][공통] 혜택 내역 화면 내 캐시백 적립 금액이 0원인 내역이 노출되는 현상",
-          "status": "등록 (Registered)",
-          "stage": "등록",
-          "severity": "Major",
-          "defectType": "예외 케이스 미처리",
-          "priority": "Medium",
-          "assignee": "미지정",
-          "version": "[Hanpass][KB-CBT]",
-          "versionRaw": "[Hanpass][KB-CBT]",
-          "domain": "한패스",
-          "os": "미지정",
-          "createdAt": "2026-12-18T08:54:00.000Z",
-          "createdDate": "2026-12-18",
-          "fixedAt": "",
-          "fixedDate": "",
-          "closedAt": "",
-          "closedDate": "",
-          "url": "https://app.notion.com/p/KB-0-43a73fbd19518191b748e3fca2419d7b",
-          "lastEditedAt": "2026-12-18T08:55:00.000Z"
         }
       ],
       "quality": {
-        "unresolvedCritical": 47,
-        "unresolvedMajor": 256,
-        "awaitingVerification": 116,
-        "highCount": 303,
+        "unresolvedCritical": 48,
+        "unresolvedMajor": 258,
+        "awaitingVerification": 98,
+        "highCount": 306,
         "high": [
           {
             "title": "[SDK변경][Go.Hanpass][iOS] PIN입력 화면 전환 때 상태바 제어 시 앱 크래시 현상 ",
@@ -114582,9 +114676,18 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             "ageDays": 4
           },
           {
+            "title": "[한패스 KB카드][BO] 국내 발급 접수 상세에서 발급 신청 시 오류 팝업이 노출되며 카드 발급이 불가능한 현상",
+            "url": "https://app.notion.com/p/KB-BO-43e73fbd195181ada8e6f98c64b8267c",
+            "status": "처리중 (In Progress)",
+            "severity": "Critical",
+            "version": "[Hanpass][KB-CBT]",
+            "domain": "한패스",
+            "ageDays": 0
+          },
+          {
             "title": "[한패스 AU][생체 인증 관리][AOS] Face ID & 지문 인증 활성화 시 FIDO 인증 Activity 반복 호출로 무한 로딩이 발생하며 기능 이용이 불가능한 현상",
             "url": "https://app.notion.com/p/AU-AOS-Face-ID-FIDO-Activity-43e73fbd19518176809dda56ae1b89a6",
-            "status": "등록 (Registered)",
+            "status": "처리중 (In Progress)",
             "severity": "Critical",
             "version": "[Hanpass]AU-FO",
             "domain": "한패스",
@@ -114625,15 +114728,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             "version": "5.16.1 (완료)",
             "domain": "한패스",
             "ageDays": 379
-          },
-          {
-            "title": "[대출비교] 국적 선택 팝업에서 대출 가능 국가가 아닌 전세계 국가 전체 노출됨",
-            "url": "https://app.notion.com/p/2fd73fbd19518008b261f93c9a37dbfb",
-            "status": "QA 검증 -회귀 (QA Verification)",
-            "severity": "Major",
-            "version": "5.18.0 (완료)",
-            "domain": "한패스",
-            "ageDays": 321
           }
         ],
         "agingCount": 455,
@@ -115094,6 +115188,51 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "level": null,
           "reason": "릴리즈별 결함·QA 업무 연결 및 배포 예정일 근거 부족으로 등급 미산출"
         }
+      },
+      "workTrend": {
+        "days": [
+          {
+            "date": "2026-12-16",
+            "new": 10,
+            "critical": 0,
+            "closed": null,
+            "unresolved": null
+          },
+          {
+            "date": "2026-12-17",
+            "new": 18,
+            "critical": 1,
+            "closed": null,
+            "unresolved": null
+          },
+          {
+            "date": "2026-12-18",
+            "new": 14,
+            "critical": 1,
+            "closed": null,
+            "unresolved": null
+          },
+          {
+            "date": "2026-12-21",
+            "new": 3,
+            "critical": 0,
+            "closed": null,
+            "unresolved": null
+          },
+          {
+            "date": "2026-12-22",
+            "new": 8,
+            "critical": 4,
+            "closed": null,
+            "unresolved": 657
+          }
+        ],
+        "new": 53,
+        "critical": 6,
+        "closed": null,
+        "delta": null,
+        "average": 10.6,
+        "syncedAt": "2026-12-22T16:25:28+09:00"
       }
     },
     "GoHanpass": {
@@ -115106,7 +115245,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         "todayNew": 0,
         "newDelta": 0,
         "critical": 13,
-        "todayClosed": 0
+        "todayClosed": null
       },
       "funnel": [
         {
@@ -115157,210 +115296,210 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "date": "2026-11-23",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-11-24",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-11-25",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-11-26",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-11-27",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-11-28",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-11-29",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-11-30",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-01",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-02",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-03",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-04",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-05",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-06",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-07",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-08",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-09",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-10",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-11",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-12",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-13",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-14",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-15",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-16",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-17",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-18",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-19",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-20",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-21",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-22",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         }
       ],
@@ -124494,210 +124633,210 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "date": "2026-11-23",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-11-24",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-11-25",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-11-26",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-11-27",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-11-28",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-11-29",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-11-30",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-01",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-02",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-03",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-04",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-05",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-06",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-07",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-08",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-09",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-10",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-11",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-12",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-13",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-14",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-15",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-16",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-17",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-18",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-19",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-20",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-21",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         },
         {
           "date": "2026-12-22",
           "new": 0,
           "fixed": 0,
-          "closed": 0,
+          "closed": null,
           "deltaNew": 0
         }
       ],
@@ -124788,8 +124927,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "createdDate": "2026-10-13",
           "fixedAt": "2026-10-14T01:20:00.000Z",
           "fixedDate": "2026-10-14",
-          "closedAt": "2026-10-14T01:20:00.000Z",
-          "closedDate": "2026-10-14",
+          "closedAt": "",
+          "closedDate": "",
           "url": "https://app.notion.com/p/3f873fbd1951807ab500fae29c1d95d3",
           "lastEditedAt": "2026-10-14T01:20:00.000Z"
         },
@@ -124898,8 +125037,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "createdDate": "2026-10-12",
           "fixedAt": "2026-10-14T01:20:00.000Z",
           "fixedDate": "2026-10-14",
-          "closedAt": "2026-10-14T01:20:00.000Z",
-          "closedDate": "2026-10-14",
+          "closedAt": "",
+          "closedDate": "",
           "url": "https://app.notion.com/p/AOS-Validation-3f773fbd19518063a564e1e322d716d0",
           "lastEditedAt": "2026-10-14T01:20:00.000Z"
         },
@@ -124942,8 +125081,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "createdDate": "2026-10-12",
           "fixedAt": "2026-10-14T01:20:00.000Z",
           "fixedDate": "2026-10-14",
-          "closedAt": "2026-10-14T01:20:00.000Z",
-          "closedDate": "2026-10-14",
+          "closedAt": "",
+          "closedDate": "",
           "url": "https://app.notion.com/p/3f773fbd1951801b9be8f8a4b07d6976",
           "lastEditedAt": "2026-10-14T01:20:00.000Z"
         }
@@ -125863,20 +126002,64 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "level": null,
           "reason": "릴리즈별 결함·QA 업무 연결 및 배포 예정일 근거 부족으로 등급 미산출"
         }
+      },
+      "workTrend": {
+        "days": [
+          {
+            "date": "2026-12-16",
+            "new": 0,
+            "critical": 0,
+            "closed": null,
+            "unresolved": null
+          },
+          {
+            "date": "2026-12-17",
+            "new": 0,
+            "critical": 0,
+            "closed": null,
+            "unresolved": null
+          },
+          {
+            "date": "2026-12-18",
+            "new": 0,
+            "critical": 0,
+            "closed": null,
+            "unresolved": null
+          },
+          {
+            "date": "2026-12-21",
+            "new": 0,
+            "critical": 0,
+            "closed": null,
+            "unresolved": null
+          },
+          {
+            "date": "2026-12-22",
+            "new": 0,
+            "critical": 0,
+            "closed": null,
+            "unresolved": 148
+          }
+        ],
+        "new": 0,
+        "critical": 0,
+        "closed": null,
+        "delta": null,
+        "average": 0.0,
+        "syncedAt": "2026-12-22T16:25:28+09:00"
       }
     }
   },
   "defectSource": {
     "status": "ok",
-    "syncedAt": "2026-12-22T13:40:07+09:00",
-    "attemptedAt": "2026-12-22T13:39:49+09:00",
-    "identity": "21473fbd1951800d8321fc2e34c2548e:21473fbd-1951-808b-ad5d-000b0217526f",
+    "syncedAt": "2026-12-22T16:25:28+09:00",
+    "attemptedAt": "2026-12-22T16:25:06+09:00",
     "excludedRows": 0
   },
   "qaTasks": {
     "status": "ok",
-    "syncedAt": "2026-12-22T13:40:09+09:00",
-    "attemptedAt": "2026-12-22T13:40:08+09:00",
+    "syncedAt": "2026-12-22T16:25:31+09:00",
+    "attemptedAt": "2026-12-22T16:25:30+09:00",
     "data": {
       "rows": [
         {
@@ -126667,13 +126850,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         "테스트 홀딩"
       ]
     },
-    "identity": "7ab73fbd195182da9862015f449308d5",
     "excludedRows": 0
   },
   "qaQuality": {
     "status": "ok",
-    "syncedAt": "2026-12-22T13:40:38+09:00",
-    "attemptedAt": "2026-12-22T13:40:09+09:00",
+    "syncedAt": "2026-12-22T16:26:02+09:00",
+    "attemptedAt": "2026-12-22T16:25:31+09:00",
     "data": {
       "sourceUrl": "https://www.notion.so/1fa73fbd195180a59f39d3ae80362936",
       "documents": [
@@ -126805,43 +126987,37 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
       "partialFailures": 0,
       "depthLimit": 3
     },
-    "identity": "1fa73fbd195180a59f39d3ae80362936",
     "excludedRows": 0
   },
   "sources": {
     "defects": {
       "status": "ok",
-      "syncedAt": "2026-12-22T13:40:07+09:00",
-      "attemptedAt": "2026-12-22T13:39:49+09:00",
-      "identity": "21473fbd1951800d8321fc2e34c2548e:21473fbd-1951-808b-ad5d-000b0217526f",
+      "syncedAt": "2026-12-22T16:25:28+09:00",
+      "attemptedAt": "2026-12-22T16:25:06+09:00",
       "excludedRows": 0
     },
     "tasks": {
       "status": "ok",
-      "syncedAt": "2026-12-22T13:40:09+09:00",
-      "attemptedAt": "2026-12-22T13:40:08+09:00",
-      "identity": "7ab73fbd195182da9862015f449308d5",
+      "syncedAt": "2026-12-22T16:25:31+09:00",
+      "attemptedAt": "2026-12-22T16:25:30+09:00",
       "excludedRows": 0
     },
     "quality": {
       "status": "ok",
-      "syncedAt": "2026-12-22T13:40:38+09:00",
-      "attemptedAt": "2026-12-22T13:40:09+09:00",
-      "identity": "1fa73fbd195180a59f39d3ae80362936",
+      "syncedAt": "2026-12-22T16:26:02+09:00",
+      "attemptedAt": "2026-12-22T16:25:31+09:00",
       "excludedRows": 0
     },
     "report-한패스": {
       "status": "ok",
-      "syncedAt": "2026-12-22T13:40:07+09:00",
-      "attemptedAt": "2026-12-22T13:40:07+09:00",
-      "identity": "36073fbd19518054b59ae4de5c74baeb",
+      "syncedAt": "2026-12-22T16:25:29+09:00",
+      "attemptedAt": "2026-12-22T16:25:28+09:00",
       "excludedRows": 0
     },
     "report-GoHanpass": {
       "status": "ok",
-      "syncedAt": "2026-12-22T13:40:08+09:00",
-      "attemptedAt": "2026-12-22T13:40:07+09:00",
-      "identity": "36073fbd19518003b5caebbdb84839fb",
+      "syncedAt": "2026-12-22T16:25:29+09:00",
+      "attemptedAt": "2026-12-22T16:25:29+09:00",
       "excludedRows": 0
     }
   }
@@ -127100,7 +127276,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         ["종료/완료", s.closed, "종료 단계"],
         ["Critical", s.critical ?? 0, "전체 Critical 심각도"],
         ["금일 신규", s.todayNew, "오늘 등록 수"],
-        ["금일 종료", s.todayClosed ?? 0, "기존 종료일 보정 기준"],
+        ["금일 종료", s.todayClosed ?? "—", s.todayClosed == null ? "종료일 집계 불가" : "종료일 기준"],
         ["전일 대비", s.newDelta, s.newDelta > 0 ? "증가" : s.newDelta < 0 ? "감소" : "변동 없음"],
       ];
       $("summary").innerHTML = cards.map(([label, value, note]) => `
@@ -127126,18 +127302,18 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
       const rows = currentScope().daily.slice(-days);
       const max = Math.max(...rows.flatMap((d) => [d.new, d.fixed, d.closed]), 1);
       $("dailyChart").innerHTML = rows.map((d) => `
-        <div class="day" title="${d.date} 신규 ${d.new}, 수정완료 ${d.fixed}, 종료 ${d.closed}">
+        <div class="day" title="${d.date} 신규 ${d.new}, 수정완료 ${d.fixed}, 종료 ${d.closed ?? "집계 불가"}">
           <div class="bars">
             <div class="bar new" style="height:${Math.max(2, d.new / max * 100)}%"></div>
             <div class="bar fixed" style="height:${Math.max(2, d.fixed / max * 100)}%"></div>
-            <div class="bar closed" style="height:${Math.max(2, d.closed / max * 100)}%"></div>
+            <div class="bar closed" style="height:${d.closed ? Math.max(2, d.closed / max * 100) : 0}%"></div>
           </div>
           <div class="label">${d.date.slice(5)}</div>
         </div>
       `).join("");
       const last = rows[rows.length - 1] || {new:0, deltaNew:0};
       const direction = last.deltaNew > 0 ? "증가" : last.deltaNew < 0 ? "감소" : "변동 없음";
-      $("trendNote").textContent = `최근일 신규 등록 ${last.new}건, 전일 대비 ${Math.abs(last.deltaNew)}건 ${direction}`;
+      $("trendNote").textContent = `최근일 신규 등록 ${last.new}건, 전일 대비 ${Math.abs(last.deltaNew)}건 ${direction}${last.closed == null ? " · 종료일 집계 불가" : ""}`;
     }
 
     function renderHeatmap() {
@@ -127561,6 +127737,56 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
     return '';
   };
   const labels = {defects:'결함 데이터',tasks:'QA 업무',quality:'QA 품질', 'report-한패스':'Hanpass 제보', 'report-GoHanpass':'Gohanpass 제보'};
+  const series = [['new','신규 결함','blue'], ['closed','종료 결함','green'], ['critical','신규 Critical','red']];
+  const hiddenSeries = new Set();
+  const trend = $('workTrend');
+  function renderWorkTrend() {
+    const t = currentScope().workTrend;
+    const source = DATA.sources?.defects;
+    const heading = '<h2>최근 5영업일 결함 추이</h2>';
+    if (!t?.days || !['ok','stale'].includes(source?.status)) {
+      trend.innerHTML = heading + (sourceNotice(source) || '<p class="qa-note">'+esc(t?.error || '데이터 없음')+'</p>');
+      return;
+    }
+    const days = t.days, last = days.at(-1).date;
+    const value = n => n == null ? '집계 불가' : n+'건';
+    const metrics = [['신규 결함',t.new],['종료 결함',t.closed],['미종료 결함 순증감',t.delta],
+      ['신규 Critical',t.critical],['일평균 신규 결함',t.average.toFixed(1)]];
+    const active = series.filter(([key]) => !hiddenSeries.has(key) && t[key]!=null);
+    const max = Math.ceil(Math.max(2,...days.flatMap(d=>active.map(([key])=>d[key])))/2)*2;
+    const legend = series.map(([key,label,color]) =>
+      `<button type="button" data-series="${key}" aria-pressed="${!hiddenSeries.has(key) && t[key]!=null}" ${t[key]==null?'disabled':''}>
+        <i class="dot" style="background:var(--${color})"></i>${label}${t[key]==null?' (집계 불가)':''}</button>`).join('');
+    const groups = days.map((d,i) => {
+      const weekday = '일월화수목금토'[new Date(d.date+'T00:00:00Z').getUTCDay()];
+      const details = [d.date+' ('+weekday+')', ...series.map(([k,l])=>l+' '+value(d[k]))];
+      if (d.unresolved!=null) details.push('미종료 '+value(d.unresolved));
+      const bars = active.map(([key,,color]) =>
+        `<i style="height:${d[key]/max*100}%;background:var(--${color})"><b>${d[key]}</b></i>`).join('');
+      return `<button type="button" class="wt-day" aria-label="${esc(details.join(', '))}">
+        ${bars}<span>${esc(d.date.slice(5).replace('-','/'))} (${weekday})</span>
+        <small role="tooltip">${details.map(esc).join('<br>')}</small></button>`;
+    }).join('');
+    trend.innerHTML = sourceNotice(source) + `<div class="wt-head">${heading}
+      <span class="subtle">${esc(days[0].date)} ~ ${esc(last)} · 갱신 ${esc(formatKstDateTime(t.syncedAt))}
+      ${last===today?'<b>오늘 집계 중</b>':''}</span></div>
+      <div class="wt-kpis">${metrics.map(([label,n])=>card(label, label.startsWith('미종료') && n>0?'+'+n:value(n))).join('')}</div>
+      <div class="wt-head"><div class="wt-legend">${legend}</div>
+      <span class="subtle">${t.closed==null?'종료일 미제공 · ':''}${t.delta==null?'시작·종료 시점 미종료 이력 부족':''}</span></div>
+      <div class="wt-plot"><div class="wt-axis"><span>${max}건</span><span>${max/2}</span><span>0</span></div>${groups}</div>`;
+  }
+  trend.addEventListener('click', e => {
+    const key = e.target.closest('[data-series]')?.dataset.series;
+    if (key) {
+      if (hiddenSeries.has(key)) hiddenSeries.delete(key);
+      else hiddenSeries.add(key);
+      renderWorkTrend();
+      trend.querySelector('[data-series="'+key+'"]').focus({preventScroll:true});
+    } else e.target.closest('.wt-day')?.focus({preventScroll:true});
+  });
+  $('domainSwitch').addEventListener('click',renderWorkTrend);
+  renderWorkTrend();
+
   $('sourceStatus').innerHTML = Object.entries(DATA.sources || {}).filter(([,s]) => s.status !== 'ok').map(([key,s]) => `<span class="source-badge ${esc(s.status)}" title="마지막 성공: ${esc(s.syncedAt ? formatKstDateTime(s.syncedAt) : '없음')} · 최근 시도: ${esc(s.attemptedAt ? formatKstDateTime(s.attemptedAt) : '-')} ">${esc(labels[key] || key)} · ${s.status === 'ok' ? '정상' : s.status === 'stale' ? '갱신 실패 · 이전 데이터' : s.status === 'partial' ? '일부 조회 실패' : '조회 실패'}</span>`).join('');
 
   $('sourceStatus').hidden = !$('sourceStatus').childElementCount;
@@ -127714,7 +127940,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
     const panel=container.closest('.panel');
     const after=panel ? Array.from(panel.children).filter(n=>n.compareDocumentPosition(container)&Node.DOCUMENT_POSITION_PRECEDING).reduce((sum,n)=>sum+(n===container||n.contains(container)?0:n.getBoundingClientRect().height+6),0) : 0;
     const headHeight=container.tagName==='TABLE' ? container.querySelector('thead')?.getBoundingClientRect().height||0 : container.querySelector('.qa-timeline-head, h2')?.getBoundingClientRect().height||0;
-    const available=innerHeight-container.getBoundingClientRect().top-22-after-headHeight;
+    const available=innerHeight-container.getBoundingClientRect().top-scrollY-22-after-headHeight;
     const take=Math.max(columns,Math.floor((available+gap)/(rowHeight+gap))*columns);
     const pages=Math.max(1,Math.ceil(items.length/take));
     const current=Math.min(pageState.get(key)||0,pages-1); pageState.set(key,current);
@@ -127812,6 +128038,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
     document.querySelectorAll('.dist-list').forEach(node=>paginateItems(node,Array.from(node.querySelectorAll('.row')),'distribution-'+node.querySelector('h2')?.textContent));
     document.querySelectorAll('.project-pie-legend').forEach(node=>paginateItems(node,Array.from(node.children),'project-pie-legend'));
     document.querySelectorAll('.qa-timeline').forEach(node=>paginateItems(node,Array.from(node.querySelectorAll('.qa-timeline-row')),'timeline'));
+    const plot = trend.querySelector('.wt-plot');
+    if (plot && trend.getClientRects().length) {
+      const top = plot.getBoundingClientRect().top + scrollY;
+      plot.style.height = innerWidth < 900 ? '' : Math.max(72, innerHeight-top-47)+'px';
+    }
     observe();
   }
   const observer=new MutationObserver(scheduleFit);

@@ -38,7 +38,12 @@ with sync_playwright() as playwright:
                     (/auto|scroll/.test(s.overflowX) && n.scrollWidth>n.clientWidth+1);
             }).map(n => n.id || n.className)})''')
         assert actual['documentWidth'] <= actual['width'], (label, actual)
-        assert actual['documentHeight'] <= actual['height'] + 1, (label, actual)
+        if page.locator('#workTrend').is_visible() and (actual['width'] < 900 or actual['height'] < 850):
+            # Only the appended overview panel may extend below a short viewport.
+            top, bottom = page.locator('#workTrend').evaluate('(e)=>[e.getBoundingClientRect().top+scrollY,e.getBoundingClientRect().bottom+scrollY]')
+            assert top <= actual['height'] + 8 and abs(actual['documentHeight'] - max(bottom, actual['height'])) <= 2, (label,actual,top,bottom)
+        else:
+            assert actual['documentHeight'] <= actual['height'] + 1, (label, actual)
         assert not actual['scrollContainers'], (label, actual)
         checked.append(label)
 
@@ -217,7 +222,7 @@ with sync_playwright() as playwright:
     assert '이전 데이터' in page.locator('#sourceStatus').inner_text()
     assert not errors,errors
     result = {'browser': 'Chromium', 'consoleErrors': errors, 'tabSwitchRequests': switch_requests,
-              'sourceFailureIsolation': 'PASS', 'failedMetricsUseDash':'PASS', 'staleCountsPreserved':'PASS', 'syncOneTimeToken':'PASS', 'scrollFreeScreensChecked': len(checked),
+              'sourceFailureIsolation': 'PASS', 'failedMetricsUseDash':'PASS', 'staleCountsPreserved':'PASS', 'syncOneTimeToken':'PASS', 'screensChecked': len(checked),
               'paginationCompleteness': 'PASS', 'notionSizedIframe': [1390,860], 'typography': typography, 'viewports': PROFILES, 'result': 'PASS'}
     (OUT / 'browser_results.json').write_text(json.dumps(result, ensure_ascii=False, indent=2))
     print(json.dumps(result, ensure_ascii=False))

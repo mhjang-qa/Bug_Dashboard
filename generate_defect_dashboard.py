@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Any
 from types import SimpleNamespace
 
+import defect_trend
 import qa_dashboard
 import notion_api
 from zoneinfo import ZoneInfo
@@ -413,11 +414,11 @@ def normalize_page(page: dict[str, Any]) -> dict[str, Any]:
     domain = classify_domain(version_raw, title, page.get("url", ""))
     status_stage = normalize_status(status_raw)
     fixed_at = first_value(properties, "fixed_at")
-    closed_at = first_value(properties, "closed_at")
+    close_fields = [properties[k] for k in FIELD_MAP["closed_at"]
+                    if k in properties and properties[k].get("type") == "date"]
+    closed_at = plain_text(close_fields[0]) if len(close_fields) == 1 else ""
     if not fixed_at and status_stage in {"수정완료", "QA확인", "종료"}:
         fixed_at = page.get("last_edited_time", "")
-    if not closed_at and status_stage == "종료":
-        closed_at = page.get("last_edited_time", "")
 
     return {
         "id": first_value(properties, "id") or page.get("id", ""),
@@ -436,6 +437,8 @@ def normalize_page(page: dict[str, Any]) -> dict[str, Any]:
         "createdDate": date_key(created),
         "fixedAt": fixed_at,
         "fixedDate": date_key(fixed_at),
+        "hasClosureField": len(close_fields) == 1,
+        "hasMissingClosure": is_done_row({"status": status_raw}) and not date_key(closed_at),
         "closedAt": closed_at,
         "closedDate": date_key(closed_at),
         "url": page.get("url", ""),
@@ -541,7 +544,7 @@ def daily_range(days: int) -> list[date]:
 def build_daily(rows: list[dict[str, Any]], days: int) -> list[dict[str, Any]]:
     created = Counter(row["createdDate"] for row in rows if row["createdDate"])
     fixed = Counter(row["fixedDate"] for row in rows if row["fixedDate"])
-    closed = Counter(row["closedDate"] for row in rows if row["closedDate"])
+    closed = defect_trend.closure_counts(rows)
     result: list[dict[str, Any]] = []
     previous_new = 0
     for day in daily_range(days):
@@ -552,7 +555,7 @@ def build_daily(rows: list[dict[str, Any]], days: int) -> list[dict[str, Any]]:
                 "date": key,
                 "new": new_count,
                 "fixed": int(fixed[key]),
-                "closed": int(closed[key]),
+                "closed": closed[key] if closed is not None else None,
                 "deltaNew": new_count - previous_new,
             }
         )
@@ -887,7 +890,8 @@ def build_scope_payload(rows: list[dict[str, Any]], days: int, report_board: dic
         },
         "heatmap": heatmap,
         "reportBoard": report_board,
-        "recent": recent,
+        "recent": [{k: v for k, v in row.items() if k not in {"hasClosureField", "hasMissingClosure", "_changes"}}
+                   for row in recent],
     }
 
 
@@ -1372,6 +1376,7 @@ def build_legacy_html(payload: dict[str, Any]) -> str:
             </div>
           </article>
         </div>
+        <article class="panel" id="workTrend"></article>
       </section>
       <section class="view" id="trend">
         <article class="panel"><div class="panel-head"><h2>일별 결함 변동 추이</h2><div class="range-controls"><button class="range-btn" data-days="7">7일</button><button class="range-btn" data-days="14">14일</button><button class="range-btn active" data-days="30">30일</button></div></div><div class="chart" id="dailyChart"></div><div class="legend"><span><i class="dot" style="background:var(--blue)"></i>신규</span><span><i class="dot" style="background:var(--yellow)"></i>수정완료</span><span><i class="dot" style="background:var(--green)"></i>종료</span></div><div class="meta" id="trendNote" style="margin-top:10px"></div></article>
@@ -1696,7 +1701,7 @@ def build_legacy_html(payload: dict[str, Any]) -> str:
         ["종료/완료", s.closed, "종료 단계"],
         ["Critical", s.critical ?? 0, "전체 Critical 심각도"],
         ["금일 신규", s.todayNew, "오늘 등록 수"],
-        ["금일 종료", s.todayClosed ?? 0, "기존 종료일 보정 기준"],
+        ["금일 종료", s.todayClosed ?? "—", s.todayClosed == null ? "종료일 집계 불가" : "종료일 기준"],
         ["전일 대비", s.newDelta, s.newDelta > 0 ? "증가" : s.newDelta < 0 ? "감소" : "변동 없음"],
       ];
       $("summary").innerHTML = cards.map(([label, value, note]) => `
@@ -1722,18 +1727,18 @@ def build_legacy_html(payload: dict[str, Any]) -> str:
       const rows = currentScope().daily.slice(-days);
       const max = Math.max(...rows.flatMap((d) => [d.new, d.fixed, d.closed]), 1);
       $("dailyChart").innerHTML = rows.map((d) => `
-        <div class="day" title="${{d.date}} 신규 ${{d.new}}, 수정완료 ${{d.fixed}}, 종료 ${{d.closed}}">
+        <div class="day" title="${{d.date}} 신규 ${{d.new}}, 수정완료 ${{d.fixed}}, 종료 ${{d.closed ?? "집계 불가"}}">
           <div class="bars">
             <div class="bar new" style="height:${{Math.max(2, d.new / max * 100)}}%"></div>
             <div class="bar fixed" style="height:${{Math.max(2, d.fixed / max * 100)}}%"></div>
-            <div class="bar closed" style="height:${{Math.max(2, d.closed / max * 100)}}%"></div>
+            <div class="bar closed" style="height:${{d.closed ? Math.max(2, d.closed / max * 100) : 0}}%"></div>
           </div>
           <div class="label">${{d.date.slice(5)}}</div>
         </div>
       `).join("");
       const last = rows[rows.length - 1] || {{new:0, deltaNew:0}};
       const direction = last.deltaNew > 0 ? "증가" : last.deltaNew < 0 ? "감소" : "변동 없음";
-      $("trendNote").textContent = `최근일 신규 등록 ${{last.new}}건, 전일 대비 ${{Math.abs(last.deltaNew)}}건 ${{direction}}`;
+      $("trendNote").textContent = `최근일 신규 등록 ${{last.new}}건, 전일 대비 ${{Math.abs(last.deltaNew)}}건 ${{direction}}${{last.closed == null ? " · 종료일 집계 불가" : ""}}`;
     }}
 
     function renderHeatmap() {{
@@ -2138,7 +2143,15 @@ def build_legacy_html(payload: dict[str, Any]) -> str:
 
 
 def build_html(payload: dict[str, Any]) -> str:
-    return qa_dashboard.integrate_html(build_legacy_html(payload), SimpleNamespace(**globals()))
+    # Cache identities bind server-side snapshots to databases, never needed by the UI.
+    public = payload.copy()
+    for key in ("defectSource", "qaTasks", "qaQuality"):
+        if key in payload:
+            public[key] = {k: v for k, v in payload[key].items() if k != "identity"}
+    if "sources" in payload:
+        public["sources"] = {name: {k: v for k, v in source.items() if k != "identity"}
+                             for name, source in payload["sources"].items()}
+    return qa_dashboard.integrate_html(build_legacy_html(public), SimpleNamespace(**globals()))
 
 
 def run_git(args: list[str], cwd: Path, check: bool = True) -> subprocess.CompletedProcess[str]:
@@ -2247,12 +2260,19 @@ def generate() -> int:
     if not output_path.is_absolute():
         output_path = SCRIPT_DIR / output_path
 
+    path = SCRIPT_DIR / "data" / "defects.json"
+    identity = database_id() + ":" + defect_source_id()
     defect_source = qa_dashboard.sync_source(
-        SCRIPT_DIR / "data" / "defects.json",
-        lambda: normalize_rows(fetch_pages(), normalize_page),
-        identity=database_id() + ":" + defect_source_id(),
+        path, lambda: defect_trend.collect(normalize_rows(fetch_pages(), normalize_page),
+                                          path, identity, qa_dashboard.now()),
+        identity=identity,
     )
-    rows = defect_source.get("data") or []
+    rows = []
+    for raw in defect_source.get("data") or []:
+        row = {k: v for k, v in raw.items() if k != "_changes"}
+        if not row.get("hasClosureField"):
+            row.update(closedAt="", closedDate="")
+        rows.append(row)
     payload = build_payload(rows, args.days)
     payload["defectSource"] = {k: v for k, v in defect_source.items() if k != "data"}
     payload = qa_dashboard.extend_payload(payload, rows, SimpleNamespace(**globals()))

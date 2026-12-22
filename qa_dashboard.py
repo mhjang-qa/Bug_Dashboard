@@ -10,6 +10,7 @@ import os
 import time
 import os
 import tempfile
+import defect_trend
 from collections import Counter
 from datetime import datetime, date
 from pathlib import Path
@@ -266,11 +267,19 @@ def extend_payload(payload, rows, api):
     payload['sources'] = {'defects': payload.get('defectSource', {'status': 'ok', 'syncedAt': payload['generatedAt']}),
                           'tasks': {k: v for k, v in tasks.items() if k != 'data'},
                           'quality': {k: v for k, v in quality.items() if k != 'data'}}
+    source = payload["sources"]["defects"]
+    snapshots = defect_trend.verified_boundaries(cache / "verified-unresolved.json", source.get("identity"))
     for domain, scope in payload['domains'].items():
         subset = rows if domain == 'ALL' else [r for r in rows if r['domain'] == domain]
         scope['quality'] = quality_metrics(subset, api)
         scope['summary']['critical'] = sum(r['severity'] == 'Critical' for r in subset)
-        scope['summary']['todayClosed'] = sum(r['closedDate'] == datetime.now(KST).date().isoformat() for r in subset)
+        synced = source.get("syncedAt")
+        if source["status"] in ("ok", "stale") and synced:
+            day = datetime.fromisoformat(synced).astimezone(KST).date().isoformat()
+            current = sum(not api.is_done_row(r) and not api.is_backlog_transfer_row(r) for r in subset)
+            scope["workTrend"] = defect_trend.aggregate(subset, synced, {**snapshots.get(domain, {}), day: current})
+            counts = defect_trend.closure_counts(subset)
+            scope["summary"]["todayClosed"] = counts[day] if counts is not None else None
     return payload
 
 

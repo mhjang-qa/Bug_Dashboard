@@ -818,7 +818,7 @@ function createWorkflowDispatcher({workflowUrl, fetcher = globalThis.fetch,
 }
 if (typeof module !== 'undefined' && module.exports) module.exports = {createWorkflowDispatcher};
 </script><script id="dashboard-data" type="application/json">{
-  "generatedAt": "2026-12-22T04:08:46+00:00",
+  "generatedAt": "2026-12-22T04:40:38+00:00",
   "days": 30,
   "domainOrder": [
     "한패스",
@@ -827,22 +827,22 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
   "domains": {
     "ALL": {
       "summary": {
-        "total": 2480,
-        "new": 273,
-        "inProgress": 16,
+        "total": 2481,
+        "new": 263,
+        "inProgress": 25,
         "fixed": 0,
         "closed": 1708,
-        "todayNew": 3,
-        "newDelta": 0,
-        "critical": 144,
-        "todayClosed": 15
+        "todayNew": 4,
+        "newDelta": 1,
+        "critical": 145,
+        "todayClosed": 17
       },
       "funnel": [
         {
           "stage": "등록",
-          "count": 273,
-          "rate": 11.0,
-          "width": 16
+          "count": 263,
+          "rate": 10.6,
+          "width": 15
         },
         {
           "stage": "검토",
@@ -858,8 +858,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         },
         {
           "stage": "진행중",
-          "count": 16,
-          "rate": 0.6,
+          "count": 25,
+          "rate": 1.0,
           "width": 6
         },
         {
@@ -870,14 +870,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         },
         {
           "stage": "QA확인",
-          "count": 483,
+          "count": 485,
           "rate": 19.5,
           "width": 28
         },
         {
           "stage": "종료",
           "count": 1708,
-          "rate": 68.9,
+          "rate": 68.8,
           "width": 100
         }
       ],
@@ -1039,15 +1039,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         {
           "date": "2026-12-15",
           "new": 47,
-          "fixed": 13,
-          "closed": 13,
+          "fixed": 12,
+          "closed": 12,
           "deltaNew": 21
         },
         {
           "date": "2026-12-16",
           "new": 10,
-          "fixed": 21,
-          "closed": 20,
+          "fixed": 20,
+          "closed": 19,
           "deltaNew": -37
         },
         {
@@ -1087,10 +1087,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         },
         {
           "date": "2026-12-22",
-          "new": 3,
-          "fixed": 26,
-          "closed": 15,
-          "deltaNew": 0
+          "new": 4,
+          "fixed": 30,
+          "closed": 17,
+          "deltaNew": 1
         }
       ],
       "versions": [
@@ -2332,13 +2332,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         },
         {
           "version": "[Hanpass]AU-FO",
-          "total": 111,
-          "criticalMajor": 31,
-          "doneRate": 94.6,
+          "total": 112,
+          "criticalMajor": 32,
+          "doneRate": 95.5,
           "status": [
             {
               "label": "등록",
-              "count": 5
+              "count": 4
             },
             {
               "label": "진행중",
@@ -2346,7 +2346,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "label": "QA확인",
-              "count": 32
+              "count": 34
             },
             {
               "label": "종료",
@@ -2356,7 +2356,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "severity": [
             {
               "label": "Critical",
-              "count": 5
+              "count": 6
             },
             {
               "label": "Major",
@@ -2370,7 +2370,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "priority": [
             {
               "label": "Medium",
-              "count": 111
+              "count": 112
             }
           ]
         },
@@ -2422,11 +2422,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "status": [
             {
               "label": "등록",
-              "count": 11
+              "count": 2
             },
             {
               "label": "진행중",
-              "count": 2
+              "count": 11
             },
             {
               "label": "QA확인",
@@ -44426,59 +44426,59 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         },
         {
           "version": "[Hanpass]AU-FO",
-          "total": 111,
-          "open": 4,
-          "devDone": 60,
-          "qaRegression": 32,
+          "total": 112,
+          "open": 3,
+          "devDone": 58,
+          "qaRegression": 34,
           "backlogTransfer": 2,
-          "done": 13,
-          "scopeTotal": 111,
-          "doneRate": 96.4,
+          "done": 15,
+          "scopeTotal": 112,
+          "doneRate": 97.3,
           "latestSnapshot": "2026-12-22",
           "severityRows": [
             {
               "severity": "Critical",
-              "open": 0,
-              "devDone": 5,
-              "qaRegression": 0,
+              "open": 1,
+              "devDone": 4,
+              "qaRegression": 1,
               "backlogTransfer": 0,
               "done": 0,
-              "total": 5,
-              "rate": 100.0,
-              "previousRate": 100.0
+              "total": 6,
+              "rate": 83.3,
+              "previousRate": 80.0
             },
             {
               "severity": "Major",
-              "open": 1,
+              "open": 0,
               "devDone": 11,
               "qaRegression": 12,
               "backlogTransfer": 1,
-              "done": 1,
+              "done": 2,
               "total": 26,
-              "rate": 96.2,
+              "rate": 100.0,
               "previousRate": 84.6
             },
             {
               "severity": "Minor",
-              "open": 3,
-              "devDone": 44,
-              "qaRegression": 20,
+              "open": 2,
+              "devDone": 43,
+              "qaRegression": 21,
               "backlogTransfer": 1,
-              "done": 12,
+              "done": 13,
               "total": 80,
-              "rate": 96.2,
-              "previousRate": 81.2
+              "rate": 97.5,
+              "previousRate": 80.0
             },
             {
               "severity": "합계",
-              "open": 4,
-              "devDone": 60,
-              "qaRegression": 32,
+              "open": 3,
+              "devDone": 58,
+              "qaRegression": 34,
               "backlogTransfer": 2,
-              "done": 13,
-              "total": 111,
-              "rate": 96.4,
-              "previousRate": 82.9
+              "done": 15,
+              "total": 112,
+              "rate": 97.3,
+              "previousRate": 81.1
             }
           ],
           "typeRows": [
@@ -44498,11 +44498,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "type": "기능",
-              "total": 27,
+              "total": 28,
               "severity": [
                 {
                   "label": "Critical",
-                  "count": 5
+                  "count": 6
                 },
                 {
                   "label": "Major",
@@ -44610,42 +44610,42 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             {
               "date": "2026-12-15",
               "registered": 86,
-              "fixed": 15
+              "fixed": 14
             },
             {
               "date": "2026-12-16",
               "registered": 95,
-              "fixed": 35
+              "fixed": 33
             },
             {
               "date": "2026-12-17",
               "registered": 107,
-              "fixed": 50
+              "fixed": 48
             },
             {
               "date": "2026-12-18",
               "registered": 111,
-              "fixed": 68
+              "fixed": 66
             },
             {
               "date": "2026-12-19",
               "registered": 111,
-              "fixed": 68
+              "fixed": 66
             },
             {
               "date": "2026-12-20",
               "registered": 111,
-              "fixed": 68
+              "fixed": 66
             },
             {
               "date": "2026-12-21",
               "registered": 111,
-              "fixed": 92
+              "fixed": 90
             },
             {
               "date": "2026-12-22",
-              "registered": 111,
-              "fixed": 107
+              "registered": 112,
+              "fixed": 109
             }
           ]
         },
@@ -61045,22 +61045,22 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           ]
         }
       ],
-      "defaultProjectVersion": "[Hanpass][KB-CBT]",
+      "defaultProjectVersion": "[Hanpass]AU-FO",
       "selectedVersion": "ALL",
       "distributions": {
         "ALL": {
           "status": [
             {
               "label": "등록",
-              "count": 273
+              "count": 263
             },
             {
               "label": "진행중",
-              "count": 16
+              "count": 25
             },
             {
               "label": "QA확인",
-              "count": 483
+              "count": 485
             },
             {
               "label": "종료",
@@ -61074,7 +61074,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "label": "Critical",
-              "count": 144
+              "count": 145
             },
             {
               "label": "Major",
@@ -61100,7 +61100,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "label": "Medium",
-              "count": 2433
+              "count": 2434
             },
             {
               "label": "Low",
@@ -61275,15 +61275,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         {
           "date": "2026-12-15",
           "new": 47,
-          "fixed": 13,
-          "closed": 13,
+          "fixed": 12,
+          "closed": 12,
           "deltaNew": 21
         },
         {
           "date": "2026-12-16",
           "new": 10,
-          "fixed": 21,
-          "closed": 20,
+          "fixed": 20,
+          "closed": 19,
           "deltaNew": -37
         },
         {
@@ -61323,10 +61323,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         },
         {
           "date": "2026-12-22",
-          "new": 3,
-          "fixed": 26,
-          "closed": 15,
-          "deltaNew": 0
+          "new": 4,
+          "fixed": 30,
+          "closed": 17,
+          "deltaNew": 1
         }
       ],
       "reportBoard": {
@@ -61356,10 +61356,32 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
       },
       "recent": [
         {
-          "id": "43e73fbd-1951-8183-824f-e9cfcce755b0",
-          "title": "한패스 KB카드][AOS] 폴더블 단말 펼침 상태에서 Bottom Sheet별 화면 너비 및 좌우 여백이 상이하게 노출되는 현상",
+          "id": "43e73fbd-1951-8176-809d-da56ae1b89a6",
+          "title": "[한패스 AU][생체 인증 관리][AOS] Face ID & 지문 인증 활성화 시 FIDO 인증 Activity 반복 호출로 무한 로딩이 발생하며 기능 이용이 불가능한 현상",
           "status": "등록 (Registered)",
           "stage": "등록",
+          "severity": "Critical",
+          "defectType": "기능",
+          "priority": "Medium",
+          "assignee": "미지정",
+          "version": "[Hanpass]AU-FO",
+          "versionRaw": "[Hanpass]AU-FO",
+          "domain": "한패스",
+          "os": "미지정",
+          "createdAt": "2026-12-22T04:26:00.000Z",
+          "createdDate": "2026-12-22",
+          "fixedAt": "",
+          "fixedDate": "",
+          "closedAt": "",
+          "closedDate": "",
+          "url": "https://app.notion.com/p/AU-AOS-Face-ID-FIDO-Activity-43e73fbd19518176809dda56ae1b89a6",
+          "lastEditedAt": "2026-12-22T04:27:00.000Z"
+        },
+        {
+          "id": "43e73fbd-1951-8183-824f-e9cfcce755b0",
+          "title": "[한패스 KB카드][AOS] 폴더블 단말 펼침 상태에서 Bottom Sheet별 화면 너비 및 좌우 여백이 상이하게 노출되는 현상",
+          "status": "처리중 (In Progress)",
+          "stage": "진행중",
           "severity": "Major",
           "defectType": "UX/UI",
           "priority": "Medium",
@@ -61375,13 +61397,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "closedAt": "",
           "closedDate": "",
           "url": "https://app.notion.com/p/KB-AOS-Bottom-Sheet-43e73fbd19518183824fe9cfcce755b0",
-          "lastEditedAt": "2026-12-22T01:50:00.000Z"
+          "lastEditedAt": "2026-12-22T04:34:00.000Z"
         },
         {
           "id": "43e73fbd-1951-81cf-9ab3-fc09309c5b32",
           "title": "[한패스 KB카드][AOS] 폴더블 단말을 펼친 상태에서 카드 화면 진입 후 단말 접힘 시 OTT 세션 인증 오류가 발생하는 현상",
-          "status": "등록 (Registered)",
-          "stage": "등록",
+          "status": "처리중 (In Progress)",
+          "stage": "진행중",
           "severity": "Critical",
           "defectType": "기능",
           "priority": "Medium",
@@ -61397,13 +61419,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "closedAt": "",
           "closedDate": "",
           "url": "https://app.notion.com/p/KB-AOS-OTT-43e73fbd195181cf9ab3fc09309c5b32",
-          "lastEditedAt": "2026-12-22T01:26:00.000Z"
+          "lastEditedAt": "2026-12-22T04:34:00.000Z"
         },
         {
           "id": "43e73fbd-1951-8136-ba7f-caa28c84775f",
           "title": "[한패스 KB카드][AOS] 폴더블 단말에서 카드 화면 진입 후 단말 펼침 시 OTT 세션 인증 오류로 카드 서비스 이용이 불가능한 현상",
-          "status": "등록 (Registered)",
-          "stage": "등록",
+          "status": "처리중 (In Progress)",
+          "stage": "진행중",
           "severity": "Critical",
           "defectType": "기능",
           "priority": "Medium",
@@ -61419,7 +61441,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "closedAt": "",
           "closedDate": "",
           "url": "https://app.notion.com/p/KB-AOS-OTT-43e73fbd19518136ba7fcaa28c84775f",
-          "lastEditedAt": "2026-12-22T01:26:00.000Z"
+          "lastEditedAt": "2026-12-22T04:34:00.000Z"
         },
         {
           "id": "43d73fbd-1951-81f0-b3cf-de6ab5f71c28",
@@ -61490,8 +61512,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         {
           "id": "43a73fbd-1951-819e-ab2a-d247766ed515",
           "title": "[한패스 KB카드][공통] 카드 선택 Bottom Sheet 내 한패스 MAX 카드_화이트(비RF) 이미지가 미노출되는 현상",
-          "status": "등록 (Registered)",
-          "stage": "등록",
+          "status": "처리중 (In Progress)",
+          "stage": "진행중",
           "severity": "Minor",
           "defectType": "UX/UI",
           "priority": "Medium",
@@ -61507,13 +61529,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "closedAt": "",
           "closedDate": "",
           "url": "https://app.notion.com/p/KB-Bottom-Sheet-MAX-_-RF-43a73fbd1951819eab2ad247766ed515",
-          "lastEditedAt": "2026-12-18T09:05:00.000Z"
+          "lastEditedAt": "2026-12-22T04:33:00.000Z"
         },
         {
           "id": "43a73fbd-1951-81ab-a01f-c9f780a0a396",
           "title": "[한패스 KB카드][공통] 카드 선택 Bottom Sheet 내 한패스Q 카드가 비정상적으로 노출되는 현상",
-          "status": "등록 (Registered)",
-          "stage": "등록",
+          "status": "처리중 (In Progress)",
+          "stage": "진행중",
           "severity": "Major",
           "defectType": "데이터 정합성",
           "priority": "Medium",
@@ -61529,7 +61551,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "closedAt": "",
           "closedDate": "",
           "url": "https://app.notion.com/p/KB-Bottom-Sheet-Q-43a73fbd195181aba01fc9f780a0a396",
-          "lastEditedAt": "2026-12-18T09:05:00.000Z"
+          "lastEditedAt": "2026-12-22T04:33:00.000Z"
         },
         {
           "id": "43a73fbd-1951-8191-b748-e3fca2419d7b",
@@ -61552,34 +61574,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "closedDate": "",
           "url": "https://app.notion.com/p/KB-0-43a73fbd19518191b748e3fca2419d7b",
           "lastEditedAt": "2026-12-18T08:55:00.000Z"
-        },
-        {
-          "id": "43a73fbd-1951-8161-8b37-fb23a0ea7d52",
-          "title": "[한패스 KB카드][공통] 카드 상세 보기 화면 내 ‘주요 혜택’ 및 ‘안내사항’ 영역이 미노출되는 현상",
-          "status": "개발 완료 (Dev Done)",
-          "stage": "종료",
-          "severity": "Major",
-          "defectType": "기능",
-          "priority": "Medium",
-          "assignee": "미지정",
-          "version": "[Hanpass][KB-CBT]",
-          "versionRaw": "[Hanpass][KB-CBT]",
-          "domain": "한패스",
-          "os": "미지정",
-          "createdAt": "2026-12-18T08:36:00.000Z",
-          "createdDate": "2026-12-18",
-          "fixedAt": "2026-12-22T00:28:00.000Z",
-          "fixedDate": "2026-12-22",
-          "closedAt": "2026-12-22T00:28:00.000Z",
-          "closedDate": "2026-12-22",
-          "url": "https://app.notion.com/p/KB-43a73fbd195181618b37fb23a0ea7d52",
-          "lastEditedAt": "2026-12-22T00:28:00.000Z"
         }
       ],
       "quality": {
-        "unresolvedCritical": 55,
-        "unresolvedMajor": 354,
-        "awaitingVerification": 122,
+        "unresolvedCritical": 56,
+        "unresolvedMajor": 353,
+        "awaitingVerification": 120,
         "highCount": 409,
         "high": [
           {
@@ -62026,7 +62026,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           {
             "title": "[한패스 AU][생체 인증관리][iOS] 생체 정보 재등록 과정에서 Face ID 인식 실패로 재등록이 불가능한 현상",
             "url": "https://app.notion.com/p/AU-iOS-Face-ID-43773fbd195181ba835fceee9bbbb3cf",
-            "status": "개발 완료 (Dev Done)",
+            "status": "QA 검증 -회귀 (QA Verification)",
             "severity": "Critical",
             "version": "[Hanpass]AU-FO",
             "domain": "한패스",
@@ -62495,21 +62495,21 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
     },
     "한패스": {
       "summary": {
-        "total": 2034,
-        "new": 206,
-        "inProgress": 16,
+        "total": 2035,
+        "new": 196,
+        "inProgress": 25,
         "fixed": 0,
         "closed": 1440,
-        "todayNew": 3,
-        "newDelta": 0,
-        "critical": 131,
-        "todayClosed": 15
+        "todayNew": 4,
+        "newDelta": 1,
+        "critical": 132,
+        "todayClosed": 17
       },
       "funnel": [
         {
           "stage": "등록",
-          "count": 206,
-          "rate": 10.1,
+          "count": 196,
+          "rate": 9.6,
           "width": 14
         },
         {
@@ -62526,8 +62526,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         },
         {
           "stage": "진행중",
-          "count": 16,
-          "rate": 0.8,
+          "count": 25,
+          "rate": 1.2,
           "width": 6
         },
         {
@@ -62538,8 +62538,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         },
         {
           "stage": "QA확인",
-          "count": 372,
-          "rate": 18.3,
+          "count": 374,
+          "rate": 18.4,
           "width": 26
         },
         {
@@ -62707,15 +62707,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         {
           "date": "2026-12-15",
           "new": 47,
-          "fixed": 13,
-          "closed": 13,
+          "fixed": 12,
+          "closed": 12,
           "deltaNew": 21
         },
         {
           "date": "2026-12-16",
           "new": 10,
-          "fixed": 21,
-          "closed": 20,
+          "fixed": 20,
+          "closed": 19,
           "deltaNew": -37
         },
         {
@@ -62755,10 +62755,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         },
         {
           "date": "2026-12-22",
-          "new": 3,
-          "fixed": 26,
-          "closed": 15,
-          "deltaNew": 0
+          "new": 4,
+          "fixed": 30,
+          "closed": 17,
+          "deltaNew": 1
         }
       ],
       "versions": [
@@ -63708,13 +63708,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         },
         {
           "version": "[Hanpass]AU-FO",
-          "total": 111,
-          "criticalMajor": 31,
-          "doneRate": 94.6,
+          "total": 112,
+          "criticalMajor": 32,
+          "doneRate": 95.5,
           "status": [
             {
               "label": "등록",
-              "count": 5
+              "count": 4
             },
             {
               "label": "진행중",
@@ -63722,7 +63722,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "label": "QA확인",
-              "count": 32
+              "count": 34
             },
             {
               "label": "종료",
@@ -63732,7 +63732,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "severity": [
             {
               "label": "Critical",
-              "count": 5
+              "count": 6
             },
             {
               "label": "Major",
@@ -63746,7 +63746,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "priority": [
             {
               "label": "Medium",
-              "count": 111
+              "count": 112
             }
           ]
         },
@@ -63798,11 +63798,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "status": [
             {
               "label": "등록",
-              "count": 11
+              "count": 2
             },
             {
               "label": "진행중",
-              "count": 2
+              "count": 11
             },
             {
               "label": "QA확인",
@@ -97029,59 +97029,59 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         },
         {
           "version": "[Hanpass]AU-FO",
-          "total": 111,
-          "open": 4,
-          "devDone": 60,
-          "qaRegression": 32,
+          "total": 112,
+          "open": 3,
+          "devDone": 58,
+          "qaRegression": 34,
           "backlogTransfer": 2,
-          "done": 13,
-          "scopeTotal": 111,
-          "doneRate": 96.4,
+          "done": 15,
+          "scopeTotal": 112,
+          "doneRate": 97.3,
           "latestSnapshot": "2026-12-22",
           "severityRows": [
             {
               "severity": "Critical",
-              "open": 0,
-              "devDone": 5,
-              "qaRegression": 0,
+              "open": 1,
+              "devDone": 4,
+              "qaRegression": 1,
               "backlogTransfer": 0,
               "done": 0,
-              "total": 5,
-              "rate": 100.0,
-              "previousRate": 100.0
+              "total": 6,
+              "rate": 83.3,
+              "previousRate": 80.0
             },
             {
               "severity": "Major",
-              "open": 1,
+              "open": 0,
               "devDone": 11,
               "qaRegression": 12,
               "backlogTransfer": 1,
-              "done": 1,
+              "done": 2,
               "total": 26,
-              "rate": 96.2,
+              "rate": 100.0,
               "previousRate": 84.6
             },
             {
               "severity": "Minor",
-              "open": 3,
-              "devDone": 44,
-              "qaRegression": 20,
+              "open": 2,
+              "devDone": 43,
+              "qaRegression": 21,
               "backlogTransfer": 1,
-              "done": 12,
+              "done": 13,
               "total": 80,
-              "rate": 96.2,
-              "previousRate": 81.2
+              "rate": 97.5,
+              "previousRate": 80.0
             },
             {
               "severity": "합계",
-              "open": 4,
-              "devDone": 60,
-              "qaRegression": 32,
+              "open": 3,
+              "devDone": 58,
+              "qaRegression": 34,
               "backlogTransfer": 2,
-              "done": 13,
-              "total": 111,
-              "rate": 96.4,
-              "previousRate": 82.9
+              "done": 15,
+              "total": 112,
+              "rate": 97.3,
+              "previousRate": 81.1
             }
           ],
           "typeRows": [
@@ -97101,11 +97101,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "type": "기능",
-              "total": 27,
+              "total": 28,
               "severity": [
                 {
                   "label": "Critical",
-                  "count": 5
+                  "count": 6
                 },
                 {
                   "label": "Major",
@@ -97213,42 +97213,42 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             {
               "date": "2026-12-15",
               "registered": 86,
-              "fixed": 15
+              "fixed": 14
             },
             {
               "date": "2026-12-16",
               "registered": 95,
-              "fixed": 35
+              "fixed": 33
             },
             {
               "date": "2026-12-17",
               "registered": 107,
-              "fixed": 50
+              "fixed": 48
             },
             {
               "date": "2026-12-18",
               "registered": 111,
-              "fixed": 68
+              "fixed": 66
             },
             {
               "date": "2026-12-19",
               "registered": 111,
-              "fixed": 68
+              "fixed": 66
             },
             {
               "date": "2026-12-20",
               "registered": 111,
-              "fixed": 68
+              "fixed": 66
             },
             {
               "date": "2026-12-21",
               "registered": 111,
-              "fixed": 92
+              "fixed": 90
             },
             {
               "date": "2026-12-22",
-              "registered": 111,
-              "fixed": 107
+              "registered": 112,
+              "fixed": 109
             }
           ]
         },
@@ -113648,22 +113648,22 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           ]
         }
       ],
-      "defaultProjectVersion": "[Hanpass][KB-CBT]",
+      "defaultProjectVersion": "[Hanpass]AU-FO",
       "selectedVersion": "ALL",
       "distributions": {
         "ALL": {
           "status": [
             {
               "label": "등록",
-              "count": 206
+              "count": 196
             },
             {
               "label": "진행중",
-              "count": 16
+              "count": 25
             },
             {
               "label": "QA확인",
-              "count": 372
+              "count": 374
             },
             {
               "label": "종료",
@@ -113677,7 +113677,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "label": "Critical",
-              "count": 131
+              "count": 132
             },
             {
               "label": "Major",
@@ -113703,7 +113703,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "label": "Medium",
-              "count": 1988
+              "count": 1989
             },
             {
               "label": "Low",
@@ -113878,15 +113878,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         {
           "date": "2026-12-15",
           "new": 47,
-          "fixed": 13,
-          "closed": 13,
+          "fixed": 12,
+          "closed": 12,
           "deltaNew": 21
         },
         {
           "date": "2026-12-16",
           "new": 10,
-          "fixed": 21,
-          "closed": 20,
+          "fixed": 20,
+          "closed": 19,
           "deltaNew": -37
         },
         {
@@ -113926,10 +113926,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         },
         {
           "date": "2026-12-22",
-          "new": 3,
-          "fixed": 26,
-          "closed": 15,
-          "deltaNew": 0
+          "new": 4,
+          "fixed": 30,
+          "closed": 17,
+          "deltaNew": 1
         }
       ],
       "reportBoard": {
@@ -113959,10 +113959,32 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
       },
       "recent": [
         {
-          "id": "43e73fbd-1951-8183-824f-e9cfcce755b0",
-          "title": "한패스 KB카드][AOS] 폴더블 단말 펼침 상태에서 Bottom Sheet별 화면 너비 및 좌우 여백이 상이하게 노출되는 현상",
+          "id": "43e73fbd-1951-8176-809d-da56ae1b89a6",
+          "title": "[한패스 AU][생체 인증 관리][AOS] Face ID & 지문 인증 활성화 시 FIDO 인증 Activity 반복 호출로 무한 로딩이 발생하며 기능 이용이 불가능한 현상",
           "status": "등록 (Registered)",
           "stage": "등록",
+          "severity": "Critical",
+          "defectType": "기능",
+          "priority": "Medium",
+          "assignee": "미지정",
+          "version": "[Hanpass]AU-FO",
+          "versionRaw": "[Hanpass]AU-FO",
+          "domain": "한패스",
+          "os": "미지정",
+          "createdAt": "2026-12-22T04:26:00.000Z",
+          "createdDate": "2026-12-22",
+          "fixedAt": "",
+          "fixedDate": "",
+          "closedAt": "",
+          "closedDate": "",
+          "url": "https://app.notion.com/p/AU-AOS-Face-ID-FIDO-Activity-43e73fbd19518176809dda56ae1b89a6",
+          "lastEditedAt": "2026-12-22T04:27:00.000Z"
+        },
+        {
+          "id": "43e73fbd-1951-8183-824f-e9cfcce755b0",
+          "title": "[한패스 KB카드][AOS] 폴더블 단말 펼침 상태에서 Bottom Sheet별 화면 너비 및 좌우 여백이 상이하게 노출되는 현상",
+          "status": "처리중 (In Progress)",
+          "stage": "진행중",
           "severity": "Major",
           "defectType": "UX/UI",
           "priority": "Medium",
@@ -113978,13 +114000,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "closedAt": "",
           "closedDate": "",
           "url": "https://app.notion.com/p/KB-AOS-Bottom-Sheet-43e73fbd19518183824fe9cfcce755b0",
-          "lastEditedAt": "2026-12-22T01:50:00.000Z"
+          "lastEditedAt": "2026-12-22T04:34:00.000Z"
         },
         {
           "id": "43e73fbd-1951-81cf-9ab3-fc09309c5b32",
           "title": "[한패스 KB카드][AOS] 폴더블 단말을 펼친 상태에서 카드 화면 진입 후 단말 접힘 시 OTT 세션 인증 오류가 발생하는 현상",
-          "status": "등록 (Registered)",
-          "stage": "등록",
+          "status": "처리중 (In Progress)",
+          "stage": "진행중",
           "severity": "Critical",
           "defectType": "기능",
           "priority": "Medium",
@@ -114000,13 +114022,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "closedAt": "",
           "closedDate": "",
           "url": "https://app.notion.com/p/KB-AOS-OTT-43e73fbd195181cf9ab3fc09309c5b32",
-          "lastEditedAt": "2026-12-22T01:26:00.000Z"
+          "lastEditedAt": "2026-12-22T04:34:00.000Z"
         },
         {
           "id": "43e73fbd-1951-8136-ba7f-caa28c84775f",
           "title": "[한패스 KB카드][AOS] 폴더블 단말에서 카드 화면 진입 후 단말 펼침 시 OTT 세션 인증 오류로 카드 서비스 이용이 불가능한 현상",
-          "status": "등록 (Registered)",
-          "stage": "등록",
+          "status": "처리중 (In Progress)",
+          "stage": "진행중",
           "severity": "Critical",
           "defectType": "기능",
           "priority": "Medium",
@@ -114022,7 +114044,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "closedAt": "",
           "closedDate": "",
           "url": "https://app.notion.com/p/KB-AOS-OTT-43e73fbd19518136ba7fcaa28c84775f",
-          "lastEditedAt": "2026-12-22T01:26:00.000Z"
+          "lastEditedAt": "2026-12-22T04:34:00.000Z"
         },
         {
           "id": "43d73fbd-1951-81f0-b3cf-de6ab5f71c28",
@@ -114093,8 +114115,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         {
           "id": "43a73fbd-1951-819e-ab2a-d247766ed515",
           "title": "[한패스 KB카드][공통] 카드 선택 Bottom Sheet 내 한패스 MAX 카드_화이트(비RF) 이미지가 미노출되는 현상",
-          "status": "등록 (Registered)",
-          "stage": "등록",
+          "status": "처리중 (In Progress)",
+          "stage": "진행중",
           "severity": "Minor",
           "defectType": "UX/UI",
           "priority": "Medium",
@@ -114110,13 +114132,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "closedAt": "",
           "closedDate": "",
           "url": "https://app.notion.com/p/KB-Bottom-Sheet-MAX-_-RF-43a73fbd1951819eab2ad247766ed515",
-          "lastEditedAt": "2026-12-18T09:05:00.000Z"
+          "lastEditedAt": "2026-12-22T04:33:00.000Z"
         },
         {
           "id": "43a73fbd-1951-81ab-a01f-c9f780a0a396",
           "title": "[한패스 KB카드][공통] 카드 선택 Bottom Sheet 내 한패스Q 카드가 비정상적으로 노출되는 현상",
-          "status": "등록 (Registered)",
-          "stage": "등록",
+          "status": "처리중 (In Progress)",
+          "stage": "진행중",
           "severity": "Major",
           "defectType": "데이터 정합성",
           "priority": "Medium",
@@ -114132,7 +114154,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "closedAt": "",
           "closedDate": "",
           "url": "https://app.notion.com/p/KB-Bottom-Sheet-Q-43a73fbd195181aba01fc9f780a0a396",
-          "lastEditedAt": "2026-12-18T09:05:00.000Z"
+          "lastEditedAt": "2026-12-22T04:33:00.000Z"
         },
         {
           "id": "43a73fbd-1951-8191-b748-e3fca2419d7b",
@@ -114155,34 +114177,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "closedDate": "",
           "url": "https://app.notion.com/p/KB-0-43a73fbd19518191b748e3fca2419d7b",
           "lastEditedAt": "2026-12-18T08:55:00.000Z"
-        },
-        {
-          "id": "43a73fbd-1951-8161-8b37-fb23a0ea7d52",
-          "title": "[한패스 KB카드][공통] 카드 상세 보기 화면 내 ‘주요 혜택’ 및 ‘안내사항’ 영역이 미노출되는 현상",
-          "status": "개발 완료 (Dev Done)",
-          "stage": "종료",
-          "severity": "Major",
-          "defectType": "기능",
-          "priority": "Medium",
-          "assignee": "미지정",
-          "version": "[Hanpass][KB-CBT]",
-          "versionRaw": "[Hanpass][KB-CBT]",
-          "domain": "한패스",
-          "os": "미지정",
-          "createdAt": "2026-12-18T08:36:00.000Z",
-          "createdDate": "2026-12-18",
-          "fixedAt": "2026-12-22T00:28:00.000Z",
-          "fixedDate": "2026-12-22",
-          "closedAt": "2026-12-22T00:28:00.000Z",
-          "closedDate": "2026-12-22",
-          "url": "https://app.notion.com/p/KB-43a73fbd195181618b37fb23a0ea7d52",
-          "lastEditedAt": "2026-12-22T00:28:00.000Z"
         }
       ],
       "quality": {
-        "unresolvedCritical": 46,
-        "unresolvedMajor": 257,
-        "awaitingVerification": 118,
+        "unresolvedCritical": 47,
+        "unresolvedMajor": 256,
+        "awaitingVerification": 116,
         "highCount": 303,
         "high": [
           {
@@ -114548,7 +114548,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           {
             "title": "[한패스 AU][생체 인증관리][iOS] 생체 정보 재등록 과정에서 Face ID 인식 실패로 재등록이 불가능한 현상",
             "url": "https://app.notion.com/p/AU-iOS-Face-ID-43773fbd195181ba835fceee9bbbb3cf",
-            "status": "개발 완료 (Dev Done)",
+            "status": "QA 검증 -회귀 (QA Verification)",
             "severity": "Critical",
             "version": "[Hanpass]AU-FO",
             "domain": "한패스",
@@ -114582,9 +114582,18 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             "ageDays": 4
           },
           {
+            "title": "[한패스 AU][생체 인증 관리][AOS] Face ID & 지문 인증 활성화 시 FIDO 인증 Activity 반복 호출로 무한 로딩이 발생하며 기능 이용이 불가능한 현상",
+            "url": "https://app.notion.com/p/AU-AOS-Face-ID-FIDO-Activity-43e73fbd19518176809dda56ae1b89a6",
+            "status": "등록 (Registered)",
+            "severity": "Critical",
+            "version": "[Hanpass]AU-FO",
+            "domain": "한패스",
+            "ageDays": 0
+          },
+          {
             "title": "[한패스 KB카드][AOS] 폴더블 단말을 펼친 상태에서 카드 화면 진입 후 단말 접힘 시 OTT 세션 인증 오류가 발생하는 현상",
             "url": "https://app.notion.com/p/KB-AOS-OTT-43e73fbd195181cf9ab3fc09309c5b32",
-            "status": "등록 (Registered)",
+            "status": "처리중 (In Progress)",
             "severity": "Critical",
             "version": "[Hanpass][KB-CBT]",
             "domain": "한패스",
@@ -114593,7 +114602,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           {
             "title": "[한패스 KB카드][AOS] 폴더블 단말에서 카드 화면 진입 후 단말 펼침 시 OTT 세션 인증 오류로 카드 서비스 이용이 불가능한 현상",
             "url": "https://app.notion.com/p/KB-AOS-OTT-43e73fbd19518136ba7fcaa28c84775f",
-            "status": "등록 (Registered)",
+            "status": "처리중 (In Progress)",
             "severity": "Critical",
             "version": "[Hanpass][KB-CBT]",
             "domain": "한패스",
@@ -114621,15 +114630,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             "title": "[대출비교] 국적 선택 팝업에서 대출 가능 국가가 아닌 전세계 국가 전체 노출됨",
             "url": "https://app.notion.com/p/2fd73fbd19518008b261f93c9a37dbfb",
             "status": "QA 검증 -회귀 (QA Verification)",
-            "severity": "Major",
-            "version": "5.18.0 (완료)",
-            "domain": "한패스",
-            "ageDays": 321
-          },
-          {
-            "title": "[대출비교] 여권 인증 경로로 대출 비교 진입 시 여권번호 영역에 외국인등록번호 자동 세팅됨",
-            "url": "https://app.notion.com/p/2fd73fbd1951804fa14bf15ae5f07c07",
-            "status": "등록 (Registered)",
             "severity": "Major",
             "version": "5.18.0 (완료)",
             "domain": "한패스",
@@ -125868,15 +125868,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
   },
   "defectSource": {
     "status": "ok",
-    "syncedAt": "2026-12-22T13:08:16+09:00",
-    "attemptedAt": "2026-12-22T13:07:58+09:00",
+    "syncedAt": "2026-12-22T13:40:07+09:00",
+    "attemptedAt": "2026-12-22T13:39:49+09:00",
     "identity": "21473fbd1951800d8321fc2e34c2548e:21473fbd-1951-808b-ad5d-000b0217526f",
     "excludedRows": 0
   },
   "qaTasks": {
     "status": "ok",
-    "syncedAt": "2026-12-22T13:08:19+09:00",
-    "attemptedAt": "2026-12-22T13:08:18+09:00",
+    "syncedAt": "2026-12-22T13:40:09+09:00",
+    "attemptedAt": "2026-12-22T13:40:08+09:00",
     "data": {
       "rows": [
         {
@@ -126672,8 +126672,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
   },
   "qaQuality": {
     "status": "ok",
-    "syncedAt": "2026-12-22T13:08:46+09:00",
-    "attemptedAt": "2026-12-22T13:08:19+09:00",
+    "syncedAt": "2026-12-22T13:40:38+09:00",
+    "attemptedAt": "2026-12-22T13:40:09+09:00",
     "data": {
       "sourceUrl": "https://www.notion.so/1fa73fbd195180a59f39d3ae80362936",
       "documents": [
@@ -126811,36 +126811,36 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
   "sources": {
     "defects": {
       "status": "ok",
-      "syncedAt": "2026-12-22T13:08:16+09:00",
-      "attemptedAt": "2026-12-22T13:07:58+09:00",
+      "syncedAt": "2026-12-22T13:40:07+09:00",
+      "attemptedAt": "2026-12-22T13:39:49+09:00",
       "identity": "21473fbd1951800d8321fc2e34c2548e:21473fbd-1951-808b-ad5d-000b0217526f",
       "excludedRows": 0
     },
     "tasks": {
       "status": "ok",
-      "syncedAt": "2026-12-22T13:08:19+09:00",
-      "attemptedAt": "2026-12-22T13:08:18+09:00",
+      "syncedAt": "2026-12-22T13:40:09+09:00",
+      "attemptedAt": "2026-12-22T13:40:08+09:00",
       "identity": "7ab73fbd195182da9862015f449308d5",
       "excludedRows": 0
     },
     "quality": {
       "status": "ok",
-      "syncedAt": "2026-12-22T13:08:46+09:00",
-      "attemptedAt": "2026-12-22T13:08:19+09:00",
+      "syncedAt": "2026-12-22T13:40:38+09:00",
+      "attemptedAt": "2026-12-22T13:40:09+09:00",
       "identity": "1fa73fbd195180a59f39d3ae80362936",
       "excludedRows": 0
     },
     "report-한패스": {
       "status": "ok",
-      "syncedAt": "2026-12-22T13:08:17+09:00",
-      "attemptedAt": "2026-12-22T13:08:16+09:00",
+      "syncedAt": "2026-12-22T13:40:07+09:00",
+      "attemptedAt": "2026-12-22T13:40:07+09:00",
       "identity": "36073fbd19518054b59ae4de5c74baeb",
       "excludedRows": 0
     },
     "report-GoHanpass": {
       "status": "ok",
-      "syncedAt": "2026-12-22T13:08:17+09:00",
-      "attemptedAt": "2026-12-22T13:08:17+09:00",
+      "syncedAt": "2026-12-22T13:40:08+09:00",
+      "attemptedAt": "2026-12-22T13:40:07+09:00",
       "identity": "36073fbd19518003b5caebbdb84839fb",
       "excludedRows": 0
     }

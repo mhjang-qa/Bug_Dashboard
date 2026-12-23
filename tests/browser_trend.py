@@ -21,6 +21,11 @@ with sync_playwright() as p:
             t = scope['workTrend']
             assert page.locator('#summary strong').first.inner_text()==str(scope['summary']['total'])
             assert page.locator('.wt-kpis strong').first.inner_text()==str(t['new'])+'건'
+            if t['closed'] is not None:
+                assert page.locator('.wt-kpis strong').nth(1).inner_text()==str(t['closed'])+'건'
+                assert page.locator('[data-series="closed"]').is_enabled()
+                assert '최종 편집일' in page.locator('#workTrend').inner_text()
+                assert page.locator('.wt-day i:nth-child(2) b').all_inner_texts()==[str(d['closed']) for d in t['days']]
             assert page.locator('.wt-kpis strong').nth(3).inner_text()==str(t['critical'])+'건'
             assert page.locator('#heatmap .tile').last.get_attribute('title').endswith(f"등록 {scope['heatmap'][-1]['new']}건")
             assert page.locator('#reportBoardScope').inner_text().startswith('전체' if domain=='ALL' else domain)
@@ -36,6 +41,8 @@ with sync_playwright() as p:
             tip = last.locator('small')
             assert tip.is_visible() and t['days'][-1]['date'] in tip.inner_text()
             assert f"신규 결함 {t['days'][-1]['new']}건" in tip.inner_text()
+            if t['closed'] is not None:
+                assert f"종료 결함 {t['days'][-1]['closed']}건" in tip.inner_text()
             rect = tip.bounding_box()
             assert rect['x']>=0 and rect['x']+rect['width']<=width
             toggle=page.locator('[data-series="critical"]')

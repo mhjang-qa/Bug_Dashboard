@@ -39,10 +39,27 @@ class TrendTests(unittest.TestCase):
     def test_008_009_010_019_dates(self):
         row = defect("2026-12-15T15:00:00Z","2026-12-20T15:00:00Z")
         self.assertEqual(g.date_key("2026-12-15T14:59:59Z"), "2026-12-15")
-        t = trend.aggregate([row,defect("2026-12-20","2026-12-20") | {"id":"B"}],SYNC)
+        self.assertEqual(trend.closure_counts([row])["2026-12-21"], 1)
+        row.update(status="완료 (Done)",lastEditedAt="2026-12-20T15:00:00Z")
+        weekend = dict(defect("2026-12-20"), id="B", status="DONE", lastEditedAt="2026-12-20T14:59:59Z")
+        t = trend.aggregate([row,weekend],SYNC)
         self.assertEqual([d["new"] for d in t["days"]], [1,0,0,0,0])
         self.assertEqual([d["closed"] for d in t["days"]], [0,0,0,1,0])
         self.assertEqual((t["new"],t["critical"],t["closed"],t["average"]),(1,1,1,0.2))
+
+    def test_trend_uses_current_status_and_last_edit_only(self):
+        base = defect("2026-11-01","2026-12-17")
+        statuses = ["QA 검증 -회귀 (QA Verification)", "QA 검증 - 회귀", "완료 (Done)",
+                    "DONE", "개발 완료 (Dev Done)", "결함 재발생 (Reopen)", "종료", "결함아님"]
+        rows = [dict(base, id=str(i), status=status) for i,status in enumerate(statuses)]
+        result = trend.aggregate(rows,SYNC)
+        self.assertEqual(result["closed"], 4)
+        self.assertEqual([d["closed"] for d in result["days"]], [0,0,0,0,4])
+        self.assertIsNone(result["delta"])
+        for invalid in (None, "", "invalid", "2026-12-22"):
+            rows[0]["lastEditedAt"] = invalid
+            self.assertIsNone(trend.aggregate(rows,SYNC)["closed"])
+        self.assertEqual(trend.aggregate([],SYNC)["closed"], 0)
 
     def test_011_012_dedup_reopen(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -65,7 +82,7 @@ class TrendTests(unittest.TestCase):
     def test_013_014_no_estimates(self):
         row = defect()
         self.assertEqual(row["closedDate"],"")
-        self.assertIsNone(trend.aggregate([row],SYNC)["closed"])
+        self.assertEqual(trend.aggregate([row],SYNC)["closed"],0)
         self.assertIsNone(trend.closure_counts([dict(row,closedDate="2026-12-22")]))
         self.assertEqual(trend.aggregate([],SYNC)["new"],0)
         self.assertEqual(trend.aggregate([],SYNC)["average"],0)

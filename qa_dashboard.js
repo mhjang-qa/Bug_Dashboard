@@ -58,7 +58,7 @@
       ${last===today?'<b>오늘 집계 중</b>':''}</span></div>
       <div class="wt-kpis">${metrics.map(([label,n])=>card(label, label.startsWith('미종료') && n>0?'+'+n:value(n))).join('')}</div>
       <div class="wt-head"><div class="wt-legend">${legend}</div>
-      <span class="subtle">${t.closed==null?'종료일 미제공 · ':''}${t.delta==null?'시작·종료 시점 미종료 이력 부족':''}</span></div>
+      <span class="subtle">${t.closed==null?'종료 결함 최종 편집 일시 누락':'종료 기준은 현재 QA 검증 - 회귀 또는 Done의 최종 편집일(KST)'}${t.delta==null?' · 미종료 순증감 이력 부족':''}</span></div>
       <div class="wt-plot"><div class="wt-axis"><span>${max}건</span><span>${max/2}</span><span>0</span></div>${groups}</div>`;
   }
   trend.addEventListener('click', e => {

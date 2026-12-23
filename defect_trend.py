@@ -63,6 +63,28 @@ def closure_counts(rows):
     return Counter(r["closedDate"] for r in rows if r["closedDate"])
 
 
+# Only the five-day overview uses the current status and last edit date.
+TREND_CLOSED_STATUSES = {
+    "qa검증-회귀(qaverification)", "qa검증-회귀", "완료(done)", "done",
+}
+
+
+def trend_closed_by_edit(rows):
+    counts = Counter()
+    for row in rows:
+        status = "".join(row["status"].casefold().split())
+        if status not in TREND_CLOSED_STATUSES:
+            continue
+        try:
+            edited = datetime.fromisoformat(row["lastEditedAt"].replace("Z", "+00:00"))
+        except (KeyError, AttributeError, ValueError):
+            return None
+        if edited.tzinfo is None:
+            return None
+        counts[edited.astimezone(KST).date().isoformat()] += 1
+    return counts
+
+
 def verified_boundaries(path, identity):
     """Optional authoritative KST end-of-day export, never polling observations."""
     if not path.exists() or not identity:
@@ -90,7 +112,7 @@ def aggregate(rows, synced_at, boundaries=None):
     boundaries = boundaries or {}
     created = Counter(r["createdDate"] for r in rows)
     critical = Counter(r["createdDate"] for r in rows if r["severity"] == "Critical")
-    closed = closure_counts(rows)
+    closed = trend_closed_by_edit(rows)
     before = (date.fromisoformat(days[0]) - timedelta(days=1)).isoformat()
     start, end = boundaries.get(before), boundaries.get(days[-1])
     series = [dict(date=d, new=created[d], critical=critical[d],

@@ -29,7 +29,7 @@ with sync_playwright() as p:
             assert page.locator('.wt-kpis strong').nth(3).inner_text()==str(t['critical'])+'건'
             assert page.locator('#heatmap .tile').last.get_attribute('title').endswith(f"등록 {scope['heatmap'][-1]['new']}건")
             assert page.locator('#reportBoardScope').inner_text().startswith('전체' if domain=='ALL' else domain)
-            assert page.locator('#funnel .funnel-row').count()==len(scope['funnel'])
+            assert page.locator('#funnel .funnel-row > div:first-child').all_text_contents()==['등록','진행중','QA확인','종료']
             assert page.locator('.wt-day').count()==5
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
             if width>=900:

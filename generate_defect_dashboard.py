@@ -55,6 +55,7 @@ FIELD_MAP: dict[str, list[str]] = {
 }
 
 FUNNEL_STAGES = ["등록", "검토", "배정", "진행중", "수정완료", "QA확인", "종료"]
+OVERVIEW_FUNNEL_STAGES = ("등록", "진행중", "QA확인", "종료")
 SEVERITY_ORDER = ["Blocker", "Critical", "Major", "Minor", "Trivial", "미지정"]
 PRIORITY_ORDER = ["P0", "P1", "P2", "P3", "High", "Medium", "Low", "미지정"]
 OS_ORDER = ["AOS", "iOS", "Web", "공통", "미지정"]
@@ -844,11 +845,11 @@ def build_scope_payload(rows: list[dict[str, Any]], days: int, report_board: dic
     yesterday = (datetime.now(KST).date() - timedelta(days=1)).isoformat()
     total = len(rows)
     stage_counts = Counter(row["stage"] for row in rows)
-    max_stage_count = max(stage_counts.values(), default=1)
+    max_stage_count = max(stage_counts[stage] for stage in OVERVIEW_FUNNEL_STAGES)
     today_new = sum(1 for row in rows if row["createdDate"] == today)
     yesterday_new = sum(1 for row in rows if row["createdDate"] == yesterday)
     funnel = []
-    for index, stage in enumerate(FUNNEL_STAGES):
+    for stage in OVERVIEW_FUNNEL_STAGES:
         count = int(stage_counts[stage])
         width = max(6, round((count / max_stage_count) * 100)) if count and total else 0
         funnel.append(

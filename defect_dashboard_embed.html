@@ -858,7 +858,7 @@ function createWorkflowDispatcher({workflowUrl, fetcher = globalThis.fetch,
 }
 if (typeof module !== 'undefined' && module.exports) module.exports = {createWorkflowDispatcher};
 </script><script id="dashboard-data" type="application/json">{
-  "generatedAt": "2026-12-28T06:51:05+00:00",
+  "generatedAt": "2026-12-28T09:02:25+00:00",
   "days": 30,
   "domainOrder": [
     "한패스",
@@ -867,20 +867,20 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
   "domains": {
     "ALL": {
       "summary": {
-        "total": 2486,
-        "new": 263,
+        "total": 2487,
+        "new": 264,
         "inProgress": 19,
         "fixed": 0,
         "closed": 1762,
-        "todayNew": 1,
-        "newDelta": 1,
+        "todayNew": 2,
+        "newDelta": 2,
         "critical": 147,
         "todayClosed": null
       },
       "funnel": [
         {
           "stage": "등록",
-          "count": 263,
+          "count": 264,
           "rate": 10.6,
           "width": 15
         },
@@ -899,7 +899,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         {
           "stage": "종료",
           "count": 1762,
-          "rate": 70.9,
+          "rate": 70.8,
           "width": 100
         }
       ],
@@ -1109,10 +1109,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         },
         {
           "date": "2026-12-28",
-          "new": 1,
+          "new": 2,
           "fixed": 40,
           "closed": null,
-          "deltaNew": 1
+          "deltaNew": 2
         }
       ],
       "versions": [
@@ -2389,6 +2389,30 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           ]
         },
         {
+          "version": "[Hanpass][B.O] 언어별 송금 수수료 쿠폰 적용",
+          "total": 1,
+          "criticalMajor": 0,
+          "doneRate": 0.0,
+          "status": [
+            {
+              "label": "등록",
+              "count": 1
+            }
+          ],
+          "severity": [
+            {
+              "label": "Minor",
+              "count": 1
+            }
+          ],
+          "priority": [
+            {
+              "label": "Medium",
+              "count": 1
+            }
+          ]
+        },
+        {
           "version": "[Hanpass][EMVQR] (완료)",
           "total": 20,
           "criticalMajor": 13,
@@ -3172,6 +3196,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "[G.H]추후 수정-백로그",
           "[Hanpass]AU-BO",
           "[Hanpass]AU-FO",
+          "[Hanpass][B.O] 언어별 송금 수수료 쿠폰 적용",
           "[Hanpass][EMVQR] (완료)",
           "[Hanpass][KB-CBT]",
           "[Hanpass][산타이벤트] (완료)",
@@ -45766,6 +45791,83 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           ]
         },
         {
+          "version": "[Hanpass][B.O] 언어별 송금 수수료 쿠폰 적용",
+          "total": 1,
+          "open": 1,
+          "devDone": 0,
+          "qaRegression": 0,
+          "backlogTransfer": 0,
+          "done": 0,
+          "scopeTotal": 1,
+          "doneRate": 0.0,
+          "latestSnapshot": "2026-12-28",
+          "severityRows": [
+            {
+              "severity": "Critical",
+              "open": 0,
+              "devDone": 0,
+              "qaRegression": 0,
+              "backlogTransfer": 0,
+              "done": 0,
+              "total": 0,
+              "rate": 0,
+              "previousRate": 0
+            },
+            {
+              "severity": "Major",
+              "open": 0,
+              "devDone": 0,
+              "qaRegression": 0,
+              "backlogTransfer": 0,
+              "done": 0,
+              "total": 0,
+              "rate": 0,
+              "previousRate": 0
+            },
+            {
+              "severity": "Minor",
+              "open": 1,
+              "devDone": 0,
+              "qaRegression": 0,
+              "backlogTransfer": 0,
+              "done": 0,
+              "total": 1,
+              "rate": 0.0,
+              "previousRate": 0
+            },
+            {
+              "severity": "합계",
+              "open": 1,
+              "devDone": 0,
+              "qaRegression": 0,
+              "backlogTransfer": 0,
+              "done": 0,
+              "total": 1,
+              "rate": 0.0,
+              "previousRate": 0
+            }
+          ],
+          "typeRows": [
+            {
+              "type": "다국어",
+              "total": 1,
+              "severity": [
+                {
+                  "label": "Minor",
+                  "count": 1
+                }
+              ]
+            }
+          ],
+          "daily": [
+            {
+              "date": "2026-12-28",
+              "registered": 1,
+              "fixed": 0
+            }
+          ]
+        },
+        {
           "version": "[Hanpass][EMVQR] (완료)",
           "total": 20,
           "open": 1,
@@ -62785,14 +62887,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           ]
         }
       ],
-      "defaultProjectVersion": "[Hanpass][KB-CBT]",
+      "defaultProjectVersion": "[Hanpass][B.O] 언어별 송금 수수료 쿠폰 적용",
       "selectedVersion": "ALL",
       "distributions": {
         "ALL": {
           "status": [
             {
               "label": "등록",
-              "count": 263
+              "count": 264
             },
             {
               "label": "진행중",
@@ -62822,7 +62924,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "label": "Minor",
-              "count": 1253
+              "count": 1254
             },
             {
               "label": "미지정",
@@ -62840,7 +62942,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "label": "Medium",
-              "count": 2439
+              "count": 2440
             },
             {
               "label": "Low",
@@ -63063,10 +63165,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         },
         {
           "date": "2026-12-28",
-          "new": 1,
+          "new": 2,
           "fixed": 40,
           "closed": null,
-          "deltaNew": 1
+          "deltaNew": 2
         }
       ],
       "reportBoard": {
@@ -63095,6 +63197,28 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         "recent": []
       },
       "recent": [
+        {
+          "id": "44473fbd-1951-819d-9e45-ea7e265d3365",
+          "title": "[언어별 송금 수수료 쿠폰][APP][다국어] 베트남어 설정 상태에서 기등록 쿠폰 재등록 시 오류 팝업 문구가 한글로 노출되는 현상",
+          "status": "등록 (Registered)",
+          "stage": "등록",
+          "severity": "Minor",
+          "defectType": "다국어",
+          "priority": "Medium",
+          "assignee": "미지정",
+          "version": "[Hanpass][B.O] 언어별 송금 수수료 쿠폰 적용",
+          "versionRaw": "[Hanpass][B.O] 언어별 송금 수수료 쿠폰 적용",
+          "domain": "한패스",
+          "os": "미지정",
+          "createdAt": "2026-12-28T07:07:00.000Z",
+          "createdDate": "2026-12-28",
+          "fixedAt": "",
+          "fixedDate": "",
+          "closedAt": "",
+          "closedDate": "",
+          "url": "https://app.notion.com/p/APP-44473fbd1951819d9e45ea7e265d3365",
+          "lastEditedAt": "2026-12-28T07:14:00.000Z"
+        },
         {
           "id": "44473fbd-1951-81cd-8d94-dd16760b84cf",
           "title": "[한패스 KB카드][AOS] 분할 화면 모드에서 가로·세로 화면 전환 시 OTT 세션 인증 오류가 발생하는 현상",
@@ -63292,28 +63416,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "closedDate": "",
           "url": "https://app.notion.com/p/KB-AOS-Bottom-Sheet-43e73fbd19518183824fe9cfcce755b0",
           "lastEditedAt": "2026-12-24T04:06:00.000Z"
-        },
-        {
-          "id": "43e73fbd-1951-81cf-9ab3-fc09309c5b32",
-          "title": "[한패스 KB카드][AOS] 폴더블 단말을 펼친 상태에서 카드 화면 진입 후 단말 접힘 시 OTT 세션 인증 오류가 발생하는 현상",
-          "status": "결함 재발생 (Reopen)",
-          "stage": "등록",
-          "severity": "Critical",
-          "defectType": "기능",
-          "priority": "Medium",
-          "assignee": "미지정",
-          "version": "[Hanpass][KB-CBT]",
-          "versionRaw": "[Hanpass][KB-CBT]",
-          "domain": "한패스",
-          "os": "미지정",
-          "createdAt": "2026-12-22T01:26:00.000Z",
-          "createdDate": "2026-12-22",
-          "fixedAt": "",
-          "fixedDate": "",
-          "closedAt": "",
-          "closedDate": "",
-          "url": "https://app.notion.com/p/KB-AOS-OTT-43e73fbd195181cf9ab3fc09309c5b32",
-          "lastEditedAt": "2026-12-28T06:39:00.000Z"
         }
       ],
       "quality": {
@@ -64264,37 +64366,37 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           },
           {
             "date": "2026-12-28",
-            "new": 1,
+            "new": 2,
             "critical": 1,
             "closed": 39,
-            "unresolved": 664
+            "unresolved": 665
           }
         ],
-        "new": 14,
+        "new": 15,
         "critical": 5,
         "closed": 153,
         "delta": null,
-        "average": 2.8,
-        "syncedAt": "2026-12-28T15:50:38+09:00"
+        "average": 3.0,
+        "syncedAt": "2026-12-28T18:01:56+09:00"
       }
     },
     "한패스": {
       "summary": {
-        "total": 2040,
-        "new": 196,
+        "total": 2041,
+        "new": 197,
         "inProgress": 19,
         "fixed": 0,
         "closed": 1494,
-        "todayNew": 1,
-        "newDelta": 1,
+        "todayNew": 2,
+        "newDelta": 2,
         "critical": 134,
         "todayClosed": null
       },
       "funnel": [
         {
           "stage": "등록",
-          "count": 196,
-          "rate": 9.6,
+          "count": 197,
+          "rate": 9.7,
           "width": 13
         },
         {
@@ -64522,10 +64624,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         },
         {
           "date": "2026-12-28",
-          "new": 1,
+          "new": 2,
           "fixed": 40,
           "closed": null,
-          "deltaNew": 1
+          "deltaNew": 2
         }
       ],
       "versions": [
@@ -65510,6 +65612,30 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           ]
         },
         {
+          "version": "[Hanpass][B.O] 언어별 송금 수수료 쿠폰 적용",
+          "total": 1,
+          "criticalMajor": 0,
+          "doneRate": 0.0,
+          "status": [
+            {
+              "label": "등록",
+              "count": 1
+            }
+          ],
+          "severity": [
+            {
+              "label": "Minor",
+              "count": 1
+            }
+          ],
+          "priority": [
+            {
+              "label": "Medium",
+              "count": 1
+            }
+          ]
+        },
+        {
           "version": "[Hanpass][EMVQR] (완료)",
           "total": 20,
           "criticalMajor": 13,
@@ -66284,6 +66410,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "5.12.0 (완료)",
           "[Hanpass]AU-BO",
           "[Hanpass]AU-FO",
+          "[Hanpass][B.O] 언어별 송금 수수료 쿠폰 적용",
           "[Hanpass][EMVQR] (완료)",
           "[Hanpass][KB-CBT]",
           "[Hanpass][산타이벤트] (완료)",
@@ -99844,6 +99971,83 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           ]
         },
         {
+          "version": "[Hanpass][B.O] 언어별 송금 수수료 쿠폰 적용",
+          "total": 1,
+          "open": 1,
+          "devDone": 0,
+          "qaRegression": 0,
+          "backlogTransfer": 0,
+          "done": 0,
+          "scopeTotal": 1,
+          "doneRate": 0.0,
+          "latestSnapshot": "2026-12-28",
+          "severityRows": [
+            {
+              "severity": "Critical",
+              "open": 0,
+              "devDone": 0,
+              "qaRegression": 0,
+              "backlogTransfer": 0,
+              "done": 0,
+              "total": 0,
+              "rate": 0,
+              "previousRate": 0
+            },
+            {
+              "severity": "Major",
+              "open": 0,
+              "devDone": 0,
+              "qaRegression": 0,
+              "backlogTransfer": 0,
+              "done": 0,
+              "total": 0,
+              "rate": 0,
+              "previousRate": 0
+            },
+            {
+              "severity": "Minor",
+              "open": 1,
+              "devDone": 0,
+              "qaRegression": 0,
+              "backlogTransfer": 0,
+              "done": 0,
+              "total": 1,
+              "rate": 0.0,
+              "previousRate": 0
+            },
+            {
+              "severity": "합계",
+              "open": 1,
+              "devDone": 0,
+              "qaRegression": 0,
+              "backlogTransfer": 0,
+              "done": 0,
+              "total": 1,
+              "rate": 0.0,
+              "previousRate": 0
+            }
+          ],
+          "typeRows": [
+            {
+              "type": "다국어",
+              "total": 1,
+              "severity": [
+                {
+                  "label": "Minor",
+                  "count": 1
+                }
+              ]
+            }
+          ],
+          "daily": [
+            {
+              "date": "2026-12-28",
+              "registered": 1,
+              "fixed": 0
+            }
+          ]
+        },
+        {
           "version": "[Hanpass][EMVQR] (완료)",
           "total": 20,
           "open": 1,
@@ -116863,14 +117067,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           ]
         }
       ],
-      "defaultProjectVersion": "[Hanpass][KB-CBT]",
+      "defaultProjectVersion": "[Hanpass][B.O] 언어별 송금 수수료 쿠폰 적용",
       "selectedVersion": "ALL",
       "distributions": {
         "ALL": {
           "status": [
             {
               "label": "등록",
-              "count": 196
+              "count": 197
             },
             {
               "label": "진행중",
@@ -116900,7 +117104,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "label": "Minor",
-              "count": 1073
+              "count": 1074
             },
             {
               "label": "미지정",
@@ -116918,7 +117122,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
             },
             {
               "label": "Medium",
-              "count": 1994
+              "count": 1995
             },
             {
               "label": "Low",
@@ -117141,10 +117345,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         },
         {
           "date": "2026-12-28",
-          "new": 1,
+          "new": 2,
           "fixed": 40,
           "closed": null,
-          "deltaNew": 1
+          "deltaNew": 2
         }
       ],
       "reportBoard": {
@@ -117173,6 +117377,28 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         "recent": []
       },
       "recent": [
+        {
+          "id": "44473fbd-1951-819d-9e45-ea7e265d3365",
+          "title": "[언어별 송금 수수료 쿠폰][APP][다국어] 베트남어 설정 상태에서 기등록 쿠폰 재등록 시 오류 팝업 문구가 한글로 노출되는 현상",
+          "status": "등록 (Registered)",
+          "stage": "등록",
+          "severity": "Minor",
+          "defectType": "다국어",
+          "priority": "Medium",
+          "assignee": "미지정",
+          "version": "[Hanpass][B.O] 언어별 송금 수수료 쿠폰 적용",
+          "versionRaw": "[Hanpass][B.O] 언어별 송금 수수료 쿠폰 적용",
+          "domain": "한패스",
+          "os": "미지정",
+          "createdAt": "2026-12-28T07:07:00.000Z",
+          "createdDate": "2026-12-28",
+          "fixedAt": "",
+          "fixedDate": "",
+          "closedAt": "",
+          "closedDate": "",
+          "url": "https://app.notion.com/p/APP-44473fbd1951819d9e45ea7e265d3365",
+          "lastEditedAt": "2026-12-28T07:14:00.000Z"
+        },
         {
           "id": "44473fbd-1951-81cd-8d94-dd16760b84cf",
           "title": "[한패스 KB카드][AOS] 분할 화면 모드에서 가로·세로 화면 전환 시 OTT 세션 인증 오류가 발생하는 현상",
@@ -117370,28 +117596,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           "closedDate": "",
           "url": "https://app.notion.com/p/KB-AOS-Bottom-Sheet-43e73fbd19518183824fe9cfcce755b0",
           "lastEditedAt": "2026-12-24T04:06:00.000Z"
-        },
-        {
-          "id": "43e73fbd-1951-81cf-9ab3-fc09309c5b32",
-          "title": "[한패스 KB카드][AOS] 폴더블 단말을 펼친 상태에서 카드 화면 진입 후 단말 접힘 시 OTT 세션 인증 오류가 발생하는 현상",
-          "status": "결함 재발생 (Reopen)",
-          "stage": "등록",
-          "severity": "Critical",
-          "defectType": "기능",
-          "priority": "Medium",
-          "assignee": "미지정",
-          "version": "[Hanpass][KB-CBT]",
-          "versionRaw": "[Hanpass][KB-CBT]",
-          "domain": "한패스",
-          "os": "미지정",
-          "createdAt": "2026-12-22T01:26:00.000Z",
-          "createdDate": "2026-12-22",
-          "fixedAt": "",
-          "fixedDate": "",
-          "closedAt": "",
-          "closedDate": "",
-          "url": "https://app.notion.com/p/KB-AOS-OTT-43e73fbd195181cf9ab3fc09309c5b32",
-          "lastEditedAt": "2026-12-28T06:39:00.000Z"
         }
       ],
       "quality": {
@@ -118342,18 +118546,18 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
           },
           {
             "date": "2026-12-28",
-            "new": 1,
+            "new": 2,
             "critical": 1,
             "closed": 39,
-            "unresolved": 516
+            "unresolved": 517
           }
         ],
-        "new": 14,
+        "new": 15,
         "critical": 5,
         "closed": 153,
         "delta": null,
-        "average": 2.8,
-        "syncedAt": "2026-12-28T15:50:38+09:00"
+        "average": 3.0,
+        "syncedAt": "2026-12-28T18:01:56+09:00"
       }
     },
     "GoHanpass": {
@@ -129419,20 +129623,20 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
         "closed": 0,
         "delta": null,
         "average": 0.0,
-        "syncedAt": "2026-12-28T15:50:38+09:00"
+        "syncedAt": "2026-12-28T18:01:56+09:00"
       }
     }
   },
   "defectSource": {
     "status": "ok",
-    "syncedAt": "2026-12-28T15:50:38+09:00",
-    "attemptedAt": "2026-12-28T15:50:19+09:00",
+    "syncedAt": "2026-12-28T18:01:56+09:00",
+    "attemptedAt": "2026-12-28T18:01:36+09:00",
     "excludedRows": 0
   },
   "qaTasks": {
     "status": "ok",
-    "syncedAt": "2026-12-28T15:50:41+09:00",
-    "attemptedAt": "2026-12-28T15:50:40+09:00",
+    "syncedAt": "2026-12-28T18:01:58+09:00",
+    "attemptedAt": "2026-12-28T18:01:57+09:00",
     "data": {
       "rows": [
         {
@@ -130283,8 +130487,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
   },
   "qaQuality": {
     "status": "ok",
-    "syncedAt": "2026-12-28T15:51:05+09:00",
-    "attemptedAt": "2026-12-28T15:50:41+09:00",
+    "syncedAt": "2026-12-28T18:02:25+09:00",
+    "attemptedAt": "2026-12-28T18:01:58+09:00",
     "data": {
       "sourceUrl": "https://www.notion.so/1fa73fbd195180a59f39d3ae80362936",
       "documents": [
@@ -130421,32 +130625,32 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
   "sources": {
     "defects": {
       "status": "ok",
-      "syncedAt": "2026-12-28T15:50:38+09:00",
-      "attemptedAt": "2026-12-28T15:50:19+09:00",
+      "syncedAt": "2026-12-28T18:01:56+09:00",
+      "attemptedAt": "2026-12-28T18:01:36+09:00",
       "excludedRows": 0
     },
     "tasks": {
       "status": "ok",
-      "syncedAt": "2026-12-28T15:50:41+09:00",
-      "attemptedAt": "2026-12-28T15:50:40+09:00",
+      "syncedAt": "2026-12-28T18:01:58+09:00",
+      "attemptedAt": "2026-12-28T18:01:57+09:00",
       "excludedRows": 0
     },
     "quality": {
       "status": "ok",
-      "syncedAt": "2026-12-28T15:51:05+09:00",
-      "attemptedAt": "2026-12-28T15:50:41+09:00",
+      "syncedAt": "2026-12-28T18:02:25+09:00",
+      "attemptedAt": "2026-12-28T18:01:58+09:00",
       "excludedRows": 0
     },
     "report-한패스": {
       "status": "ok",
-      "syncedAt": "2026-12-28T15:50:38+09:00",
-      "attemptedAt": "2026-12-28T15:50:38+09:00",
+      "syncedAt": "2026-12-28T18:01:56+09:00",
+      "attemptedAt": "2026-12-28T18:01:56+09:00",
       "excludedRows": 0
     },
     "report-GoHanpass": {
       "status": "ok",
-      "syncedAt": "2026-12-28T15:50:39+09:00",
-      "attemptedAt": "2026-12-28T15:50:38+09:00",
+      "syncedAt": "2026-12-28T18:01:57+09:00",
+      "attemptedAt": "2026-12-28T18:01:56+09:00",
       "excludedRows": 0
     }
   }

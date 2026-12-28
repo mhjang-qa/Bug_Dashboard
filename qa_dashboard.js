@@ -36,7 +36,7 @@
     }
     const days = t.days, last = days.at(-1).date;
     const value = n => n == null ? '집계 불가' : n+'건';
-    const metrics = [['신규 결함',t.new],['종료 결함',t.closed],['미종료 결함 순증감',t.delta],
+    const metrics = [['신규 결함',t.new],['종료 결함',t.closed],
       ['신규 Critical',t.critical],['일평균 신규 결함',t.average.toFixed(1)]];
     const active = series.filter(([key]) => !hiddenSeries.has(key) && t[key]!=null);
     const max = Math.ceil(Math.max(2,...days.flatMap(d=>active.map(([key])=>d[key])))/2)*2;
@@ -56,9 +56,9 @@
     trend.innerHTML = sourceNotice(source) + `<div class="wt-head">${heading}
       <span class="subtle">${esc(days[0].date)} ~ ${esc(last)} · 갱신 ${esc(formatKstDateTime(t.syncedAt))}
       ${last===today?'<b>오늘 집계 중</b>':''}</span></div>
-      <div class="wt-kpis">${metrics.map(([label,n])=>card(label, label.startsWith('미종료') && n>0?'+'+n:value(n))).join('')}</div>
+      <div class="wt-kpis">${metrics.map(([label,n])=>card(label, value(n))).join('')}</div>
       <div class="wt-head"><div class="wt-legend">${legend}</div>
-      <span class="subtle">${t.closed==null?'종료 결함 최종 편집 일시 누락':'종료 기준은 현재 QA 검증 - 회귀 또는 Done의 최종 편집일(KST)'}${t.delta==null?' · 미종료 순증감 이력 부족':''}</span></div>
+      <span class="subtle">${t.closed==null?'종료 결함 최종 편집 일시 누락':'종료 기준은 현재 QA 검증 - 회귀 또는 Done의 최종 편집일(KST)'}</span></div>
       <div class="wt-plot"><div class="wt-axis"><span>${max}건</span><span>${max/2}</span><span>0</span></div>${groups}</div>`;
   }
   trend.addEventListener('click', e => {

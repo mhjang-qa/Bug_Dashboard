@@ -26,7 +26,12 @@ with sync_playwright() as p:
                 assert page.locator('[data-series="closed"]').is_enabled()
                 assert '최종 편집일' in page.locator('#workTrend').inner_text()
                 assert page.locator('.wt-day i:nth-child(2) b').all_inner_texts()==[str(d['closed']) for d in t['days']]
-            assert page.locator('.wt-kpis strong').nth(3).inner_text()==str(t['critical'])+'건'
+            assert page.locator('.wt-kpis .card span').all_text_contents()==['신규 결함','종료 결함','신규 Critical','일평균 신규 결함']
+            assert '순증감' not in page.locator('#workTrend').inner_text()
+            assert page.locator('.wt-kpis strong').nth(2).inner_text()==str(t['critical'])+'건'
+            assert page.locator('.wt-kpis strong').nth(3).inner_text()==f"{t['average']:.1f}건"
+            tops=page.locator('.wt-kpis .card').evaluate_all('(cards)=>cards.map(c=>c.offsetTop)')
+            assert len(set(tops))==(1 if width>=900 else 2)
             assert page.locator('#heatmap .tile').last.get_attribute('title').endswith(f"등록 {scope['heatmap'][-1]['new']}건")
             assert page.locator('#reportBoardScope').inner_text().startswith('전체' if domain=='ALL' else domain)
             assert page.locator('#funnel .funnel-row > div:first-child').all_text_contents()==['등록','진행중','QA확인','종료']

@@ -617,7 +617,7 @@ header > div { min-width: 0; }
 .wt-head { justify-content:space-between; }
 .wt-head h2 { margin:0; }
 .wt-head b { white-space:nowrap; display:inline-block; color:var(--blue); margin-left:5px; }
-.wt-kpis { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; margin:7px 0 3px; }
+.wt-kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin:7px 0 3px; }
 .wt-kpis .card { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; padding:7px 10px; background:var(--panel-soft); gap:4px; }
 .wt-kpis .card span { margin:0; }
 .wt-kpis .card strong { font-size:17px; letter-spacing:0; }
@@ -641,7 +641,6 @@ header > div { min-width: 0; }
 @media(max-width:899px) {
   #workTrend { padding:10px 8px; }
   .wt-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .wt-kpis .card:last-child { grid-column:1/-1; }
   .wt-plot { height:clamp(110px,18dvh,190px); margin-left:27px; }
   .wt-day span { font-size:11px; white-space:normal; width:100%; }
   .wt-legend button { min-height:36px; }
@@ -131224,7 +131223,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
     }
     const days = t.days, last = days.at(-1).date;
     const value = n => n == null ? '집계 불가' : n+'건';
-    const metrics = [['신규 결함',t.new],['종료 결함',t.closed],['미종료 결함 순증감',t.delta],
+    const metrics = [['신규 결함',t.new],['종료 결함',t.closed],
       ['신규 Critical',t.critical],['일평균 신규 결함',t.average.toFixed(1)]];
     const active = series.filter(([key]) => !hiddenSeries.has(key) && t[key]!=null);
     const max = Math.ceil(Math.max(2,...days.flatMap(d=>active.map(([key])=>d[key])))/2)*2;
@@ -131244,9 +131243,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {createWor
     trend.innerHTML = sourceNotice(source) + `<div class="wt-head">${heading}
       <span class="subtle">${esc(days[0].date)} ~ ${esc(last)} · 갱신 ${esc(formatKstDateTime(t.syncedAt))}
       ${last===today?'<b>오늘 집계 중</b>':''}</span></div>
-      <div class="wt-kpis">${metrics.map(([label,n])=>card(label, label.startsWith('미종료') && n>0?'+'+n:value(n))).join('')}</div>
+      <div class="wt-kpis">${metrics.map(([label,n])=>card(label, value(n))).join('')}</div>
       <div class="wt-head"><div class="wt-legend">${legend}</div>
-      <span class="subtle">${t.closed==null?'종료 결함 최종 편집 일시 누락':'종료 기준은 현재 QA 검증 - 회귀 또는 Done의 최종 편집일(KST)'}${t.delta==null?' · 미종료 순증감 이력 부족':''}</span></div>
+      <span class="subtle">${t.closed==null?'종료 결함 최종 편집 일시 누락':'종료 기준은 현재 QA 검증 - 회귀 또는 Done의 최종 편집일(KST)'}</span></div>
       <div class="wt-plot"><div class="wt-axis"><span>${max}건</span><span>${max/2}</span><span>0</span></div>${groups}</div>`;
   }
   trend.addEventListener('click', e => {

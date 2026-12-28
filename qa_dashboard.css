@@ -222,7 +222,7 @@ header > div { min-width: 0; }
 .wt-head { justify-content:space-between; }
 .wt-head h2 { margin:0; }
 .wt-head b { white-space:nowrap; display:inline-block; color:var(--blue); margin-left:5px; }
-.wt-kpis { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; margin:7px 0 3px; }
+.wt-kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin:7px 0 3px; }
 .wt-kpis .card { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; padding:7px 10px; background:var(--panel-soft); gap:4px; }
 .wt-kpis .card span { margin:0; }
 .wt-kpis .card strong { font-size:17px; letter-spacing:0; }
@@ -246,7 +246,6 @@ header > div { min-width: 0; }
 @media(max-width:899px) {
   #workTrend { padding:10px 8px; }
   .wt-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .wt-kpis .card:last-child { grid-column:1/-1; }
   .wt-plot { height:clamp(110px,18dvh,190px); margin-left:27px; }
   .wt-day span { font-size:11px; white-space:normal; width:100%; }
   .wt-legend button { min-height:36px; }
